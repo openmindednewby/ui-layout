@@ -11,15 +11,15 @@ interface TabBox {
 
 export interface TabIndicator {
   measured: boolean;
-  left: Animated.Value;
-  width: Animated.Value;
+  left: Animated.Value | number;
+  width: Animated.Value | number;
   onTabLayout: (index: number) => (event: LayoutChangeEvent) => void;
 }
 
 const slide = (value: Animated.Value, toValue: number): Animated.CompositeAnimation =>
   Animated.timing(value, { toValue, duration: TAB_INDICATOR_MS, easing: Easing.out(Easing.cubic), useNativeDriver: false });
 
-/** Slides the underline to the measured active tab (CSS transition on web); jumps on first placement and under reduced motion. */
+/** Slides the underline to the measured active tab; on web the position is set in the render and a CSS transition slides it. */
 export function useTabIndicator(activeIndex: number, reduced: boolean): TabIndicator {
   const [boxes, setBoxes] = useState<ReadonlyArray<TabBox | undefined>>([]);
   const left = useRef(new Animated.Value(0)).current;
@@ -29,8 +29,8 @@ export function useTabIndicator(activeIndex: number, reduced: boolean): TabIndic
   const targetWidth = boxes[activeIndex]?.width;
 
   useEffect(() => {
-    if (targetX === undefined || targetWidth === undefined) return;
-    if (reduced || !placed.current || Platform.OS === 'web') {
+    if (targetX === undefined || targetWidth === undefined || Platform.OS === 'web') return;
+    if (reduced || !placed.current) {
       left.setValue(targetX);
       width.setValue(targetWidth);
       placed.current = true;
@@ -51,5 +51,6 @@ export function useTabIndicator(activeIndex: number, reduced: boolean): TabIndic
     [],
   );
 
+  if (Platform.OS === 'web') return { measured: targetX !== undefined, left: targetX ?? 0, width: targetWidth ?? 0, onTabLayout };
   return { measured: targetX !== undefined, left, width, onTabLayout };
 }

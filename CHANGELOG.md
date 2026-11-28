@@ -7,6 +7,7 @@
 
 ## 1.82.0
 
+- `SlidingTabs` (MODC-1 r4 QA): on web the underline position is set in the same render as the new active tab (CSS transition slides it), no post-commit Animated hop; the focus ring shows only on `:focus-visible` (keyboard), a pointer click shows none. `TabIndicator.left/width` may be a number on web.
 - `TapToOpenPreview`: tap-to-open moved out of StickyPreview into its own wrapper built on `forceCompact`; Open now opens while stuck or with the keyboard up; the Open/Close control is a 44x44 sibling of the slot, never a button around it. BREAKING for `StickyPreview tapToOpen` (removed, use TapToOpenPreview `labels`); StickyPreview gains `autoCompact` (default true).
 
 ## 1.80.0
