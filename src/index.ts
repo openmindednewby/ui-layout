@@ -241,6 +241,8 @@ export { ShowAllList } from './ShowAllList/ShowAllList';
 export type { ShowAllListProps } from './ShowAllList/ShowAllList';
 export { visibleRows } from './ShowAllList/visibleRows';
 export type { VisibleRows } from './ShowAllList/visibleRows';
+export { SummaryDisclosure } from './SummaryDisclosure/SummaryDisclosure';
+export type { SummaryDisclosureProps } from './SummaryDisclosure/SummaryDisclosure';
 export { SplitColumns, isSplitAt } from './SplitColumns/SplitColumns';
 export type { SplitColumnsProps } from './SplitColumns/SplitColumns';
 export { ThumbnailSlot, thumbnailColorsOf } from './ThumbnailSlot/ThumbnailSlot';
