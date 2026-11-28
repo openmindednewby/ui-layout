@@ -19,22 +19,29 @@ export interface SummaryDisclosureProps {
   showFewerLabel: string;
   toggleHint: string;
   defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   testID: string;
   children: React.ReactNode;
 }
 
-/** The summary always shown and the rest behind one Show all / Show fewer toggle (`${testID}-toggle`); the rest stays one tap away. */
-export const SummaryDisclosure = ({ summary, showAllLabel, showFewerLabel, toggleHint, defaultOpen = false, testID, children }: SummaryDisclosureProps): React.ReactElement => {
+/** The summary always shown and the rest behind one Show all / Show fewer toggle (`${testID}-toggle`); the rest stays one tap away; `open` makes it controlled. */
+export const SummaryDisclosure = ({ summary, showAllLabel, showFewerLabel, toggleHint, defaultOpen = false, open, onOpenChange, testID, children }: SummaryDisclosureProps): React.ReactElement => {
   const { theme } = useUi();
-  const [open, setOpen] = useState(defaultOpen);
-  const label = open ? showFewerLabel : showAllLabel;
+  const [ownOpen, setOwnOpen] = useState(defaultOpen);
+  const shown = open ?? ownOpen;
+  const label = shown ? showFewerLabel : showAllLabel;
+  const toggle = (): void => {
+    if (open === undefined) setOwnOpen(!shown);
+    onOpenChange?.(!shown);
+  };
   return (
     <View style={styles.root} testID={testID}>
       {summary}
-      <Pressable accessibilityHint={toggleHint} accessibilityLabel={label} accessibilityRole="button" accessibilityState={{ expanded: open }} style={styles.toggle} testID={`${testID}-toggle`} onPress={() => setOpen((shown) => !shown)}>
+      <Pressable accessibilityHint={toggleHint} accessibilityLabel={label} accessibilityRole="button" accessibilityState={{ expanded: shown }} style={styles.toggle} testID={`${testID}-toggle`} onPress={toggle}>
         <Text style={[styles.label, { color: theme.palette.primary[LINK_STEP] ?? theme.colors.text }]}>{label}</Text>
       </Pressable>
-      {open ? <View testID={`${testID}-body`}>{children}</View> : null}
+      {shown ? <View testID={`${testID}-body`}>{children}</View> : null}
     </View>
   );
 };

@@ -36,4 +36,14 @@ describe('SummaryDisclosure', () => {
 
     expect(screen.queryByTestId('rest')).toBeNull();
   });
+
+  it('when controlled and toggled, reports the next state and keeps the given one', () => {
+    const onOpenChange = jest.fn();
+    render(<SummaryDisclosure open={false} showAllLabel="Show all" showFewerLabel="Show fewer" testID="c" toggleHint="Toggles" onOpenChange={onOpenChange}><span data-testid="body">body</span></SummaryDisclosure>);
+
+    fireEvent.click(screen.getByTestId('c-toggle'));
+
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+    expect(screen.queryByTestId('body')).toBeNull();
+  });
 });
