@@ -10,9 +10,8 @@ import { StickyPreview } from './StickyPreview';
 const TOGGLE_PADDING = 12;
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center' },
-  slot: { flex: 1 },
-  toggle: { minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX, justifyContent: 'center', alignItems: 'center', paddingHorizontal: TOGGLE_PADDING },
+  frame: { position: 'relative' },
+  toggle: { position: 'absolute', top: 0, right: 0, minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX, justifyContent: 'center', alignItems: 'center', paddingHorizontal: TOGGLE_PADDING },
 });
 
 export interface TapToOpenLabels {
@@ -43,8 +42,8 @@ interface ToggleRowProps {
 const ToggleRow = ({ label, hint, testID, onPress, children }: ToggleRowProps): React.ReactElement => {
   const { theme } = useUi();
   return (
-    <View style={styles.row}>
-      <View style={styles.slot}>{children}</View>
+    <View style={styles.frame}>
+      {children}
       <Pressable accessibilityHint={hint} accessibilityLabel={label} accessibilityRole="button" style={styles.toggle} testID={testID} onPress={onPress}>
         <Text style={{ color: theme.colors.text }}>{label}</Text>
       </Pressable>
@@ -77,6 +76,7 @@ export const TapToOpenPreview = ({
         </ToggleRow>
       }
       testID={testID}
+      onSpaceShort={() => { setOpened(false); }}
     />
   );
 };
