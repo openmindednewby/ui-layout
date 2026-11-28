@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { type LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
@@ -8,10 +8,11 @@ import { LAYOUT_TEST_IDS, MIN_TARGET_PX } from '../constants';
 import { StickyPreview } from './StickyPreview';
 
 const TOGGLE_PADDING = 12;
+const TOGGLE_MAX_SHARE = '50%';
 
 const styles = StyleSheet.create({
   frame: { position: 'relative' },
-  toggle: { position: 'absolute', top: 0, right: 0, minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX, justifyContent: 'center', alignItems: 'center', paddingHorizontal: TOGGLE_PADDING },
+  toggle: { position: 'absolute', top: 0, right: 0, maxWidth: TOGGLE_MAX_SHARE, minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX, justifyContent: 'center', alignItems: 'center', paddingHorizontal: TOGGLE_PADDING },
 });
 
 export interface TapToOpenLabels {
@@ -32,6 +33,7 @@ export interface TapToOpenPreviewProps {
 }
 
 interface ToggleRowProps {
+  reserveToggle: boolean;
   label: string;
   hint: string;
   testID: string;
@@ -39,12 +41,14 @@ interface ToggleRowProps {
   children: React.ReactNode;
 }
 
-const ToggleRow = ({ label, hint, testID, onPress, children }: ToggleRowProps): React.ReactElement => {
+const ToggleRow = ({ reserveToggle, label, hint, testID, onPress, children }: ToggleRowProps): React.ReactElement => {
   const { theme } = useUi();
+  const [toggleWidth, setToggleWidth] = useState(MIN_TARGET_PX);
+  const onToggleLayout = (event: LayoutChangeEvent): void => { setToggleWidth(Math.max(MIN_TARGET_PX, event.nativeEvent.layout.width)); };
   return (
     <View style={styles.frame}>
-      {children}
-      <Pressable accessibilityHint={hint} accessibilityLabel={label} accessibilityRole="button" style={styles.toggle} testID={testID} onPress={onPress}>
+      <View style={{ paddingEnd: reserveToggle ? toggleWidth : 0 }} testID={`${testID}-content`}>{children}</View>
+      <Pressable accessibilityHint={hint} accessibilityLabel={label} accessibilityRole="button" style={styles.toggle} testID={testID} onLayout={onToggleLayout} onPress={onPress}>
         <Text style={{ color: theme.colors.text }}>{label}</Text>
       </Pressable>
     </View>
@@ -65,13 +69,13 @@ export const TapToOpenPreview = ({
       {...rest}
       autoCompact={false}
       compact={
-        <ToggleRow hint={labels.openHint} label={labels.openLabel} testID={`${testID}-open`} onPress={() => { setOpened(true); }}>
+        <ToggleRow reserveToggle hint={labels.openHint} label={labels.openLabel} testID={`${testID}-open`} onPress={() => { setOpened(true); }}>
           {compact}
         </ToggleRow>
       }
       forceCompact={!opened}
       full={
-        <ToggleRow hint={labels.closeHint} label={labels.closeLabel} testID={`${testID}-close`} onPress={() => { setOpened(false); }}>
+        <ToggleRow hint={labels.closeHint} reserveToggle={false} label={labels.closeLabel} testID={`${testID}-close`} onPress={() => { setOpened(false); }}>
           {full}
         </ToggleRow>
       }
