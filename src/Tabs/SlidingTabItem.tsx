@@ -1,10 +1,11 @@
-import { forwardRef } from 'react';
+import { forwardRef, useState } from 'react';
 
 import { Platform, Pressable, StyleSheet, Text, type LayoutChangeEvent, type PressableProps, type View, type ViewStyle } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
 import { MIN_TARGET_PX } from '../constants';
+import { isFocusVisible } from './focusVisible';
 import type { UnderlineTab } from './underlineTabTypes';
 
 const PAD_H = 12;
@@ -49,10 +50,12 @@ const ringStyle = (color: string): ViewStyle => ({ outlineColor: color, outlineO
 
 export const SlidingTabItem = forwardRef<View, SlidingTabItemProps>(({ tab, selected, ringColor, reducedMotion, onSelect, onTabKey, onLayout }, ref) => {
   const { theme } = useUi();
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const handleKeyDown = (event: TabKeyEvent): void => {
     if (onTabKey(event.key)) event.preventDefault?.();
   };
-  const webProps = (Platform.OS === 'web' ? { onKeyDown: handleKeyDown } : {}) as Partial<PressableProps>;
+  const web = Platform.OS === 'web';
+  const webProps = (web ? { onBlur: () => setKeyboardFocus(false), onFocus: (event: { target?: unknown }) => setKeyboardFocus(isFocusVisible(event.target)), onKeyDown: handleKeyDown } : {}) as Partial<PressableProps>;
   const toneTransition = (reducedMotion ? {} : { transition: TONE_TRANSITION }) as ViewStyle;
   return (
     <Pressable
@@ -68,7 +71,8 @@ export const SlidingTabItem = forwardRef<View, SlidingTabItemProps>(({ tab, sele
       style={(state) => {
         const { hovered, focused, pressed } = state as WebPressState;
         const toned = hovered === true || pressed;
-        return [styles.tab, toneTransition, { backgroundColor: toned && !selected ? theme.colors.surface : 'transparent' }, focused === true ? ringStyle(ringColor) : null];
+        const ring = web ? keyboardFocus : focused === true;
+        return [styles.tab, toneTransition, { backgroundColor: toned && !selected ? theme.colors.surface : 'transparent' }, ring ? ringStyle(ringColor) : null];
       }}
       testID={tab.testID}
       onLayout={onLayout}
