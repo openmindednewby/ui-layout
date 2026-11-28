@@ -73,6 +73,25 @@ describe('TapToOpenPreview', () => {
     expect(screen.getByTestId(`${TEST_ID}-full`).textContent).toContain('large');
   });
 
+  it('when opened at the top and then scrolled until stuck, returns to the compact slot', () => {
+    renderTapPreview();
+    fireEvent.click(screen.getByTestId(`${TEST_ID}-open`));
+
+    stick();
+
+    expect(screen.getByTestId(`${TEST_ID}-compact`).textContent).toContain('small');
+  });
+
+  it('when opened while already stuck, stays on the full slot', () => {
+    renderTapPreview();
+    stick();
+    fireEvent.click(screen.getByTestId(`${TEST_ID}-open`));
+
+    stick();
+
+    expect(screen.getByTestId(`${TEST_ID}-full`).textContent).toContain('large');
+  });
+
   it('when the keyboard is open and Open is pressed, shows the full slot', () => {
     const viewport = Object.assign(new EventTarget(), { height: TALL_HEIGHT, width: 360, scale: 1, offsetTop: 0 });
     Object.defineProperty(window, 'visualViewport', { configurable: true, value: viewport });
