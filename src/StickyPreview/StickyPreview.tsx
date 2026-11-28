@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 
 import { Platform, StyleSheet, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
@@ -22,18 +22,20 @@ export interface StickyPreviewProps {
   compact: React.ReactNode;
   forceCompact?: boolean;
   autoCompact?: boolean;
+  onSpaceShort?: () => void;
   topOffset?: number;
   accessibilityLabel: string;
   accessibilityHint?: string;
   testID?: string;
 }
 
-/** Keeps a preview at the top of the visible viewport, swapping to its compact slot while space is short; autoCompact false leaves the choice to forceCompact. */
+/** Keeps a preview at the top of the visible viewport, swapping to its compact slot while space is short; autoCompact false leaves the choice to forceCompact; onSpaceShort fires as space runs short. */
 export const StickyPreview = ({
   full,
   compact,
   forceCompact = false,
   autoCompact = true,
+  onSpaceShort,
   topOffset = 0,
   accessibilityLabel,
   accessibilityHint,
@@ -42,7 +44,14 @@ export const StickyPreview = ({
   const { theme } = useUi();
   const { offsetTop, keyboardOpen } = useVisibleViewport();
   const { sentinelRef, isStuck } = useStuckSentinel(topOffset);
-  const isCompact = forceCompact || (autoCompact && (isStuck || keyboardOpen));
+  const spaceShort = isStuck || keyboardOpen;
+  const isCompact = forceCompact || (autoCompact && spaceShort);
+  const onSpaceShortRef = useRef(onSpaceShort);
+  onSpaceShortRef.current = onSpaceShort;
+
+  useEffect(() => {
+    if (spaceShort) onSpaceShortRef.current?.();
+  }, [spaceShort]);
 
   const pinned = useMemo(() => {
     const web = { position: 'sticky', top: topOffset + offsetTop, zIndex: STICKY_Z_INDEX };
