@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased (minor)
+## 1.83.0
+
+- `TapToOpenPreview`: the toggle overlays the slot so the paper keeps its width; StickyPreview `onSpaceShort` closes an opened preview when it next sticks.
+- `TimelineStep` molecule with `StepMarker` and `StepMarkerNumber` atoms and the `StepMarkerState` enum (done, current, upcoming): one step of a vertical numbered progress rail with a connecting line and a body slot.
+
+## 1.82.0
 
 - `TapToOpenPreview`: tap-to-open moved out of StickyPreview into its own wrapper built on `forceCompact`; Open now opens while stuck or with the keyboard up; the Open/Close control is a 44x44 sibling of the slot, never a button around it. BREAKING for `StickyPreview tapToOpen` (removed, use TapToOpenPreview `labels`); StickyPreview gains `autoCompact` (default true).
 
