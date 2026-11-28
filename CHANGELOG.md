@@ -2,6 +2,7 @@
 
 ## 1.83.0
 
+- `TapToOpenPreview`: the toggle overlays the slot so the paper keeps its width; StickyPreview `onSpaceShort` closes an opened preview when it next sticks.
 - `TimelineStep` molecule with `StepMarker` and `StepMarkerNumber` atoms and the `StepMarkerState` enum (done, current, upcoming): one step of a vertical numbered progress rail with a connecting line and a body slot.
 
 ## 1.82.0
