@@ -51,4 +51,11 @@ describe('SlidingTabs', () => {
 
     expect(selected).toEqual(['false', 'false', 'true']);
   });
+  it('with more tabs than fit, clips the strip to its box so the page never scrolls sideways', () => {
+    render(<SlidingTabs accessibilityLabel="tabs" activeKey="overview" tabs={TABS} testID="strip" onChange={jest.fn()} />);
+
+    const style = window.getComputedStyle(screen.getByTestId('strip'));
+
+    expect({ width: style.width, minWidth: style.minWidth, maxWidth: style.maxWidth, overflow: style.overflowX }).toEqual({ width: '0px', minWidth: '100%', maxWidth: '100%', overflow: 'hidden' });
+  });
 });
