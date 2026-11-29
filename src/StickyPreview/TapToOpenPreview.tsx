@@ -5,6 +5,7 @@ import { type LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react
 import { useUi } from '@dloizides/ui-feedback';
 
 import { LAYOUT_TEST_IDS, MIN_TARGET_PX } from '../constants';
+import { INITIAL_RESERVE, reserveAfterLayout, shouldReserve } from './compactReserve';
 import { StickyPreview } from './StickyPreview';
 
 const TOGGLE_PADDING = 12;
@@ -44,10 +45,16 @@ interface ToggleRowProps {
 const ToggleRow = ({ reserveToggle, label, hint, testID, onPress, children }: ToggleRowProps): React.ReactElement => {
   const { theme } = useUi();
   const [toggleWidth, setToggleWidth] = useState(MIN_TARGET_PX);
+  const [reserve, setReserve] = useState(INITIAL_RESERVE);
+  const reserving = reserveToggle && shouldReserve(reserve);
   const onToggleLayout = (event: LayoutChangeEvent): void => { setToggleWidth(Math.max(MIN_TARGET_PX, event.nativeEvent.layout.width)); };
+  const onContentLayout = (event: LayoutChangeEvent): void => {
+    const { width, height } = event.nativeEvent.layout;
+    setReserve((state) => reserveAfterLayout(state, { width, height }, reserving));
+  };
   return (
     <View style={styles.frame}>
-      <View style={{ paddingEnd: reserveToggle ? toggleWidth : 0 }} testID={`${testID}-content`}>{children}</View>
+      <View style={{ paddingEnd: reserving ? toggleWidth : 0 }} testID={`${testID}-content`} onLayout={reserveToggle ? onContentLayout : undefined}>{children}</View>
       <Pressable accessibilityHint={hint} accessibilityLabel={label} accessibilityRole="button" style={styles.toggle} testID={testID} onLayout={onToggleLayout} onPress={onPress}>
         <Text style={{ color: theme.colors.text }}>{label}</Text>
       </Pressable>

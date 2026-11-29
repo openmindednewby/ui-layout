@@ -1,6 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
-import { MIN_TARGET_PX } from '../constants';
 import { TapToOpenPreview } from './TapToOpenPreview';
 
 type ObserverCallback = (entries: Array<{ isIntersecting: boolean; boundingClientRect: { top: number } }>) => void;
@@ -115,12 +114,12 @@ describe('TapToOpenPreview', () => {
     expect(wraps).toBe(false);
   });
 
-  it('at rest, reserves the Open button width as trailing padding on the compact content', () => {
+  it('at rest before the compact content is measured, reserves no trailing padding', () => {
     renderTapPreview();
 
     const content = screen.getByTestId(`${TEST_ID}-open-content`);
 
-    expect(content.style.paddingRight).toBe(`${MIN_TARGET_PX}px`);
+    expect(content.style.paddingRight).toBe('0px');
   });
 
   it('when opened, keeps the full slot at its full width with no reserved padding', () => {
