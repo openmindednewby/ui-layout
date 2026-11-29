@@ -17,6 +17,7 @@ export function showsEdgeFade({ contentWidth, viewportWidth, offset }: EdgeFadeM
 
 export interface EdgeFadeHandlers {
   visible: boolean;
+  metrics: EdgeFadeMetrics;
   onLayout: (event: LayoutChangeEvent) => void;
   onContentSizeChange: (width: number) => void;
   onScroll: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
@@ -34,5 +35,5 @@ export function useEdgeFade(): EdgeFadeHandlers {
     const offset = event.nativeEvent.contentOffset.x;
     setMetrics((prev) => ({ ...prev, offset }));
   }, []);
-  return { visible: showsEdgeFade(metrics), onLayout, onContentSizeChange, onScroll };
+  return { visible: showsEdgeFade(metrics), metrics, onLayout, onContentSizeChange, onScroll };
 }

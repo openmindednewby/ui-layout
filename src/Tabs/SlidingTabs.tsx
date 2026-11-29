@@ -10,6 +10,7 @@ import { useEdgeFade } from './edgeFade';
 import { SlidingTabItem } from './SlidingTabItem';
 import { indicatorTransition } from './tabIndicatorTransition';
 import { nextTabIndex } from './tabKeyNav';
+import { useRevealActiveTab } from './useRevealActiveTab';
 import { useTabIndicator } from './useTabIndicator';
 import type { UnderlineTab } from './underlineTabTypes';
 
@@ -20,7 +21,7 @@ const UNDERLINE_PX = 3;
 const styles = StyleSheet.create({
   indicator: { bottom: 0, height: UNDERLINE_PX, position: 'absolute' },
   row: { flexDirection: 'row', paddingBottom: UNDERLINE_PX, position: 'relative' },
-  strip: { borderBottomWidth: 1, position: 'relative', width: '100%' },
+  strip: { borderBottomWidth: 1, maxWidth: '100%', minWidth: '100%', overflow: 'hidden', position: 'relative', width: 0 },
 });
 
 export interface SlidingTabsProps {
@@ -42,6 +43,7 @@ export const SlidingTabs = ({ tabs, activeKey, onChange, accessibilityLabel, acc
   const fade = useEdgeFade();
   const activeIndex = tabs.findIndex((tab) => tab.key === activeKey);
   const indicator = useTabIndicator(activeIndex, reduced);
+  const scrollRef = useRevealActiveTab({ box: indicator.activeBox, viewportWidth: fade.metrics.viewportWidth, offset: fade.metrics.offset, reduced });
   const refs = useRef<Array<View | null>>([]);
   const moveFrom = (index: number) => (key: string | undefined): boolean => {
     const next = nextTabIndex(key, index, tabs.length);
@@ -53,7 +55,7 @@ export const SlidingTabs = ({ tabs, activeKey, onChange, accessibilityLabel, acc
   };
   return (
     <View style={[styles.strip, { borderBottomColor: theme.colors.border }]} testID={testID}>
-      <ScrollView horizontal accessibilityHint={accessibilityHint} accessibilityRole="tablist" aria-label={accessibilityLabel} scrollEventThrottle={SCROLL_THROTTLE_MS} showsHorizontalScrollIndicator={false} onContentSizeChange={fade.onContentSizeChange} onLayout={fade.onLayout} onScroll={fade.onScroll}>
+      <ScrollView ref={scrollRef} horizontal accessibilityHint={accessibilityHint} accessibilityRole="tablist" aria-label={accessibilityLabel} scrollEventThrottle={SCROLL_THROTTLE_MS} showsHorizontalScrollIndicator={false} onContentSizeChange={fade.onContentSizeChange} onLayout={fade.onLayout} onScroll={fade.onScroll}>
         <View style={styles.row}>
           {tabs.map((tab, index) => (
             <SlidingTabItem

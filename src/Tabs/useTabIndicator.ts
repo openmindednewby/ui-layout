@@ -4,13 +4,14 @@ import { Animated, Easing, Platform, type LayoutChangeEvent } from 'react-native
 
 export const TAB_INDICATOR_MS = 180;
 
-interface TabBox {
+export interface TabBox {
   x: number;
   width: number;
 }
 
 export interface TabIndicator {
   measured: boolean;
+  activeBox: TabBox | undefined;
   left: Animated.Value | number;
   width: Animated.Value | number;
   onTabLayout: (index: number) => (event: LayoutChangeEvent) => void;
@@ -25,7 +26,8 @@ export function useTabIndicator(activeIndex: number, reduced: boolean): TabIndic
   const left = useRef(new Animated.Value(0)).current;
   const width = useRef(new Animated.Value(0)).current;
   const placed = useRef(false);
-  const targetX = boxes[activeIndex]?.x;
+  const activeBox = boxes[activeIndex];
+  const targetX = activeBox?.x;
   const targetWidth = boxes[activeIndex]?.width;
 
   useEffect(() => {
@@ -51,6 +53,6 @@ export function useTabIndicator(activeIndex: number, reduced: boolean): TabIndic
     [],
   );
 
-  if (Platform.OS === 'web') return { measured: targetX !== undefined, left: targetX ?? 0, width: targetWidth ?? 0, onTabLayout };
-  return { measured: targetX !== undefined, left, width, onTabLayout };
+  if (Platform.OS === 'web') return { measured: targetX !== undefined, activeBox, left: targetX ?? 0, width: targetWidth ?? 0, onTabLayout };
+  return { measured: targetX !== undefined, activeBox, left, width, onTabLayout };
 }
