@@ -1,19 +1,15 @@
 import React, { useState } from 'react';
 
-import { type LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
-
-import { useUi } from '@dloizides/ui-feedback';
+import { type LayoutChangeEvent, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { LAYOUT_TEST_IDS, MIN_TARGET_PX } from '../constants';
 import { INITIAL_RESERVE, reserveAfterLayout, shouldReserve } from './compactReserve';
 import { StickyPreview } from './StickyPreview';
-
-const TOGGLE_PADDING = 12;
-const TOGGLE_MAX_SHARE = '50%';
+import { TapToggle } from './TapToggle';
+import { resolveToggleLook, type TapToggleStyle, ToggleLook } from './TapToggleStyle';
 
 const styles = StyleSheet.create({
   frame: { position: 'relative' },
-  toggle: { position: 'absolute', top: 0, right: 0, maxWidth: TOGGLE_MAX_SHARE, minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX, justifyContent: 'center', alignItems: 'center', paddingHorizontal: TOGGLE_PADDING },
 });
 
 export interface TapToOpenLabels {
@@ -21,12 +17,15 @@ export interface TapToOpenLabels {
   openHint: string;
   closeLabel: string;
   closeHint: string;
+  openShortLabel?: string;
+  closeShortLabel?: string;
 }
 
 export interface TapToOpenPreviewProps {
   full: React.ReactNode;
   compact: React.ReactNode;
   labels: TapToOpenLabels;
+  toggleStyle?: TapToggleStyle;
   topOffset?: number;
   accessibilityLabel: string;
   accessibilityHint?: string;
@@ -35,18 +34,21 @@ export interface TapToOpenPreviewProps {
 
 interface ToggleRowProps {
   reserveToggle: boolean;
+  look: ToggleLook;
+  text: string;
   label: string;
   hint: string;
+  opens: boolean;
   testID: string;
   onPress: () => void;
   children: React.ReactNode;
 }
 
-const ToggleRow = ({ reserveToggle, label, hint, testID, onPress, children }: ToggleRowProps): React.ReactElement => {
-  const { theme } = useUi();
+const ToggleRow = ({ reserveToggle, look, children, ...toggle }: ToggleRowProps): React.ReactElement => {
   const [toggleWidth, setToggleWidth] = useState(MIN_TARGET_PX);
   const [reserve, setReserve] = useState(INITIAL_RESERVE);
-  const reserving = reserveToggle && shouldReserve(reserve);
+  const floating = look !== ToggleLook.Row;
+  const reserving = floating && reserveToggle && shouldReserve(reserve);
   const onToggleLayout = (event: LayoutChangeEvent): void => { setToggleWidth(Math.max(MIN_TARGET_PX, event.nativeEvent.layout.width)); };
   const onContentLayout = (event: LayoutChangeEvent): void => {
     const { width, height } = event.nativeEvent.layout;
@@ -54,10 +56,9 @@ const ToggleRow = ({ reserveToggle, label, hint, testID, onPress, children }: To
   };
   return (
     <View style={styles.frame}>
-      <View style={{ paddingEnd: reserving ? toggleWidth : 0 }} testID={`${testID}-content`} onLayout={reserveToggle ? onContentLayout : undefined}>{children}</View>
-      <Pressable accessibilityHint={hint} accessibilityLabel={label} accessibilityRole="button" style={styles.toggle} testID={testID} onLayout={onToggleLayout} onPress={onPress}>
-        <Text style={{ color: theme.colors.text }}>{label}</Text>
-      </Pressable>
+      {floating ? null : <TapToggle look={look} {...toggle} />}
+      <View style={{ paddingEnd: reserving ? toggleWidth : 0 }} testID={`${toggle.testID}-content`} onLayout={floating && reserveToggle ? onContentLayout : undefined}>{children}</View>
+      {floating ? <TapToggle look={look} {...toggle} onLayout={onToggleLayout} /> : null}
     </View>
   );
 };
@@ -67,22 +68,27 @@ export const TapToOpenPreview = ({
   full,
   compact,
   labels,
+  toggleStyle = 'icon',
   testID = LAYOUT_TEST_IDS.stickyPreview,
   ...rest
 }: TapToOpenPreviewProps): React.ReactElement => {
   const [opened, setOpened] = useState(false);
+  const look = resolveToggleLook(toggleStyle, useWindowDimensions().width);
+  const short = toggleStyle === 'short';
+  const openText = short ? labels.openShortLabel ?? labels.openLabel : labels.openLabel;
+  const closeText = short ? labels.closeShortLabel ?? labels.closeLabel : labels.closeLabel;
   return (
     <StickyPreview
       {...rest}
       autoCompact={false}
       compact={
-        <ToggleRow reserveToggle hint={labels.openHint} label={labels.openLabel} testID={`${testID}-open`} onPress={() => { setOpened(true); }}>
+        <ToggleRow opens reserveToggle hint={labels.openHint} label={labels.openLabel} look={look} testID={`${testID}-open`} text={openText} onPress={() => { setOpened(true); }}>
           {compact}
         </ToggleRow>
       }
       forceCompact={!opened}
       full={
-        <ToggleRow hint={labels.closeHint} reserveToggle={false} label={labels.closeLabel} testID={`${testID}-close`} onPress={() => { setOpened(false); }}>
+        <ToggleRow hint={labels.closeHint} label={labels.closeLabel} look={look} opens={false} reserveToggle={false} testID={`${testID}-close`} text={closeText} onPress={() => { setOpened(false); }}>
           {full}
         </ToggleRow>
       }

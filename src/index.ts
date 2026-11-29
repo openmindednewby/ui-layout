@@ -30,6 +30,8 @@ export { StickyPreview } from './StickyPreview/StickyPreview';
 export type { StickyPreviewProps } from './StickyPreview/StickyPreview';
 export { TapToOpenPreview } from './StickyPreview/TapToOpenPreview';
 export type { TapToOpenPreviewProps, TapToOpenLabels } from './StickyPreview/TapToOpenPreview';
+export { ICON_TOGGLE_BELOW_PX } from './StickyPreview/TapToggleStyle';
+export type { TapToggleStyle } from './StickyPreview/TapToggleStyle';
 export { useVisibleViewport, isKeyboardOpen } from './StickyPreview/hooks/useVisibleViewport';
 export type { VisibleViewport } from './StickyPreview/hooks/useVisibleViewport';
 
