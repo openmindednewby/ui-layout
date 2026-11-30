@@ -13,15 +13,23 @@ const styles = StyleSheet.create({
 export interface SectionLabelProps {
   label: string;
   glyph?: string;
+  icon?: React.ReactNode;
   testID?: string;
 }
 
-/** A small uppercase section heading, led by an optional decorative glyph. */
-export const SectionLabel = ({ label, glyph, testID }: SectionLabelProps): React.ReactElement => {
+const renderMark = (glyph: string | undefined, icon: React.ReactNode, color: { color: string }): React.ReactNode => {
+  if (icon !== undefined && icon !== null) {
+    return <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{icon}</View>;
+  }
+  return glyph === undefined ? null : <Text accessibilityElementsHidden importantForAccessibility="no" style={[styles.glyph, color]}>{glyph}</Text>;
+};
+
+/** A small uppercase section heading, led by an optional decorative icon node or glyph (the icon wins). */
+export const SectionLabel = ({ label, glyph, icon, testID }: SectionLabelProps): React.ReactElement => {
   const color = { color: useUi().theme.colors.textSecondary };
   return (
     <View style={styles.row} testID={testID}>
-      {glyph === undefined ? null : <Text accessibilityElementsHidden importantForAccessibility="no" style={[styles.glyph, color]}>{glyph}</Text>}
+      {renderMark(glyph, icon, color)}
       <Text accessibilityRole="header" style={[styles.label, color]}>{label}</Text>
     </View>
   );
