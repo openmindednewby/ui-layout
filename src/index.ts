@@ -248,4 +248,4 @@ export type { SummaryDisclosureProps } from './SummaryDisclosure/SummaryDisclosu
 export { SplitColumns, isSplitAt } from './SplitColumns/SplitColumns';
 export type { SplitColumnsProps } from './SplitColumns/SplitColumns';
 export { ThumbnailSlot, thumbnailColorsOf } from './ThumbnailSlot/ThumbnailSlot';
-export type { ThumbnailSlotColors, ThumbnailSlotProps } from './ThumbnailSlot/ThumbnailSlot';
+export type { ThumbnailSlotColors, ThumbnailSlotImage, ThumbnailSlotProps } from './ThumbnailSlot/ThumbnailSlot';
