@@ -26,6 +26,8 @@ const HEADER_PADDING_V = 12;
 const BODY_PADDING_H = 16;
 const BODY_PADDING_V = 12;
 const HEADER_GAP = 8;
+const HEADER_ROW_GAP = 4;
+const FULL_WIDTH = '100%';
 const TITLE_FONT_SIZE = 15;
 const TITLE_FONT_WEIGHT = '600' as const;
 const CHEVRON_SIZE = 18;
@@ -63,9 +65,18 @@ const styles = StyleSheet.create({
     paddingVertical: HEADER_PADDING_V,
   },
   boxHeader: { paddingHorizontal: 0, paddingVertical: BOX_HEADER_PADDING_V },
-  headerLeft: { flexShrink: 1, flexGrow: 1 },
-  headerLeftRow: { flexDirection: 'row', alignItems: 'center' },
-  headerRight: { flexDirection: 'row', alignItems: 'center', marginLeft: HEADER_GAP },
+  headerLeft: {
+    flexShrink: 1,
+    flexGrow: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    columnGap: HEADER_GAP,
+    rowGap: HEADER_ROW_GAP,
+  },
+  titleGroup: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, maxWidth: FULL_WIDTH },
+  status: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, maxWidth: FULL_WIDTH },
   title: { flexShrink: 1, fontSize: TITLE_FONT_SIZE, fontWeight: TITLE_FONT_WEIGHT },
   boxTitle: { flexShrink: 1, fontSize: BOX_TITLE_FONT_SIZE, fontWeight: TITLE_FONT_WEIGHT },
   chevron: { marginLeft: HEADER_GAP },
@@ -221,34 +232,38 @@ export const AccordionItem = ({
         onPress={handlePress}
         {...keyboardProps}
       >
-        <View style={[styles.headerLeft, boxed ? styles.headerLeftRow : null]}>
-          {boxed ? (
-            // Decorative — the open/closed state is already conveyed by aria-expanded on the header.
-            <Animated.View
-              accessibilityElementsHidden
-              aria-hidden
-              importantForAccessibility="no-hide-descendants"
-              style={[styles.marker, { transform: [{ rotate }] }]}
-              testID={chevronTestID}
-            >
-              <Text style={[styles.markerText, { color: colors.textSecondary }]}>{BOX_MARKER}</Text>
-            </Animated.View>
-          ) : null}
-          {titleNode}
-        </View>
-        <View style={styles.headerRight}>
-          {right}
-          {boxed ? null : (
-            <Animated.View
-              accessibilityElementsHidden
-              aria-hidden
-              importantForAccessibility="no-hide-descendants"
-              style={[styles.chevron, { transform: [{ rotate }] }]}
-            >
-              <SvgIcon color={colors.textSecondary} name="chevronDown" size={CHEVRON_SIZE} testID={chevronTestID} />
-            </Animated.View>
+        <View style={styles.headerLeft}>
+          <View style={styles.titleGroup}>
+            {boxed ? (
+              // Decorative — the open/closed state is already conveyed by aria-expanded on the header.
+              <Animated.View
+                accessibilityElementsHidden
+                aria-hidden
+                importantForAccessibility="no-hide-descendants"
+                style={[styles.marker, { transform: [{ rotate }] }]}
+                testID={chevronTestID}
+              >
+                <Text style={[styles.markerText, { color: colors.textSecondary }]}>{BOX_MARKER}</Text>
+              </Animated.View>
+            ) : null}
+            {titleNode}
+          </View>
+          {right === undefined || right === null ? null : (
+            <View style={styles.status} testID={`${headerTestID}-right`}>
+              {right}
+            </View>
           )}
         </View>
+        {boxed ? null : (
+          <Animated.View
+            accessibilityElementsHidden
+            aria-hidden
+            importantForAccessibility="no-hide-descendants"
+            style={[styles.chevron, { transform: [{ rotate }] }]}
+          >
+            <SvgIcon color={colors.textSecondary} name="chevronDown" size={CHEVRON_SIZE} testID={chevronTestID} />
+          </Animated.View>
+        )}
       </Pressable>
 
       {/* `Collapse` (from @dloizides/ui-motion) animates the body height on web AND native —
