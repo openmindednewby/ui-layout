@@ -2,6 +2,10 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { IdChip } from './IdChip';
 
+jest.mock('@dloizides/ui-icons', () => ({
+  SvgIcon: ({ name }: { name: string }) => <span data-icon={name} />,
+}));
+
 const FULL = 'modc-applicant-202611200143';
 const SHORT = 'modc…0143';
 
@@ -23,12 +27,20 @@ describe('IdChip', () => {
     expect(value.textContent).toBe(FULL);
   });
 
-  it('after a copy, shows the copied glyph', async () => {
+  it('before a copy, shows the copy icon and no text glyph', () => {
+    render(<IdChip accessibilityHint="hint" accessibilityLabel="copy" label="ID" testID="chip" value={FULL} />);
+
+    const glyph = screen.getByTestId('chip-glyph');
+
+    expect({ icon: glyph.querySelector('[data-icon]')?.getAttribute('data-icon'), text: glyph.textContent, hidden: glyph.getAttribute('aria-hidden') }).toEqual({ icon: 'copy', text: '', hidden: 'true' });
+  });
+
+  it('after a copy, shows the check icon', async () => {
     render(<IdChip accessibilityHint="hint" accessibilityLabel="copy" label="ID" testID="chip" value={FULL} writer={jest.fn()} />);
 
     await act(async () => { fireEvent.click(screen.getByTestId('chip')); });
 
-    expect(screen.getByTestId('chip-glyph').textContent).toBe('✓');
+    expect(screen.getByTestId('chip-glyph').querySelector('[data-icon]')?.getAttribute('data-icon')).toBe('check');
   });
 
   it('with no value, copies nothing and disables the chip', async () => {

@@ -5,7 +5,9 @@ import { Accordion } from './Accordion';
 import { AccordionItem } from './AccordionItem';
 
 // Stub the chevron icon so the test doesn't pull react-native-svg into jsdom.
-jest.mock('@dloizides/ui-icons', () => ({ SvgIcon: () => null }));
+jest.mock('@dloizides/ui-icons', () => ({
+  SvgIcon: ({ name, testID }: { name: string; testID?: string }) => <span data-icon={name} data-testid={testID} />,
+}));
 
 // Reads theme/translate from @dloizides/ui-feedback's default context (no provider needed).
 
@@ -161,6 +163,20 @@ describe('Accordion', () => {
     );
     // The state is conveyed by aria-expanded on the header; the rotating ▸ is decorative.
     expect(screen.getByTestId('accordion-item-a-chevron').getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('boxed variant, draws the marker as the chevronRight icon, not a text glyph', () => {
+    render(
+      <Accordion variant="boxed">
+        <AccordionItem id="a" title="First">
+          <span>Body A</span>
+        </AccordionItem>
+      </Accordion>,
+    );
+
+    const marker = screen.getByTestId('accordion-item-a-chevron');
+
+    expect({ icon: marker.querySelector('[data-icon]')?.getAttribute('data-icon'), text: marker.textContent }).toEqual({ icon: 'chevronRight', text: '' });
   });
 
   it('does not toggle a disabled item', () => {

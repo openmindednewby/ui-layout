@@ -48,9 +48,8 @@ const BOX_HEADER_PADDING_V = 8;
 const BOX_BODY_PADDING_BOTTOM = 10;
 const BOX_BODY_PADDING_TOP = 2;
 const BOX_TITLE_FONT_SIZE = 14;
-const BOX_MARKER_FONT_SIZE = 13;
+const BOX_MARKER_SIZE = 14;
 const BOX_MARKER_GAP = 6;
-const BOX_MARKER = '▸'; // ▸
 
 const styles = StyleSheet.create({
   item: { borderTopWidth: StyleSheet.hairlineWidth },
@@ -81,7 +80,6 @@ const styles = StyleSheet.create({
   boxTitle: { flexShrink: 1, fontSize: BOX_TITLE_FONT_SIZE, fontWeight: TITLE_FONT_WEIGHT },
   chevron: { marginLeft: HEADER_GAP },
   marker: { marginRight: BOX_MARKER_GAP },
-  markerText: { fontSize: BOX_MARKER_FONT_SIZE, fontWeight: TITLE_FONT_WEIGHT },
   body: { paddingHorizontal: BODY_PADDING_H, paddingBottom: BODY_PADDING_V },
   boxBody: { paddingHorizontal: 0, paddingBottom: BOX_BODY_PADDING_BOTTOM, paddingTop: BOX_BODY_PADDING_TOP },
 });
@@ -243,7 +241,7 @@ export const AccordionItem = ({
                 style={[styles.marker, { transform: [{ rotate }] }]}
                 testID={chevronTestID}
               >
-                <Text style={[styles.markerText, { color: colors.textSecondary }]}>{BOX_MARKER}</Text>
+                <SvgIcon color={colors.textSecondary} name="chevronRight" size={BOX_MARKER_SIZE} />
               </Animated.View>
             ) : null}
             {titleNode}
