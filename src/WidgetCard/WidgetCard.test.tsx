@@ -1,5 +1,8 @@
 import { render, screen } from '@testing-library/react';
 
+import { UiProvider } from '@dloizides/ui-feedback';
+
+import { LIGHT_THEME } from '../__testing__/badgeThemes';
 import { WidgetCard } from './WidgetCard';
 
 describe('WidgetCard', () => {
@@ -25,5 +28,13 @@ describe('WidgetCard', () => {
     const footer = getComputedStyle(screen.getByTestId('bar').parentElement as HTMLElement);
 
     expect({ align: footer.alignItems, border: footer.borderTopWidth }).toEqual({ align: 'flex-start', border: '0px' });
+  });
+
+  it('with a theme whose elevated surface is tinted, paints the card with the card surface', () => {
+    render(<UiProvider t={(key: string): string => key} theme={LIGHT_THEME}><WidgetCard testID="card" title="Timeline"><span /></WidgetCard></UiProvider>);
+
+    const card = getComputedStyle(screen.getByTestId('card'));
+
+    expect(card.backgroundColor).toBe('rgb(255, 255, 255)');
   });
 });

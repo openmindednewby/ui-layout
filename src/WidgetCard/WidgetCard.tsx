@@ -29,7 +29,7 @@ export interface WidgetCardProps {
 export const WidgetCard = ({ title, children, icon, headerRight, footer, testID }: WidgetCardProps): React.ReactElement => {
   const { theme } = useUi();
   return (
-    <View style={[styles.card, { backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }]} testID={testID}>
+    <View style={[styles.card, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]} testID={testID}>
       <View style={styles.head}>
         {icon === undefined ? null : <View aria-hidden>{icon}</View>}
         <Text accessibilityRole="header" style={[styles.title, { color: theme.colors.text }]}>{title}</Text>
