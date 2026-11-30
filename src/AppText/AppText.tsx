@@ -15,6 +15,7 @@ export interface AppTextProps {
 }
 
 const TITLE_HEADING_LEVEL = 1;
+const QUIET_KINDS: ReadonlySet<TextKind> = new Set([TextKind.Muted, TextKind.Small, TextKind.Overline, TextKind.Caption]);
 
 const SIZES: Record<TextKind, TextStyle> = {
   [TextKind.Title]: { fontSize: 24, fontWeight: '700', lineHeight: 30 },
@@ -23,6 +24,8 @@ const SIZES: Record<TextKind, TextStyle> = {
   [TextKind.Strong]: { fontSize: 15, fontWeight: '700', lineHeight: 22 },
   [TextKind.Muted]: { fontSize: 14, lineHeight: 20 },
   [TextKind.Small]: { fontSize: 12, lineHeight: 16 },
+  [TextKind.Overline]: { fontSize: 11, fontWeight: '600', lineHeight: 16, letterSpacing: 0.66, textTransform: 'uppercase' },
+  [TextKind.Caption]: { fontSize: 12, lineHeight: 16 },
 };
 
 export const AppText = ({
@@ -33,7 +36,7 @@ export const AppText = ({
   children,
 }: AppTextProps): React.ReactElement => {
   const { theme } = useUi();
-  const quiet = kind === TextKind.Muted || kind === TextKind.Small;
+  const quiet = QUIET_KINDS.has(kind);
   const isTitle = kind === TextKind.Title;
   return (
     <Text
