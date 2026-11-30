@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { Breadcrumb } from './Breadcrumb';
+import { Breadcrumb, linkPressOf } from './Breadcrumb';
 import { actionsStyleOf } from './RecordHeader';
 import { RecordActionButton } from './RecordActionButton';
 
@@ -41,6 +41,35 @@ describe('Breadcrumb', () => {
     fireEvent.click(screen.getByTestId('crumb'));
 
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Breadcrumb href', () => {
+  it('with an href on a step, renders that step as a real link to it', () => {
+    render(<Breadcrumb accessibilityLabel="trail" items={[{ key: 'list', label: 'Applicants', href: '/applicants', onPress: jest.fn(), testID: 'crumb' }]} />);
+
+    const link = screen.getByTestId('crumb');
+
+    expect(link.closest('a')?.getAttribute('href')).toBe('/applicants');
+  });
+});
+
+describe('linkPressOf', () => {
+  it('with a plain click on a linked step, stops the page load and runs onPress', () => {
+    const onPress = jest.fn();
+    const preventDefault = jest.fn();
+
+    linkPressOf(onPress, '/applicants')({ preventDefault } as never);
+
+    expect([onPress.mock.calls.length, preventDefault.mock.calls.length]).toEqual([1, 1]);
+  });
+
+  it('with a ctrl-click on a linked step, leaves it to the browser', () => {
+    const onPress = jest.fn();
+
+    linkPressOf(onPress, '/applicants')({ ctrlKey: true, preventDefault: jest.fn() } as never);
+
+    expect(onPress).not.toHaveBeenCalled();
   });
 });
 
