@@ -230,4 +230,22 @@ describe('Accordion', () => {
 
     expect(window.getComputedStyle(title).flexShrink).toBe('1');
   });
+
+  it.each(['boxed', 'plain'] as const)('%s variant with a title and status too wide for one row, wraps the status below the title', (variant) => {
+    render(
+      <Accordion variant={variant}>
+        <AccordionItem id="a" right={<span>0-100 score, 4 bands</span>} title="How is this risk calculated?">
+          <span>Body A</span>
+        </AccordionItem>
+      </Accordion>,
+    );
+
+    const status = screen.getByTestId('accordion-item-a-right');
+
+    const row = status.parentElement as HTMLElement;
+    expect(row.contains(screen.getByTestId('accordion-item-a-title'))).toBe(true);
+    expect(window.getComputedStyle(row).flexWrap).toBe('wrap');
+    expect(window.getComputedStyle(status).flexShrink).toBe('1');
+    expect(window.getComputedStyle(status).maxWidth).toBe('100%');
+  });
 });
