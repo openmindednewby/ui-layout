@@ -52,4 +52,27 @@ describe('AppText', () => {
 
     expect(heading).toBeNull();
   });
+  it.each([TextKind.Overline, TextKind.Caption])('with the %s kind, uses the secondary ink', (kind) => {
+    render(<><AppText kind={kind} testID="actual">x</AppText><Ink ink="textSecondary" /></>);
+
+    const actual = inkOf('actual');
+
+    expect(actual).toBe(inkOf('expected'));
+  });
+
+  it('with the overline kind, draws 11/16 capitals', () => {
+    render(<AppText kind={TextKind.Overline} testID="actual">Verification</AppText>);
+
+    const style = getComputedStyle(screen.getByTestId('actual'));
+
+    expect({ size: style.fontSize, leading: style.lineHeight, transform: style.textTransform }).toEqual({ size: '11px', leading: '16px', transform: 'uppercase' });
+  });
+
+  it('with the caption kind, draws 12/16 in sentence case', () => {
+    render(<AppText kind={TextKind.Caption} testID="actual">Issuing country</AppText>);
+
+    const style = getComputedStyle(screen.getByTestId('actual'));
+
+    expect({ size: style.fontSize, leading: style.lineHeight, transform: style.textTransform }).toEqual({ size: '12px', leading: '16px', transform: '' });
+  });
 });

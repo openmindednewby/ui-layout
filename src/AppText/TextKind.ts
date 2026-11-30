@@ -5,4 +5,6 @@ export enum TextKind {
   Strong = 'strong',
   Muted = 'muted',
   Small = 'small',
+  Overline = 'overline',
+  Caption = 'caption',
 }
