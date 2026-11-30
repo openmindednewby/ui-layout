@@ -66,8 +66,8 @@ const styles = StyleSheet.create({
   headerLeft: { flexShrink: 1, flexGrow: 1 },
   headerLeftRow: { flexDirection: 'row', alignItems: 'center' },
   headerRight: { flexDirection: 'row', alignItems: 'center', marginLeft: HEADER_GAP },
-  title: { fontSize: TITLE_FONT_SIZE, fontWeight: TITLE_FONT_WEIGHT },
-  boxTitle: { fontSize: BOX_TITLE_FONT_SIZE, fontWeight: TITLE_FONT_WEIGHT },
+  title: { flexShrink: 1, fontSize: TITLE_FONT_SIZE, fontWeight: TITLE_FONT_WEIGHT },
+  boxTitle: { flexShrink: 1, fontSize: BOX_TITLE_FONT_SIZE, fontWeight: TITLE_FONT_WEIGHT },
   chevron: { marginLeft: HEADER_GAP },
   marker: { marginRight: BOX_MARKER_GAP },
   markerText: { fontSize: BOX_MARKER_FONT_SIZE, fontWeight: TITLE_FONT_WEIGHT },
@@ -196,7 +196,10 @@ export const AccordionItem = ({
 
   const titleNode =
     typeof title === 'string' ? (
-      <Text style={[boxed ? styles.boxTitle : styles.title, { color: boxed ? colors.textSecondary : colors.text }]}>
+      <Text
+        style={[boxed ? styles.boxTitle : styles.title, { color: boxed ? colors.textSecondary : colors.text }]}
+        testID={`${headerTestID}-title`}
+      >
         {title}
       </Text>
     ) : (

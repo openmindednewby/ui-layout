@@ -216,4 +216,18 @@ describe('Accordion', () => {
     expect(expanded('b')).toBe('true');
     expect(expanded('a')).toBe('false');
   });
+
+  it.each(['boxed', 'plain'] as const)('%s variant with a string title beside a status, lets the title shrink and wrap', (variant) => {
+    render(
+      <Accordion variant={variant}>
+        <AccordionItem id="a" right={<span>Medium risk</span>} title="How is this risk calculated?">
+          <span>Body A</span>
+        </AccordionItem>
+      </Accordion>,
+    );
+
+    const title = screen.getByTestId('accordion-item-a-title');
+
+    expect(window.getComputedStyle(title).flexShrink).toBe('1');
+  });
 });
