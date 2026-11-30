@@ -17,6 +17,8 @@ const styles = StyleSheet.create({
   first: { borderTopWidth: 0 },
   grow: { flex: 1, minWidth: 0, gap: NOTES_GAP },
   value: { flexShrink: 0, textAlign: 'right' },
+  valueColumn: { flex: 1, minWidth: 0, textAlign: 'left' },
+  labelColumn: { flexShrink: 0, gap: NOTES_GAP },
 });
 
 export interface FactRowProps {
@@ -24,19 +26,20 @@ export interface FactRowProps {
   value: string;
   first?: boolean;
   testID?: string;
+  labelWidth?: number;
   children?: React.ReactNode;
 }
 
-/** One FactCard row: a strong label with optional notes below it and its value on the right; `first` drops the top divider. */
-export const FactRow = ({ label, value, first = false, testID, children }: FactRowProps): React.ReactElement => {
+/** One FactCard row: a strong label with optional notes and its value on the right; `labelWidth` puts values left in one column. */
+export const FactRow = ({ label, value, first = false, testID, labelWidth, children }: FactRowProps): React.ReactElement => {
   const { theme } = useUi();
   return (
     <View style={[styles.row, { borderColor: theme.colors.border }, first && styles.first]} testID={testID}>
-      <View style={styles.grow}>
+      <View style={labelWidth === undefined ? styles.grow : [styles.labelColumn, { width: labelWidth }]} testID={testID === undefined ? undefined : `${testID}-label`}>
         <AppText kind={TextKind.Strong}>{label}</AppText>
         {children}
       </View>
-      <AppText style={styles.value} testID={testID === undefined ? undefined : `${testID}-value`}>{value}</AppText>
+      <AppText style={labelWidth === undefined ? styles.value : styles.valueColumn} testID={testID === undefined ? undefined : `${testID}-value`}>{value}</AppText>
     </View>
   );
 };
