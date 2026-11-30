@@ -29,4 +29,12 @@ describe('SectionLabel', () => {
 
     expect(heading.textContent).toBe('Documents');
   });
+
+  it('with an icon node, shows the icon instead of the glyph', () => {
+    render(<SectionLabel glyph="#" icon={<span data-testid="icon" />} label="Documents" testID="label" />);
+
+    const parts = { icon: screen.queryByTestId('icon') !== null, glyph: screen.getByTestId('label').textContent };
+
+    expect(parts).toEqual({ icon: true, glyph: 'Documents' });
+  });
 });
