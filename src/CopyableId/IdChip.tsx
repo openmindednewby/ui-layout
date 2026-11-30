@@ -3,6 +3,7 @@ import React from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
+import { SvgIcon } from '@dloizides/ui-icons';
 
 import { MIN_TARGET_PX } from '../constants';
 import { CopyStatus } from './CopyStatus';
@@ -13,8 +14,9 @@ const RADIUS = 6;
 const PAD_H = 10;
 const GAP = 6;
 const FONT_SIZE = 12;
-const COPY_GLYPH = '⧉';
-const COPIED_GLYPH = '✓';
+const COPY_ICON = 'copy';
+const COPIED_ICON = 'check';
+const ICON_SIZE = 14;
 const COMPACT_BOX_PX = 22;
 const COMPACT_INSET = (MIN_TARGET_PX - COMPACT_BOX_PX) / 2;
 const COMPACT_RADIUS = 4;
@@ -25,6 +27,7 @@ const styles = StyleSheet.create({
   chip: { alignItems: 'center', alignSelf: 'flex-start', borderRadius: RADIUS, borderWidth: 1, flexDirection: 'row', gap: GAP, maxWidth: '100%', minHeight: MIN_TARGET_PX, paddingHorizontal: PAD_H },
   text: { flexShrink: 1, fontFamily: MONO, fontSize: FONT_SIZE },
   fixed: { flexShrink: 0, fontFamily: MONO, fontSize: FONT_SIZE },
+  icon: { flexShrink: 0 },
   compactHit: { alignSelf: 'flex-start', justifyContent: 'center', marginVertical: -COMPACT_INSET, maxWidth: '100%', minHeight: MIN_TARGET_PX },
   compactBox: { alignItems: 'center', borderRadius: COMPACT_RADIUS, borderWidth: 1, flexDirection: 'row', gap: GAP, minHeight: COMPACT_BOX_PX, paddingHorizontal: COMPACT_PAD_H },
 });
@@ -56,7 +59,7 @@ export const IdChip = ({ label, value, testID, accessibilityLabel, accessibility
     <>
       <Text style={[styles.fixed, { color: theme.colors.textSecondary }]}>{label}</Text>
       <Text ellipsizeMode={ellipsis} numberOfLines={1} style={[styles.text, ink]} testID={valueTestID}>{display ?? value}</Text>
-      {copyable ? <Text aria-hidden style={[styles.fixed, ink]} testID={`${testID}-glyph`}>{status === CopyStatus.Copied ? COPIED_GLYPH : COPY_GLYPH}</Text> : null}
+      {copyable ? <View aria-hidden style={styles.icon} testID={`${testID}-glyph`}><SvgIcon color={ink.color} name={status === CopyStatus.Copied ? COPIED_ICON : COPY_ICON} size={ICON_SIZE} /></View> : null}
     </>
   );
   return (
