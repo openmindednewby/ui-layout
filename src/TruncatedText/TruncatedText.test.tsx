@@ -21,7 +21,9 @@ describe("TruncatedText", () => {
 
     const line = renderLine(onPress);
 
-    expect(line).toHaveStyle({ minHeight: "44px", minWidth: "44px" });
+    const box = window.getComputedStyle(line);
+    expect(box.minHeight).toBe("44px");
+    expect(box.minWidth).toBe("44px");
   });
 
   it("without onPress or href, keeps the plain text box", () => {
@@ -29,6 +31,6 @@ describe("TruncatedText", () => {
 
     const line = renderLine(onPress);
 
-    expect(line).not.toHaveStyle({ minHeight: "44px" });
+    expect(window.getComputedStyle(line).minHeight).not.toBe("44px");
   });
 });
