@@ -32,6 +32,7 @@ import React, { useCallback, useMemo, useRef } from "react";
 
 import { Platform, StyleSheet, Text, type TextStyle } from "react-native";
 
+import { pressTargetStyle } from "./pressTarget";
 import { formatUrlForDisplay, truncateMiddle } from "./truncate";
 import { useAvailableWidth } from "./useAvailableWidth";
 
@@ -114,16 +115,20 @@ export const TruncatedText = ({
     return budget === UNMEASURED ? source : truncateMiddle(source, budget);
   }, [value, isUrl, width, fontSize]);
 
+  const isPressable = onPress !== undefined || href !== undefined;
+  const hitBox = useMemo(
+    () => (isPressable ? pressTargetStyle(fontSize, flatStyle.lineHeight) : null),
+    [isPressable, fontSize, flatStyle.lineHeight],
+  );
+
   return (
     <Text
       ref={attachRef}
       onLayout={onLayout}
       numberOfLines={1}
-      style={[styles.base, styles.fill, style]}
+      style={[styles.base, styles.fill, hitBox, style]}
       testID={testID}
-      accessibilityRole={
-        onPress !== undefined || href !== undefined ? "link" : "text"
-      }
+      accessibilityRole={isPressable ? "link" : "text"}
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={accessibilityHint}
       onPress={onPress}
