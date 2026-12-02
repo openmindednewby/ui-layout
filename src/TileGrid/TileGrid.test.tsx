@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { Text } from 'react-native';
 
-import { TileGrid, tileColumnsAt, tileWidthAt } from './TileGrid';
+import { TileGrid, tileBasisOf, tileColumnsAt, tileWidthAt } from './TileGrid';
 
 const PHONE_CONTENT = 336;
 const DESKTOP_CONTENT = 1200;
@@ -49,5 +49,13 @@ describe('TileGrid', () => {
     const third = screen.getByTestId('tiles-tile-2');
 
     expect(third.textContent).toBe('C');
+  });
+});
+
+describe('tileBasisOf', () => {
+  it('with four columns, gives each tile a quarter of the row', () => {
+    const basis = tileBasisOf(4);
+
+    expect(basis).toBe('25%');
   });
 });

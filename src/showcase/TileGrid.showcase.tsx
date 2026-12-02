@@ -16,10 +16,11 @@ const tile = (label: string): React.ReactElement => (
   </View>
 );
 
-/** Showcase story: the same five status tiles in a 336 px phone column (two per row) and a 1000 px column (five in one row, maxColumns 5). */
+/** Showcase story: the same five status tiles in a 336 px phone column (two per row), in a shrink-wrapping row in that column (stays at column width) and a 1000 px column (five in one row, maxColumns 5). */
 export const TileGridShowcase = (): React.ReactElement => (
   <View style={{ gap: SECTION_GAP }}>
     <View style={{ width: PHONE_COLUMN }}><TileGrid maxColumns={TILES.length} minTileWidth={MIN_TILE} testID="tile-grid-phone">{TILES.map(tile)}</TileGrid></View>
+    <View style={{ width: PHONE_COLUMN }}><View style={{ flexDirection: 'row' }}><TileGrid maxColumns={3} minTileWidth={MIN_TILE} testID="tile-grid-shrink-wrap">{TILES.map(tile)}</TileGrid></View></View>
     <View style={{ width: WIDE_COLUMN }}><TileGrid maxColumns={TILES.length} minTileWidth={MIN_TILE} testID="tile-grid-wide">{TILES.map(tile)}</TileGrid></View>
   </View>
 );

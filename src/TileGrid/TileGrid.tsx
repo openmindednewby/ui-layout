@@ -1,13 +1,18 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 
 import { StyleSheet, View } from 'react-native';
+import type { LayoutChangeEvent } from 'react-native';
+
+import { nextGridMeasure, UNMEASURED } from './gridMeasure';
 
 const DEFAULT_GAP = 8;
 const ONE_COLUMN = 1;
+const FULL_PERCENT = 100;
+const HALF = 2;
 
 const styles = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  tile: { minWidth: 0 },
+  grid: { alignSelf: 'stretch', flexDirection: 'row', flexWrap: 'wrap' },
+  tile: { flexGrow: 0, flexShrink: 0, minWidth: 0 },
 });
 
 export interface TileGridProps {
@@ -31,15 +36,22 @@ export function tileWidthAt(width: number, columns: number, gap: number): number
   return (width - gap * (columns - ONE_COLUMN)) / columns;
 }
 
-/** Equal-width tiles in as many columns as the container (not the window) fits, wrapping onto new rows; a phone gets two short tiles per row instead of one tall stack. */
+/** The share of the row one tile takes, as a percentage, so tile widths never feed back into the grid width. */
+export function tileBasisOf(columns: number): `${number}%` {
+  return `${FULL_PERCENT / columns}%`;
+}
+
+/** Equal-width tiles in as many columns as the container (not the window) fits, wrapping onto new rows; tiles are sized by percentage, the measured width only picks the column count. */
 export const TileGrid = ({ children, minTileWidth, maxColumns = Number.MAX_SAFE_INTEGER, gap = DEFAULT_GAP, testID }: TileGridProps): React.ReactElement => {
-  const [width, setWidth] = useState<number | null>(null);
-  const columns = tileColumnsAt(width, minTileWidth, gap, maxColumns);
-  const tileWidth = width === null ? '100%' : tileWidthAt(width, columns, gap);
+  const [measure, setMeasure] = useState(UNMEASURED);
+  const columnsAt = useCallback((width: number | null) => tileColumnsAt(width === null ? null : width - gap, minTileWidth, gap, maxColumns), [gap, minTileWidth, maxColumns]);
+  const onLayout = useCallback((event: LayoutChangeEvent) => setMeasure((prev) => nextGridMeasure(prev, event.nativeEvent.layout.width, columnsAt)), [columnsAt]);
+  const basis = tileBasisOf(columnsAt(measure.width));
+  const half = gap / HALF;
   return (
-    <View style={[styles.grid, { gap }]} testID={testID} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+    <View style={[styles.grid, { marginBottom: -gap, marginHorizontal: -half }]} testID={testID} onLayout={onLayout}>
       {React.Children.toArray(children).map((child, index) => (
-        <View key={React.isValidElement(child) && child.key !== null ? child.key : index} style={[styles.tile, { width: tileWidth }]} testID={testID === undefined ? undefined : `${testID}-tile-${index}`}>{child}</View>
+        <View key={React.isValidElement(child) && child.key !== null ? child.key : index} style={[styles.tile, { flexBasis: basis, maxWidth: basis, paddingBottom: gap, paddingHorizontal: half }]} testID={testID === undefined ? undefined : `${testID}-tile-${index}`}>{child}</View>
       ))}
     </View>
   );
