@@ -91,7 +91,8 @@ export type { AccordionVariant } from './Accordion/AccordionVariant';
 
 export { TruncatedText } from './TruncatedText/TruncatedText';
 export type { TruncatedTextProps } from './TruncatedText/TruncatedText';
-export { truncateMiddle, formatUrlForDisplay, ELLIPSIS } from './TruncatedText/truncate';
+export { truncateMiddle, formatUrlForDisplay, fitToBudget, ELLIPSIS } from './TruncatedText/truncate';
+export { EllipsisAt } from './TruncatedText/EllipsisAt';
 
 export { CopyableId } from './CopyableId/CopyableId';
 export type { CopyableIdProps } from './CopyableId/CopyableId';

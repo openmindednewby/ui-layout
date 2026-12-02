@@ -34,7 +34,8 @@ import { Platform, StyleSheet, Text, type TextStyle } from "react-native";
 
 import { useFitBudget } from "./fitBudget";
 import { pressTargetStyle } from "./pressTarget";
-import { formatUrlForDisplay, truncateMiddle } from "./truncate";
+import { EllipsisAt } from "./EllipsisAt";
+import { fitToBudget, formatUrlForDisplay } from "./truncate";
 import { useAvailableWidth } from "./useAvailableWidth";
 
 /**
@@ -63,6 +64,8 @@ export interface TruncatedTextProps {
   isUrl?: boolean;
   /** Web only: render a real `<a href>`, so middle-click and "copy link address" work. */
   href?: string;
+  /** Where the cut shows: `Middle` (default) for ids and urls, `End` for titles. */
+  ellipsisAt?: EllipsisAt;
   onPress?: () => void;
   style?: TextStyle | TextStyle[];
   testID: string;
@@ -80,6 +83,7 @@ export const TruncatedText = ({
   value,
   isUrl = false,
   href,
+  ellipsisAt = EllipsisAt.Middle,
   onPress,
   style,
   testID,
@@ -114,8 +118,8 @@ export const TruncatedText = ({
   const budget = useFitBudget({ hostRef, estimate, resetKey: `${width}|${value}` });
   const display = useMemo(() => {
     const source = isUrl ? formatUrlForDisplay(value) : value;
-    return budget === UNMEASURED ? source : truncateMiddle(source, budget);
-  }, [value, isUrl, budget]);
+    return fitToBudget(source, budget, ellipsisAt);
+  }, [value, isUrl, budget, ellipsisAt]);
 
   const isPressable = onPress !== undefined || href !== undefined;
   const hitBox = useMemo(
