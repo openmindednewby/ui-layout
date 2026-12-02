@@ -36,6 +36,10 @@ export interface ThumbnailSlotProps {
   testID: string;
   colors?: ThumbnailSlotColors;
   image?: ThumbnailSlotImage;
+  /** Frame width in px; default 72. */
+  size?: number;
+  /** Frame width over height; default 1 (square). */
+  aspectRatio?: number;
 }
 
 /** The slot colours: the given ones, else the theme's border, background and text colours. */
@@ -44,11 +48,11 @@ export function thumbnailColorsOf(theme: UiTheme, colors?: ThumbnailSlotColors):
 }
 
 /** A labelled thumbnail frame showing the image when given, else a short mark as placeholder. */
-export const ThumbnailSlot = ({ mark, caption, testID, colors, image }: ThumbnailSlotProps): React.ReactElement => {
+export const ThumbnailSlot = ({ mark, caption, testID, colors, image, size = SIZE, aspectRatio = 1 }: ThumbnailSlotProps): React.ReactElement => {
   const paint = thumbnailColorsOf(useUi().theme, colors);
   return (
-    <View style={styles.root} testID={testID}>
-      <View style={[styles.box, image ? styles.filled : null, { backgroundColor: paint.fill, borderColor: paint.border }]} testID={`${testID}-box`}>
+    <View style={[styles.root, { width: size }]} testID={testID}>
+      <View style={[styles.box, image ? styles.filled : null, { backgroundColor: paint.fill, borderColor: paint.border, height: Math.round(size / aspectRatio), width: size }]} testID={`${testID}-box`}>
         {image ? (
           <Image accessibilityLabel={image.accessibilityLabel} accessibilityRole="image" resizeMode="cover" source={{ uri: image.uri }} style={styles.image} testID={`${testID}-image`} />
         ) : (
