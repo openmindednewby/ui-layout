@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.0
+
+- `ConfirmDialog`: optional `children` slot rendered in `${testID}-slot` between the message and the buttons (web + native); `confirmTestID` / `cancelTestID` unchanged.
+- `StickyActionBar`: `dock` prop with the `StickyActionBarDock` enum; `Always` docks the bar to the bottom edge at every width, default `Responsive` keeps the old behaviour.
+
 ## 1.83.0
 
 - `TapToOpenPreview`: the toggle overlays the slot so the paper keeps its width; StickyPreview `onSpaceShort` closes an opened preview when it next sticks.
