@@ -248,5 +248,7 @@ export { SummaryDisclosure } from './SummaryDisclosure/SummaryDisclosure';
 export type { SummaryDisclosureProps } from './SummaryDisclosure/SummaryDisclosure';
 export { SplitColumns, isSplitAt } from './SplitColumns/SplitColumns';
 export type { SplitColumnsProps } from './SplitColumns/SplitColumns';
+export { TileGrid, tileColumnsAt, tileWidthAt } from './TileGrid';
+export type { TileGridProps } from './TileGrid';
 export { ThumbnailSlot, thumbnailColorsOf } from './ThumbnailSlot/ThumbnailSlot';
 export type { ThumbnailSlotColors, ThumbnailSlotImage, ThumbnailSlotProps } from './ThumbnailSlot/ThumbnailSlot';
