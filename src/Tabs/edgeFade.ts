@@ -15,6 +15,9 @@ export function showsEdgeFade({ contentWidth, viewportWidth, offset }: EdgeFadeM
   return contentWidth - viewportWidth - offset > SLACK_PX;
 }
 
+/** Scroll event throttle for a strip that tracks its edge fade. */
+export const EDGE_FADE_SCROLL_THROTTLE_MS = 16;
+
 export interface EdgeFadeHandlers {
   visible: boolean;
   metrics: EdgeFadeMetrics;
