@@ -13,7 +13,7 @@
  */
 import React from 'react';
 
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@dloizides/ui-buttons';
 import { useUi } from '@dloizides/ui-feedback';
@@ -24,9 +24,11 @@ import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
 
 const MESSAGE_FONT_SIZE = 14;
 const MESSAGE_LINE_HEIGHT = 20;
+const SLOT_GAP = 12;
 
 const styles = StyleSheet.create({
   message: { fontSize: MESSAGE_FONT_SIZE, lineHeight: MESSAGE_LINE_HEIGHT },
+  slot: { marginTop: SLOT_GAP },
 });
 
 export interface ConfirmDialogProps {
@@ -42,6 +44,8 @@ export interface ConfirmDialogProps {
   cancelLabel?: string;
   /** Red `danger` Confirm for an irreversible action. Default `false` (blue `primary`). */
   destructive?: boolean;
+  /** Extra content between the message and the buttons, e.g. a reason field. Wrapped in `${testID}-slot`. */
+  children?: React.ReactNode;
   /** Called when the user presses Confirm. */
   onConfirm: () => void;
   /** Called by Cancel, the backdrop, and Escape. */
@@ -65,6 +69,7 @@ export const ConfirmDialog = ({
   confirmLabel,
   cancelLabel,
   destructive = false,
+  children,
   onConfirm,
   onCancel,
   busy = false,
@@ -122,6 +127,7 @@ export const ConfirmDialog = ({
       <Text style={[styles.message, { color: theme.colors.text }]} testID={`${testID}-message`}>
         {message}
       </Text>
+      {children !== undefined && children !== null ? <View style={styles.slot} testID={`${testID}-slot`}>{children}</View> : null}
     </Modal>
   );
 };

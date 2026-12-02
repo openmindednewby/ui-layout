@@ -169,6 +169,7 @@ export { ToggleSection } from './ToggleSection/ToggleSection';
 export type { ToggleSectionProps } from './ToggleSection/ToggleSection';
 export { StickyActionBar } from './StickyActionBar/StickyActionBar';
 export type { StickyActionBarProps } from './StickyActionBar/StickyActionBar';
+export { StickyActionBarDock } from './StickyActionBar/StickyActionBarDock';
 export { PageHead } from './PageHead/PageHead';
 export type { PageHeadProps } from './PageHead/PageHead';
 export { resolveTintColors } from './StatusBadge/toneColors';
