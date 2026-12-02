@@ -1,3 +1,5 @@
+import { EllipsisAt } from './EllipsisAt';
+
 /**
  * Pure truncation helpers for `TruncatedText`.
  *
@@ -58,4 +60,10 @@ export function formatUrlForDisplay(value: string): string {
   const withoutWww = withoutScheme.replace(WWW_PREFIX, '');
   const trimmed = withoutWww.replace(TRAILING_SLASH, '');
   return trimmed.length > 0 ? trimmed : value;
+}
+
+/** The text to show for a character budget: whole while unmeasured or when the line ellipsis cuts at the end, else cut in the middle. */
+export function fitToBudget(value: string, budget: number, at: EllipsisAt): string {
+  if (budget <= 0 || at === EllipsisAt.End) return value;
+  return truncateMiddle(value, budget);
 }
