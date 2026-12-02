@@ -37,6 +37,8 @@ import {
 import { useUi } from '@dloizides/ui-feedback';
 
 import { MIN_TARGET_PX } from '../constants';
+import { EdgeFadeStrip } from './EdgeFadeStrip';
+import { EDGE_FADE_SCROLL_THROTTLE_MS, useEdgeFade } from './edgeFade';
 import { TabsCollapsedTrigger } from './TabsCollapsedTrigger';
 import { TabsMenu } from './TabsMenu';
 import { TABS_COLLAPSE_BREAKPOINT, useTabsCollapsed } from './tabsResponsive';
@@ -197,9 +199,11 @@ const WideTabStrip = ({
   textSecondary,
   surfaceElevated,
   stripStyle,
-}: WideTabStripProps): React.ReactElement => (
+}: WideTabStripProps): React.ReactElement => {
+  const fade = useEdgeFade();
+  return (
   <View style={[styles.stripOuter, { borderBottomColor: borderColor }]}>
-    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+    <ScrollView horizontal scrollEventThrottle={EDGE_FADE_SCROLL_THROTTLE_MS} showsHorizontalScrollIndicator={false} onContentSizeChange={fade.onContentSizeChange} onLayout={fade.onLayout} onScroll={fade.onScroll}>
       <View accessibilityHint={accessibilityHint} accessibilityRole="tablist" aria-label={accessibilityLabel} style={[styles.strip, stripStyle]}>
         {tabs.map((tab) => {
           const selected = tab.key === activeKey;
@@ -225,8 +229,10 @@ const WideTabStrip = ({
         })}
       </View>
     </ScrollView>
+    {fade.visible ? <EdgeFadeStrip color={surfaceElevated} testID={`${idPrefix}-strip-fade`} /> : null}
   </View>
-);
+  );
+};
 
 /**
  * A controlled tabbed section shell. Renders the active tab's panel plus either

@@ -32,6 +32,7 @@ import React, { useCallback, useMemo, useRef } from "react";
 
 import { Platform, StyleSheet, Text, type TextStyle } from "react-native";
 
+import { useFitBudget } from "./fitBudget";
 import { pressTargetStyle } from "./pressTarget";
 import { formatUrlForDisplay, truncateMiddle } from "./truncate";
 import { useAvailableWidth } from "./useAvailableWidth";
@@ -109,11 +110,12 @@ export const TruncatedText = ({
   );
   const fontSize = flatStyle.fontSize ?? DEFAULT_FONT_SIZE;
 
+  const estimate = charBudget(width, fontSize);
+  const budget = useFitBudget({ hostRef, estimate, resetKey: `${width}|${value}` });
   const display = useMemo(() => {
     const source = isUrl ? formatUrlForDisplay(value) : value;
-    const budget = charBudget(width, fontSize);
     return budget === UNMEASURED ? source : truncateMiddle(source, budget);
-  }, [value, isUrl, width, fontSize]);
+  }, [value, isUrl, budget]);
 
   const isPressable = onPress !== undefined || href !== undefined;
   const hitBox = useMemo(

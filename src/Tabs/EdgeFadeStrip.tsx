@@ -11,8 +11,8 @@ const styles = StyleSheet.create({
 });
 
 /** A stepped end-edge fade that hints more content scrolls in from the right. */
-export const EdgeFadeStrip = ({ color }: { color: string }): React.ReactElement => (
-  <View aria-hidden pointerEvents="none" style={styles.fade}>
+export const EdgeFadeStrip = ({ color, testID }: { color: string; testID?: string }): React.ReactElement => (
+  <View aria-hidden pointerEvents="none" style={styles.fade} testID={testID}>
     {STEP_OPACITIES.map((opacity) => <View key={opacity} style={[styles.step, { backgroundColor: color, opacity }]} />)}
   </View>
 );
