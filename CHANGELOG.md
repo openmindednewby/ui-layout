@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.1
+
+- `InlineBanner` and `AlertBand`: in light mode a tone scale whose tint equals its main colour, or cannot be measured, gets a light wash mixed from the tone instead of the full colour, so the text reaches 4.5:1.
+- `AlertBand`: the reason line is moved toward the theme text until it reaches 4.5:1 on the band.
+
 ## 1.95.0
 
 - `ConfirmDialog`: optional `children` slot rendered in `${testID}-slot` between the message and the buttons (web + native); `confirmTestID` / `cancelTestID` unchanged.

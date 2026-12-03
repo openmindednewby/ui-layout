@@ -1,4 +1,4 @@
-import { isHexColor, ON_BRAND_LIGHT_INK, resolveOnBrand, UI_DEEP_STEP, UI_MAIN_STEP, UI_TINT_STEP } from '@dloizides/design-tokens';
+import { AA_NORMAL_TEXT_RATIO, contrastRatio, isHexColor, ON_BRAND_LIGHT_INK, resolveOnBrand, UI_DEEP_STEP, UI_MAIN_STEP, UI_TINT_STEP } from '@dloizides/design-tokens';
 import type { UiTheme } from '@dloizides/ui-feedback';
 
 import { compositeOver, readableRawInk } from '../StatusBadge/rawInk';
@@ -37,13 +37,24 @@ function darkColors(theme: UiTheme, scale: Scale): BannerColors {
   return { ink: readableRawInk(theme, main, fill, fill), border: main, fill };
 }
 
+function canMixWash(theme: UiTheme, scale: Scale): boolean {
+  return isHexColor(scale[UI_DEEP_STEP] ?? scale[UI_MAIN_STEP] ?? theme.colors.text) && isHexColor(theme.colors.surface);
+}
+
+function isWash(theme: UiTheme, scale: Scale, tint: string | undefined): tint is string {
+  if (tint === undefined || tint === scale[UI_MAIN_STEP] || tint === scale[UI_DEEP_STEP]) return false;
+  if (!isHexColor(tint)) return !canMixWash(theme, scale);
+  return !isHexColor(theme.colors.text) || contrastRatio(theme.colors.text, tint) >= AA_NORMAL_TEXT_RATIO;
+}
+
 function lightColors(theme: UiTheme, scale: Scale): BannerColors {
   const deep = scale[UI_DEEP_STEP] ?? scale[UI_MAIN_STEP] ?? theme.colors.text;
-  const fill = scale[UI_TINT_STEP] ?? scale[WASH_STEP] ?? washOver(theme, deep, LIGHT_WASH_ALPHA);
+  const tint = [scale[UI_TINT_STEP], scale[WASH_STEP]].find((step) => isWash(theme, scale, step));
+  const fill = tint ?? washOver(theme, deep, LIGHT_WASH_ALPHA);
   return { ink: readableRawInk(theme, deep, fill, fill), border: deep, fill };
 }
 
-/** Ink, border and fill of an inline banner from its tone's semantic scale: a light wash in light mode, a dark tinted fill with light ink in dark mode; ink always reaches 4.5:1. */
+/** Ink, border and fill of an inline banner from its tone's semantic scale: a light wash in light mode (mixed from the tone when the scale has no separate, measurable tint), a dark tinted fill with light ink in dark mode; ink always reaches 4.5:1. */
 export function resolveBannerColors(theme: UiTheme, tone: BannerTone): BannerColors {
   const scale = scaleFor(theme, tone);
   return isDarkSurface(theme) ? darkColors(theme, scale) : lightColors(theme, scale);

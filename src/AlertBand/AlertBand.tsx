@@ -6,6 +6,7 @@ import { useUi } from '@dloizides/ui-feedback';
 
 import { BannerTone } from '../InlineBanner/BannerTone';
 import { resolveBannerColors } from '../InlineBanner/bannerColors';
+import { readableRawInk } from '../StatusBadge/rawInk';
 
 import type { UiTheme } from '@dloizides/ui-feedback';
 
@@ -48,7 +49,7 @@ export interface AlertBandProps {
 export function alertBandColorsOf(theme: UiTheme, tone: BannerTone, colors?: AlertBandColors): AlertBandColors {
   if (colors !== undefined) return colors;
   const banner = resolveBannerColors(theme, tone);
-  return { background: banner.fill, border: banner.border, text: banner.ink, muted: theme.colors.textSecondary };
+  return { background: banner.fill, border: banner.border, text: banner.ink, muted: readableRawInk(theme, theme.colors.textSecondary, banner.fill, banner.fill) };
 }
 
 /** A tinted alert band: icon, bold title and one-line reason on the left, the action that settles it on the right (under it when narrow). */
