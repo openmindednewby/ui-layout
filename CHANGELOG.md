@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.96.0
+
+- `StatusBadge` opt-in `toneGlyph`: shows the tone's glyph (neutral –, info i, success ✓, warning !, danger ✕) before the label when no `icon` is given, so a check chip never relies on colour alone. `TONE_GLYPH` exported. Defaults unchanged.
+
 ## 1.95.1
 
 - `InlineBanner` and `AlertBand`: in light mode a tone scale whose tint equals its main colour, or cannot be measured, gets a light wash mixed from the tone instead of the full colour, so the text reaches 4.5:1.

@@ -14,6 +14,7 @@ import { BadgeSize } from './BadgeSize';
 import { BadgeTone } from './BadgeTone';
 import { readableRawInk } from './rawInk';
 import { resolveToneColors } from './toneColors';
+import { TONE_GLYPH } from './toneGlyph';
 
 const DEFAULT_PADDING_H = 10;
 const DEFAULT_PADDING_V = 4;
@@ -66,6 +67,8 @@ export interface StatusBadgeProps {
   backgroundColor?: string;
   icon?: React.ReactNode;
   dashed?: boolean;
+  /** Shows the tone's glyph before the label when no `icon` is given. */
+  toneGlyph?: boolean;
   /** `BadgeSize.Compact` is the chip for a compact table cell. Default regular. */
   size?: BadgeSize;
   testID?: string;
@@ -80,6 +83,7 @@ export const StatusBadge = ({
   backgroundColor: rawBackground,
   icon,
   dashed = false,
+  toneGlyph = false,
   size = BadgeSize.Regular,
   testID = LAYOUT_TEST_IDS.statusLabel,
   accessibilityLabel,
@@ -96,8 +100,10 @@ export const StatusBadge = ({
   const dynamicBadge = useMemo(() => ({ backgroundColor }), [backgroundColor]);
   const dashedColor = useMemo(() => ({ borderColor: color }), [color]);
   const dynamicText = useMemo(() => ({ color }), [color]);
-  const hasIcon = icon !== undefined && icon !== null;
   const compact = size === BadgeSize.Compact;
+  const glyph = toneGlyph ? <Text style={[styles.text, compact && styles.textCompact, dynamicText]} testID={`${testID}-glyph`}>{TONE_GLYPH[tone]}</Text> : null;
+  const shown = icon ?? glyph;
+  const hasIcon = shown !== undefined && shown !== null;
 
   return (
     <View
@@ -106,7 +112,7 @@ export const StatusBadge = ({
       style={[styles.badge, compact && styles.badgeCompact, hasIcon && styles.badgeWithIcon, dynamicBadge, dashed && styles.badgeDashed, dashed && dashedColor]}
       testID={testID}
     >
-      {hasIcon ? <View aria-hidden>{icon}</View> : null}
+      {hasIcon ? <View aria-hidden>{shown}</View> : null}
       <Text style={[styles.text, compact && styles.textCompact, dynamicText]}>{label}</Text>
     </View>
   );
