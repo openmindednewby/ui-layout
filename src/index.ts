@@ -17,6 +17,7 @@ export type { StatusBadgeProps } from './StatusBadge/StatusBadge';
 export { BadgeTone } from './StatusBadge/BadgeTone';
 export { BadgeSize } from './StatusBadge/BadgeSize';
 export { resolveToneColors } from './StatusBadge/toneColors';
+export { TONE_GLYPH } from './StatusBadge/toneGlyph';
 export type { ToneColors } from './StatusBadge/toneColors';
 export { CountBadge } from './CountBadge/CountBadge';
 export type { CountBadgeProps } from './CountBadge/CountBadge';
