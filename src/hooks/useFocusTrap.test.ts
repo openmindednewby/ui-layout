@@ -38,7 +38,31 @@ function asViewRef(ref: { current: HTMLElement | null }): RefObject<View | null>
   return ref as unknown as RefObject<View | null>;
 }
 
+interface ClosableTrap {
+  close: () => void;
+  unmount: () => void;
+}
+
+function addButton(id: string): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.id = id;
+  document.body.appendChild(button);
+  return button;
+}
+
+async function openTrapFromDetachedOpener(): Promise<ClosableTrap> {
+  addButton('thumb-a').focus();
+  const dialog = buildDialog();
+  const hook = renderHook(({ on }) => useFocusTrap(asViewRef({ current: dialog }), on, undefined, 'thumb-a'), { initialProps: { on: true } });
+  await Promise.resolve();
+  document.getElementById('thumb-a')?.remove();
+  addButton('thumb-a');
+  dialog.querySelector('button')?.focus();
+  return { close: () => hook.rerender({ on: false }), unmount: hook.unmount };
+}
+
 afterEach(() => {
+  jest.useRealTimers();
   jest.restoreAllMocks();
   document.body.innerHTML = '';
 });
@@ -66,5 +90,49 @@ describe('useFocusTrap', () => {
     frames.runAll();
 
     expect(window.requestAnimationFrame).toHaveBeenCalledTimes(MAX_ATTACH_FRAMES);
+  });
+
+  it('with the opener drawn again while open, returns focus to the new element named by returnFocusID', async () => {
+    jest.useFakeTimers({ doNotFake: ['queueMicrotask'] });
+    const trap = await openTrapFromDetachedOpener();
+    trap.close();
+
+    jest.runAllTimers();
+
+    expect(document.activeElement).toBe(document.getElementById('thumb-a'));
+  });
+
+  it('with focus moved outside the dialog by the user, leaves it where it is', async () => {
+    jest.useFakeTimers({ doNotFake: ['queueMicrotask'] });
+    const trap = await openTrapFromDetachedOpener();
+    const elsewhere = addButton('elsewhere');
+    elsewhere.focus();
+    trap.close();
+
+    jest.runAllTimers();
+
+    expect(document.activeElement).toBe(elsewhere);
+  });
+
+  it('with the dialog unmounted before the deferred return runs, cancels the pending timer', async () => {
+    jest.useFakeTimers({ doNotFake: ['queueMicrotask'] });
+    const trap = await openTrapFromDetachedOpener();
+    trap.close();
+
+    trap.unmount();
+
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it('with an opener still on the page, returns focus to it at once', () => {
+    const opener = addButton('opener');
+    opener.focus();
+    const dialog = buildDialog();
+    const hook = renderHook(({ on }) => useFocusTrap(asViewRef({ current: dialog }), on), { initialProps: { on: true } });
+    dialog.querySelector('button')?.focus();
+
+    hook.rerender({ on: false });
+
+    expect(document.activeElement).toBe(opener);
   });
 });
