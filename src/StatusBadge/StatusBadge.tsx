@@ -50,6 +50,13 @@ const styles = StyleSheet.create({
     paddingVertical: COMPACT_PADDING_V,
     borderRadius: COMPACT_RADIUS,
   },
+  badgeWrap: {
+    flexShrink: 1,
+    minWidth: 0,
+  },
+  textWrap: {
+    minWidth: 0,
+  },
   textCompact: {
     lineHeight: COMPACT_LINE_HEIGHT,
   },
@@ -71,6 +78,8 @@ export interface StatusBadgeProps {
   toneGlyph?: boolean;
   /** `BadgeSize.Compact` is the chip for a compact table cell. Default regular. */
   size?: BadgeSize;
+  /** Lets the pill shrink to its cell so a long label wraps onto more lines. */
+  wrap?: boolean;
   testID?: string;
   accessibilityLabel?: string;
   accessibilityHint?: string;
@@ -85,6 +94,7 @@ export const StatusBadge = ({
   dashed = false,
   toneGlyph = false,
   size = BadgeSize.Regular,
+  wrap = false,
   testID = LAYOUT_TEST_IDS.statusLabel,
   accessibilityLabel,
   accessibilityHint,
@@ -109,11 +119,11 @@ export const StatusBadge = ({
     <View
       accessibilityHint={accessibilityHint ?? t(LAYOUT_I18N.statusBadgeHint)}
       accessibilityLabel={accessibilityLabel ?? label}
-      style={[styles.badge, compact && styles.badgeCompact, hasIcon && styles.badgeWithIcon, dynamicBadge, dashed && styles.badgeDashed, dashed && dashedColor]}
+      style={[styles.badge, compact && styles.badgeCompact, wrap && styles.badgeWrap, hasIcon && styles.badgeWithIcon, dynamicBadge, dashed && styles.badgeDashed, dashed && dashedColor]}
       testID={testID}
     >
       {hasIcon ? <View aria-hidden>{shown}</View> : null}
-      <Text style={[styles.text, compact && styles.textCompact, dynamicText]}>{label}</Text>
+      <Text style={[styles.text, compact && styles.textCompact, wrap && styles.textWrap, dynamicText]}>{label}</Text>
     </View>
   );
 };

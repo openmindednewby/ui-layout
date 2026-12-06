@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
   chipRow: { alignItems: 'center', flexDirection: 'row', gap: CHIP_GAP, paddingVertical: CHIP_PAD_V },
   chipWrap: { flexWrap: 'wrap' },
   strip: { position: 'relative', width: '100%' },
+  underlineWrap: { flexDirection: 'row', flexWrap: 'wrap', width: '100%' },
 });
 
 export interface UnderlineTabsProps {
@@ -39,7 +40,7 @@ export interface UnderlineTabsProps {
   activeTextColor?: string;
 }
 
-/** A full-width tab strip: underline tabs (default) or a pill-chip jump row (`variant` Chips), with an optional count per tab. */
+/** A full-width tab strip: underline tabs (default) or a pill-chip jump row (`variant` Chips), with an optional count per tab; `chipOverflow` Wrap wraps either variant onto more rows. */
 export const UnderlineTabs = ({ tabs, activeKey, onChange, accessibilityLabel, accessibilityHint, underlineColor, fadeColor, testID, variant = TabsVariant.Underline, chipOverflow = ChipOverflow.Scroll, activeFillColor, activeTextColor }: UnderlineTabsProps): React.ReactElement => {
   const { theme } = useUi();
   const underline = underlineColor ?? theme.palette.primary[DEFAULT_UNDERLINE_STEP];
@@ -49,14 +50,15 @@ export const UnderlineTabs = ({ tabs, activeKey, onChange, accessibilityLabel, a
     const item = { tab, selected: tab.key === activeKey, onChange, activeText: activeTextColor };
     return chips ? <ChipTabItem key={tab.key} {...item} activeFill={activeFillColor} /> : <UnderlineTabItem key={tab.key} {...item} underline={underline} />;
   });
-  const stripStyle = chips ? styles.strip : [styles.strip, { borderBottomColor: theme.colors.border, borderBottomWidth: 1 }];
-  if (chips && chipOverflow === ChipOverflow.Wrap) {
+  const border = { borderBottomColor: theme.colors.border, borderBottomWidth: 1 };
+  if (chipOverflow === ChipOverflow.Wrap) {
     return (
-      <View accessibilityHint={accessibilityHint} accessibilityRole="tablist" aria-label={accessibilityLabel} style={[styles.chipRow, styles.chipWrap]} testID={testID}>
+      <View accessibilityHint={accessibilityHint} accessibilityRole="tablist" aria-label={accessibilityLabel} style={chips ? [styles.chipRow, styles.chipWrap] : [styles.underlineWrap, border]} testID={testID}>
         {items}
       </View>
     );
   }
+  const stripStyle = chips ? styles.strip : [styles.strip, border];
   return (
     <View style={stripStyle} testID={testID}>
       <ScrollView horizontal accessibilityHint={accessibilityHint} accessibilityRole="tablist" aria-label={accessibilityLabel} contentContainerStyle={chips ? styles.chipRow : undefined} scrollEventThrottle={SCROLL_THROTTLE_MS} showsHorizontalScrollIndicator={false} onContentSizeChange={fade.onContentSizeChange} onLayout={fade.onLayout} onScroll={fade.onScroll}>
