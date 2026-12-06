@@ -147,6 +147,8 @@ export interface ModalProps {
   accessibilityLabel?: string;
   /** testID focused on open (web); the dialog's own testID focuses the dialog. Default: autoFocus child, else first focusable. */
   initialFocusTestID?: string;
+  /** nativeID focused on close (web) when a redraw detached the opener, e.g. a list thumbnail drawn again while open. */
+  returnFocusID?: string;
 }
 
 export const Modal = ({
@@ -160,6 +162,7 @@ export const Modal = ({
   testID = LAYOUT_TEST_IDS.modal,
   accessibilityLabel,
   initialFocusTestID,
+  returnFocusID,
 }: ModalProps): React.ReactElement => {
   const { theme, t } = useUi();
   const dialogRef = useRef<View>(null);
@@ -172,7 +175,7 @@ export const Modal = ({
   const panel = useEnterExit({ visible, fromScale: PANEL_ENTER_SCALE });
   const mounted = panel.mounted || backdrop.mounted;
 
-  useFocusTrap(dialogRef, visible, initialFocusTestID);
+  useFocusTrap(dialogRef, visible, initialFocusTestID, returnFocusID);
   useEscapeKey(visible, onClose);
   useScrollLock(visible);
 

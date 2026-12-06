@@ -1,12 +1,3 @@
-/**
- * Traps keyboard focus within a container element on web.
- * No-op on native platforms where `<Modal>` handles focus containment.
- *
- * On enable: saves the previously focused element and focuses `initialFocusTestID`, else keeps a
- * child that already took focus (autoFocus), else the first focusable child.
- * Tab wraps from last to first; Shift+Tab wraps from first to last. On disable/unmount:
- * restores focus to the saved element.
- */
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 
@@ -21,6 +12,15 @@ const FOCUSABLE_SELECTOR = [
   'textarea:not([disabled])',
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
+
+type ReturnTimer = ReturnType<typeof setTimeout> | undefined;
+
+interface FocusReturn {
+  trapNode: HTMLElement | null;
+  saved: HTMLElement | null;
+  returnFocusID: string | undefined;
+  unmounted: boolean;
+}
 
 function getFocusableElements(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
@@ -74,15 +74,72 @@ function handleKeyDown(domNode: HTMLElement, event: KeyboardEvent): void {
   }
 }
 
+function isFocusLost(trapNode: HTMLElement | null): boolean {
+  const active = document.activeElement;
+  if (active === null || active === document.body || !active.isConnected) return true;
+  return trapNode !== null && trapNode.contains(active);
+}
+
+function focusById(id: string): void {
+  document.getElementById(id)?.focus();
+}
+
+function restoreFocus(target: FocusReturn): ReturnTimer {
+  const { trapNode, saved, returnFocusID, unmounted } = target;
+  if (!isFocusLost(trapNode)) return undefined;
+  if (saved?.isConnected === true) {
+    saved.focus();
+    return undefined;
+  }
+  if (returnFocusID === undefined || returnFocusID === '') return undefined;
+  if (unmounted) {
+    focusById(returnFocusID);
+    return undefined;
+  }
+  return setTimeout(() => {
+    if (isFocusLost(trapNode)) focusById(returnFocusID);
+  }, 0);
+}
+
+interface TrapLife {
+  timer: ReturnTimer;
+  unmounted: boolean;
+  returnFocusID: string | undefined;
+}
+
+function useTrapLife(returnFocusID: string | undefined): RefObject<TrapLife> {
+  const life = useRef<TrapLife>({ timer: undefined, unmounted: false, returnFocusID });
+  useEffect(() => {
+    life.current.returnFocusID = returnFocusID;
+  }, [returnFocusID]);
+  useEffect(() => {
+    const box = life.current;
+    box.unmounted = false;
+    return () => {
+      box.unmounted = true;
+      clearTimeout(box.timer);
+    };
+  }, []);
+  return life;
+}
+
+/**
+ * Traps web focus in the container, focusing `initialFocusTestID` (else an autoFocus child, else the first focusable) on open.
+ * On close, when focus is in the dialog or lost, returns it to the opener, or to the element with nativeID `returnFocusID` if a redraw detached the opener.
+ */
 export function useFocusTrap(
   containerRef: RefObject<View | null>,
   enabled: boolean,
   initialFocusTestID?: string,
+  returnFocusID?: string,
 ): void {
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const life = useTrapLife(returnFocusID);
 
   useEffect(() => {
     if (Platform.OS !== 'web' || !enabled) return;
+    const box = life.current;
+    clearTimeout(box.timer);
 
     let domNode: HTMLElement | null = null;
     let frame = 0;
@@ -110,8 +167,9 @@ export function useFocusTrap(
     return () => {
       cancelAnimationFrame(frame);
       domNode?.removeEventListener('keydown', listener);
-      previousFocusRef.current?.focus();
+      const saved = previousFocusRef.current;
       previousFocusRef.current = null;
+      box.timer = restoreFocus({ trapNode: domNode, saved, returnFocusID: box.returnFocusID, unmounted: box.unmounted });
     };
-  }, [containerRef, enabled, initialFocusTestID]);
+  }, [containerRef, enabled, initialFocusTestID, life]);
 }
