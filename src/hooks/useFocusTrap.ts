@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 
 import { Platform } from 'react-native';
@@ -104,17 +104,22 @@ function restoreFocus(target: FocusReturn): ReturnTimer {
 interface TrapLife {
   timer: ReturnTimer;
   unmounted: boolean;
+  returnFocusID: string | undefined;
 }
 
-function useTrapLife(): TrapLife {
-  const [life] = useState<TrapLife>(() => ({ timer: undefined, unmounted: false }));
+function useTrapLife(returnFocusID: string | undefined): RefObject<TrapLife> {
+  const life = useRef<TrapLife>({ timer: undefined, unmounted: false, returnFocusID });
   useEffect(() => {
-    life.unmounted = false;
+    life.current.returnFocusID = returnFocusID;
+  }, [returnFocusID]);
+  useEffect(() => {
+    const box = life.current;
+    box.unmounted = false;
     return () => {
-      life.unmounted = true;
-      clearTimeout(life.timer);
+      box.unmounted = true;
+      clearTimeout(box.timer);
     };
-  }, [life]);
+  }, []);
   return life;
 }
 
@@ -129,11 +134,12 @@ export function useFocusTrap(
   returnFocusID?: string,
 ): void {
   const previousFocusRef = useRef<HTMLElement | null>(null);
-  const life = useTrapLife();
+  const life = useTrapLife(returnFocusID);
 
   useEffect(() => {
     if (Platform.OS !== 'web' || !enabled) return;
-    clearTimeout(life.timer);
+    const box = life.current;
+    clearTimeout(box.timer);
 
     let domNode: HTMLElement | null = null;
     let frame = 0;
@@ -163,7 +169,7 @@ export function useFocusTrap(
       domNode?.removeEventListener('keydown', listener);
       const saved = previousFocusRef.current;
       previousFocusRef.current = null;
-      life.timer = restoreFocus({ trapNode: domNode, saved, returnFocusID, unmounted: life.unmounted });
+      box.timer = restoreFocus({ trapNode: domNode, saved, returnFocusID: box.returnFocusID, unmounted: box.unmounted });
     };
-  }, [containerRef, enabled, initialFocusTestID, returnFocusID, life]);
+  }, [containerRef, enabled, initialFocusTestID, life]);
 }

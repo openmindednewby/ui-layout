@@ -135,4 +135,19 @@ describe('useFocusTrap', () => {
 
     expect(document.activeElement).toBe(opener);
   });
+
+  it('with returnFocusID changed while open, keeps focus in the dialog', () => {
+    jest.useFakeTimers({ doNotFake: ['queueMicrotask'] });
+    addButton('thumb-a');
+    addButton('thumb-b');
+    const dialog = buildDialog();
+    const hook = renderHook(({ id }) => useFocusTrap(asViewRef({ current: dialog }), true, undefined, id), { initialProps: { id: 'thumb-a' } });
+    const inside = dialog.querySelector('button');
+    inside?.focus();
+
+    hook.rerender({ id: 'thumb-b' });
+
+    jest.runAllTimers();
+    expect(document.activeElement).toBe(inside);
+  });
 });
