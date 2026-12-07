@@ -175,7 +175,7 @@ export const Modal = ({
   const panel = useEnterExit({ visible, fromScale: PANEL_ENTER_SCALE });
   const mounted = panel.mounted || backdrop.mounted;
 
-  useFocusTrap(dialogRef, visible, initialFocusTestID, returnFocusID);
+  useFocusTrap(dialogRef, mounted, initialFocusTestID, returnFocusID);
   useEscapeKey(visible, onClose);
   useScrollLock(visible);
 
