@@ -12,6 +12,7 @@ const styles = StyleSheet.create({
   oneLine: { flexWrap: 'nowrap' },
   actions: { alignItems: 'flex-start', columnGap: 24, flexDirection: 'row', flexWrap: 'wrap', paddingTop: 12, rowGap: 12 },
   trailing: { marginLeft: 'auto' },
+  fullSlot: { width: '100%' },
 });
 
 export interface StackedFactItem {
@@ -28,12 +29,12 @@ export interface StackedFactPanelProps {
   trailing?: readonly StackedFactItem[];
 }
 
-/** Stacked facts on one strip that shares one line when wide, then actions with trailing facts pushed right. */
+/** Facts on one line when wide, then actions; narrow gives each action and trailing fact its own line. */
 export const StackedFactPanel = ({ facts, testID, factTestIdPrefix, actions = [], trailing = [] }: StackedFactPanelProps): React.ReactElement => {
   const { theme } = useUi();
   const wide = useWindowDimensions().width >= LAYOUT_COLLAPSE_BREAKPOINT;
-  const factOf = (item: StackedFactItem, shared: boolean): React.ReactElement => (
-    <StackedFact key={item.key} label={item.label} shared={shared} testID={`${factTestIdPrefix}${item.key}`} value={item.value} />
+  const factOf = (item: StackedFactItem, shared: boolean, full = false): React.ReactElement => (
+    <StackedFact full={full} key={item.key} label={item.label} shared={shared} testID={`${factTestIdPrefix}${item.key}`} value={item.value} />
   );
   return (
     <View>
@@ -41,8 +42,8 @@ export const StackedFactPanel = ({ facts, testID, factTestIdPrefix, actions = []
         {facts.map((item) => factOf(item, wide))}
       </View>
       <View style={styles.actions} testID={`${testID}-actions`}>
-        {actions.map((item) => factOf(item, false))}
-        {trailing.map((item) => <View key={item.key} style={styles.trailing}>{factOf(item, false)}</View>)}
+        {actions.map((item) => factOf(item, false, !wide))}
+        {trailing.map((item) => <View key={item.key} style={wide ? styles.trailing : styles.fullSlot}>{factOf(item, false)}</View>)}
       </View>
     </View>
   );
