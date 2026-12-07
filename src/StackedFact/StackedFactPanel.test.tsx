@@ -49,4 +49,13 @@ describe('StackedFactPanel', () => {
 
     expect(layout).toEqual(['100%', '100%']);
   });
+
+  it('at 360 with a trailing fact, sizes it to its content so its label stays inside it', () => {
+    mockWidth = 360;
+    render(<StackedFactPanel factTestIdPrefix="fact-" facts={FACTS} testID="panel" trailing={[{ key: 'decision', label: 'decision', value: <span /> }]} />);
+
+    const sizing = [styleOf('fact-decision').flexBasis, styleOf('fact-decision').flexGrow];
+
+    expect(sizing).toEqual(['auto', '0']);
+  });
 });
