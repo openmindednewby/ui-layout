@@ -32,9 +32,10 @@ function dockFrame(width: number, top: number, windowHeight: number): ViewStyle 
   return (Platform.OS === WEB_PLATFORM ? { ...frame, ...pinned } : frame) as unknown as ViewStyle;
 }
 
-function focusClose(dock: View | null, closeTestID: string): void {
+function revealOnOpen(dock: View | null, closeTestID: string): void {
   if (Platform.OS !== WEB_PLATFORM) return;
   const node = dock as unknown as HTMLElement | null;
+  node?.scrollIntoView?.({ block: 'nearest' });
   node?.querySelector<HTMLElement>(`[data-testid="${closeTestID}"]`)?.focus({ preventScroll: true });
 }
 
@@ -50,7 +51,7 @@ export interface SideDockProps {
   testID?: string;
 }
 
-/** A panel docked right of the main content, kept in the viewport while the page scrolls; it owns its title and Close, focused on open. */
+/** A panel docked right of the main content, kept in the viewport while the page scrolls; on open it scrolls fully into view and focuses its Close. */
 export const SideDock = ({
   main,
   title,
@@ -69,7 +70,7 @@ export const SideDock = ({
   const label = closeLabel ?? t(LAYOUT_I18N.dialogClose);
   const closeTestID = `${testID}-close`;
 
-  useEffect(() => focusClose(dockRef.current, closeTestID), [closeTestID]);
+  useEffect(() => revealOnOpen(dockRef.current, closeTestID), [closeTestID]);
 
   return (
     <View style={styles.row}>

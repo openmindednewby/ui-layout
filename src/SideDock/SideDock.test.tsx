@@ -23,6 +23,15 @@ describe('SideDock', () => {
     expect(document.activeElement).toBe(screen.getByTestId(`${TEST_ID}-close`));
   });
 
+  it('on open, scrolls the whole dock into view', () => {
+    const scrollIntoView = jest.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+
+    renderDock();
+
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' });
+  });
+
   it('when Close is pressed, calls onClose', () => {
     const onClose = jest.fn();
     renderDock(onClose);
