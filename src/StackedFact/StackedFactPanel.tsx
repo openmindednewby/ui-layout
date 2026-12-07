@@ -33,8 +33,8 @@ export interface StackedFactPanelProps {
 export const StackedFactPanel = ({ facts, testID, factTestIdPrefix, actions = [], trailing = [] }: StackedFactPanelProps): React.ReactElement => {
   const { theme } = useUi();
   const wide = useWindowDimensions().width >= LAYOUT_COLLAPSE_BREAKPOINT;
-  const factOf = (item: StackedFactItem, shared: boolean, full = false): React.ReactElement => (
-    <StackedFact full={full} key={item.key} label={item.label} shared={shared} testID={`${factTestIdPrefix}${item.key}`} value={item.value} />
+  const factOf = (item: StackedFactItem, shared: boolean, full = false, standalone = false): React.ReactElement => (
+    <StackedFact full={full} standalone={standalone} key={item.key} label={item.label} shared={shared} testID={`${factTestIdPrefix}${item.key}`} value={item.value} />
   );
   return (
     <View>
@@ -43,7 +43,7 @@ export const StackedFactPanel = ({ facts, testID, factTestIdPrefix, actions = []
       </View>
       <View style={styles.actions} testID={`${testID}-actions`}>
         {actions.map((item) => factOf(item, false, !wide))}
-        {trailing.map((item) => <View key={item.key} style={wide ? styles.trailing : styles.fullSlot}>{factOf(item, false)}</View>)}
+        {trailing.map((item) => <View key={item.key} style={wide ? styles.trailing : styles.fullSlot}>{factOf(item, false, false, true)}</View>)}
       </View>
     </View>
   );
