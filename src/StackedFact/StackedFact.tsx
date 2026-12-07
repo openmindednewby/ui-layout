@@ -10,6 +10,7 @@ const LABEL_SPACING = 0.5;
 const styles = StyleSheet.create({
   fact: { flexBasis: 0, flexGrow: 1, flexShrink: 1, gap: 4, minWidth: FACT_MIN_WIDTH },
   shared: { flexBasis: 0, flexGrow: 1, minWidth: 0 },
+  full: { flexBasis: '100%' },
   label: { fontSize: 11, fontWeight: '600', letterSpacing: LABEL_SPACING, textTransform: 'uppercase' },
   body: { fontSize: 13 },
 });
@@ -19,13 +20,14 @@ export interface StackedFactProps {
   value: React.ReactNode;
   testID: string;
   shared?: boolean;
+  full?: boolean;
 }
 
-/** A label-above-value fact; a string value gets the body text style, any other node renders as given. */
-export const StackedFact = ({ label, value, testID, shared = false }: StackedFactProps): React.ReactElement => {
+/** A label-above-value fact; a string value gets the body style; full gives it a line of its own. */
+export const StackedFact = ({ label, value, testID, shared = false, full = false }: StackedFactProps): React.ReactElement => {
   const { theme } = useUi();
   return (
-    <View style={[styles.fact, shared ? styles.shared : null]} testID={testID}>
+    <View style={[styles.fact, shared ? styles.shared : null, full ? styles.full : null]} testID={testID}>
       <Text style={[styles.label, { color: theme.colors.textSecondary }]}>{label}</Text>
       {typeof value === 'string' ? <Text style={[styles.body, { color: theme.colors.text }]}>{value}</Text> : value}
     </View>

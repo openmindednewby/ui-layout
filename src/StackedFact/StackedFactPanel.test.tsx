@@ -40,4 +40,13 @@ describe('StackedFactPanel', () => {
 
     expect(margin).toBe('auto');
   });
+
+  it('at 390 with an action and a trailing fact, gives each a full line', () => {
+    mockWidth = 390;
+    render(<StackedFactPanel actions={[{ key: 'record', label: 'record', value: 'r' }]} factTestIdPrefix="fact-" facts={FACTS} testID="panel" trailing={[{ key: 'decision', label: 'decision', value: <span /> }]} />);
+
+    const layout = [styleOf('fact-record').flexBasis, window.getComputedStyle(screen.getByTestId('fact-decision').parentElement as HTMLElement).width];
+
+    expect(layout).toEqual(['100%', '100%']);
+  });
 });
