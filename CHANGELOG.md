@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.101.0
+
+- New `SideDock`: a panel docked right of the main content, sticky in the viewport on web (max height = window less the top gap twice, min 320), owning its title, Close (focused on open) and scroll body. Showcase story `SideDock.showcase.tsx`.
+
 ## 1.99.2
 
 - `Modal` (web): the focus trap follows the mounted layer, not `visible`, so during the exit animation it no longer pulls focus back into the dialog; after unmount focus returns to the opener, or to `returnFocusID` when the opener was redrawn.

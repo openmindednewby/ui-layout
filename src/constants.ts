@@ -14,6 +14,7 @@ export const LAYOUT_TEST_IDS = {
   /** Default base testID for the centered `Modal`; ✕ is `modal-close`, backdrop `modal-backdrop`. */
   modal: 'modal',
   sideSheet: 'side-sheet',
+  sideDock: 'side-dock',
   bottomSheet: 'bottom-sheet',
   fullPageSheet: 'full-page-sheet',
   /** Default base testID for `ConfirmDialog`; Confirm/Cancel are `confirm-dialog-{confirm,cancel}`. */

@@ -67,6 +67,8 @@ export type { ModalSize } from './Modal/ModalSize';
 
 export { SideSheet } from './SideSheet/SideSheet';
 export type { SideSheetProps } from './SideSheet/SideSheet';
+export { SideDock } from './SideDock/SideDock';
+export type { SideDockProps } from './SideDock/SideDock';
 
 export { BottomSheet } from './BottomSheet/BottomSheet';
 export type { BottomSheetProps } from './BottomSheet/BottomSheet';
