@@ -33,4 +33,20 @@ describe('resolveListDetailPanes', () => {
 
     expect(panes).toEqual({ list: true, detail: false });
   });
+
+  it('when narrow with both asked for and a detail present, shows the list and the detail', () => {
+    const narrowPane = ListDetailPane.Both;
+
+    const panes = resolveListDetailPanes(false, narrowPane, true);
+
+    expect(panes).toEqual({ list: true, detail: true });
+  });
+
+  it('when narrow with both asked for but no detail, shows only the list', () => {
+    const hasDetail = false;
+
+    const panes = resolveListDetailPanes(false, ListDetailPane.Both, hasDetail);
+
+    expect(panes).toEqual({ list: true, detail: false });
+  });
 });

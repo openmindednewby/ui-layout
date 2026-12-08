@@ -30,4 +30,12 @@ describe('ListDetailLayout', () => {
 
     expect([screen.queryByTestId('l'), screen.queryByTestId('d') !== null]).toEqual([null, true]);
   });
+
+  it('when narrow with both asked for, shows the list and the detail below it', () => {
+    setWidth(NARROW);
+
+    render(<ListDetailLayout detail={<span data-testid="d" />} list={<span data-testid="l" />} narrowPane={ListDetailPane.Both} testID="ld" />);
+
+    expect([screen.queryByTestId('l') !== null, screen.queryByTestId('d') !== null]).toEqual([true, true]);
+  });
 });

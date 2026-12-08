@@ -38,6 +38,7 @@ export const ListDetailLayout = ({
       <SplitPanes end={hasDetail ? detail : placeholder} layout={SplitLayout.Side} start={list} startWeight={listWeight} testID={testID} />
     );
   }
+  if (panes.list && panes.detail) return <SplitPanes end={detail} layout={SplitLayout.Stack} start={list} testID={testID} />;
   return <SplitPanes end={null} layout={SplitLayout.Stack} start={panes.detail ? detail : list} testID={testID} />;
 };
 
