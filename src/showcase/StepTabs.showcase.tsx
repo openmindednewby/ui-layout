@@ -18,8 +18,8 @@ export const StepTabsShowcase = (): React.ReactElement => {
   const [active, setActive] = useState<string>(KEYS[1] ?? '');
   return (
     <View style={{ gap: SECTION_GAP, width: PHONE_COLUMN }}>
-      <StepTabs accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} compact={false} labelColor={LABEL_INK} tabs={TABS} testID="step-tabs-full" onChange={setActive} />
-      <StepTabs compact accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} labelColor={LABEL_INK} tabs={TABS} testID="step-tabs-compact" onChange={setActive} />
+      <StepTabs accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} compact={false} labelColor={LABEL_INK} tabs={TABS} testID="step-tabs-full" onChange={setActive} />
+      <StepTabs compact accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} labelColor={LABEL_INK} tabs={TABS} testID="step-tabs-compact" onChange={setActive} />
     </View>
   );
 };

@@ -15,7 +15,7 @@ const layoutAt = (y: number): LayoutChangeEvent => ({ nativeEvent: { layout: { x
 const scrollTo = (y: number): NativeSyntheticEvent<NativeScrollEvent> => ({ nativeEvent: { contentOffset: { x: 0, y } } }) as NativeSyntheticEvent<NativeScrollEvent>;
 
 const renderTabs = (compact: boolean, onChange: (key: string) => void = jest.fn()): void => {
-  render(<StepTabs accessibilityLabel="Steps" activeKey="one" activeRingColor="#0000ff" compact={compact} labelColor="#111111" tabs={TABS} testID="steps" onChange={onChange} />);
+  render(<StepTabs accessibilityHint="steps.hint" accessibilityLabel="Steps" activeKey="one" activeRingColor="#0000ff" compact={compact} labelColor="#111111" tabs={TABS} testID="steps" onChange={onChange} />);
 };
 
 describe('StepTabs', () => {

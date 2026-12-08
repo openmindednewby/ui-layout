@@ -41,6 +41,7 @@ export interface StepTabsProps {
   compact: boolean;
   onChange: (key: string) => void;
   accessibilityLabel: string;
+  accessibilityHint: string;
   testID: string;
 }
 
@@ -64,8 +65,8 @@ const Step = ({ tab, active, compact, activeRingColor, labelColor, onChange }: S
 );
 
 /** Round icon steps as a tab list; compact drops the labels so each step is a 44 px chip. */
-export const StepTabs = ({ tabs, activeKey, activeRingColor, labelColor, compact, onChange, accessibilityLabel, testID }: StepTabsProps): React.ReactElement => (
-  <View accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" style={styles.row} testID={testID}>
+export const StepTabs = ({ tabs, activeKey, activeRingColor, labelColor, compact, onChange, accessibilityLabel, accessibilityHint, testID }: StepTabsProps): React.ReactElement => (
+  <View accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" style={styles.row} testID={testID}>
     {tabs.map((tab) => <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} tab={tab} onChange={onChange} />)}
   </View>
 );
