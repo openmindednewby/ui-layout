@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { StyleSheet, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
 const LINK_W = 40;
 const LINE = 1.5;
@@ -19,10 +20,6 @@ const styles = StyleSheet.create({
   steps: { flex: 1, gap: GAP, minWidth: 0 },
   step: { flex: 1, justifyContent: 'center', minWidth: 0 },
   links: { width: LINK_W },
-  slot: { flex: 1, justifyContent: 'center' },
-  half: { width: LINK_W / 2 },
-  outlet: { left: LINK_W / 2, position: 'absolute', right: 0, top: '50%' },
-  trunk: { left: LINK_W / 2, position: 'absolute' },
   rail: { gap: GAP, paddingLeft: RAIL_PAD },
   railLine: { bottom: RAIL_BOTTOM, left: RAIL_X, position: 'absolute', top: RAIL_TOP },
   railItem: { minWidth: 0 },
@@ -47,16 +44,27 @@ export interface FlowChartProps {
 
 const edge = (color: string, width: number, vertical: boolean): object => (vertical ? { borderLeftColor: color, borderLeftWidth: width } : { borderTopColor: color, borderTopWidth: width });
 
+const VIEW_H = 100;
+const MID = VIEW_H / 2;
+const CURVE_IN = 24;
+const CURVE_OUT = 16;
+const CURVE_LINE = 1.2;
+
+/** The curved connector path from a step at height `y` into the result's middle, in a 40 x 100 view box. */
+export function curvePath(y: number): string {
+  return `M0 ${y} C${CURVE_IN} ${y} ${CURVE_OUT} ${MID} ${LINK_W} ${MID}`;
+}
+
 const WideLinks = ({ count, colors, pathFirst }: { count: number; colors: FlowChartColors; pathFirst: boolean }): React.ReactElement => {
-  const inset = `${50 / Math.max(count, 1)}%` as const;
+  const step = VIEW_H / Math.max(count, 1);
   return (
-    <View style={styles.links}>
-      <View style={[styles.trunk, { bottom: inset, top: inset }, edge(colors.line, LINE, true)]} />
-      {Array.from({ length: count }, (_, i) => {
-        const red = pathFirst && i === 0;
-        return <View key={i} style={styles.slot}><View style={[styles.half, edge(red ? colors.path : colors.line, red ? PATH : LINE, false)]} /></View>;
-      })}
-      <View style={[styles.outlet, edge(pathFirst ? colors.path : colors.line, pathFirst ? PATH : LINE, false)]} />
+    <View style={styles.links} testID="flow-chart-links">
+      <Svg height="100%" preserveAspectRatio="none" viewBox={`0 0 ${LINK_W} ${VIEW_H}`} width={LINK_W}>
+        {Array.from({ length: count }, (_, i) => {
+          const red = pathFirst && i === 0;
+          return <Path key={i} d={curvePath(step * (i + 0.5))} fill="none" stroke={red ? colors.path : colors.line} strokeWidth={red ? PATH : CURVE_LINE} vectorEffect="non-scaling-stroke" />;
+        })}
+      </Svg>
     </View>
   );
 };

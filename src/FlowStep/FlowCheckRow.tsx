@@ -1,0 +1,67 @@
+import React from 'react';
+
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { MIN_TARGET_PX } from '../constants';
+
+const EDGE_PX = 4;
+const RADIUS = 8;
+const ROW_GAP = 4;
+const COL_GAP = 8;
+const INNER_GAP = 6;
+const PAD_H = 8;
+const PAD_V_WAITING = 4;
+const MAIN_BASIS = 200;
+const TITLE_FONT = 14;
+const SMALL_FONT = 12;
+
+const styles = StyleSheet.create({
+  row: { alignItems: 'center', borderLeftWidth: EDGE_PX, borderRadius: RADIUS, borderWidth: 1, columnGap: COL_GAP, flexDirection: 'row', flexWrap: 'wrap', minHeight: MIN_TARGET_PX, minWidth: 0, paddingHorizontal: PAD_H, paddingVertical: 0, rowGap: ROW_GAP },
+  waiting: { paddingVertical: PAD_V_WAITING },
+  main: { flexBasis: MAIN_BASIS, flexGrow: 1, flexShrink: 1, minWidth: 0 },
+  head: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP },
+  title: { fontSize: TITLE_FONT, fontWeight: '700' },
+  small: { fontSize: SMALL_FONT },
+  actions: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP },
+});
+
+export interface FlowCheckRowColors {
+  surface: string;
+  border: string;
+  edge: string;
+  text: string;
+  muted: string;
+  tint?: string;
+}
+
+export interface FlowCheckRowProps {
+  title: string;
+  status: React.ReactNode;
+  colors: FlowCheckRowColors;
+  testID: string;
+  reason?: string;
+  meta?: string;
+  actions?: React.ReactNode;
+  waiting?: boolean;
+  onPress?: () => void;
+  accessibilityHint?: string;
+}
+
+/** One compact flow chart row: status edge, name and pills, one-line reason, meta and actions on one line. */
+export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, actions, waiting = false, onPress, accessibilityHint }: FlowCheckRowProps): React.ReactElement => {
+  const head = <><Text style={[styles.title, { color: colors.text }]}>{title}</Text>{status}</>;
+  const headBox = onPress === undefined
+    ? <View style={styles.head} testID={`${testID}-head`}>{head}</View>
+    : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={styles.head} testID={`${testID}-head`} onPress={onPress}>{head}</Pressable>;
+  const fill = waiting && colors.tint !== undefined ? colors.tint : colors.surface;
+  return (
+    <View style={[styles.row, waiting ? styles.waiting : null, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border, borderLeftColor: colors.edge }]} testID={testID}>
+      <View style={styles.main}>
+        {headBox}
+        {reason === undefined ? null : <Text numberOfLines={1} style={[styles.small, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}
+      </View>
+      {meta === undefined ? null : <Text numberOfLines={1} style={[styles.small, { color: colors.muted }]} testID={`${testID}-meta`}>{meta}</Text>}
+      {actions === undefined ? null : <View style={styles.actions} testID={`${testID}-actions`}>{actions}</View>}
+    </View>
+  );
+};

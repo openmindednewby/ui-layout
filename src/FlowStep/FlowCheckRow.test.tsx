@@ -1,0 +1,51 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+
+import { FlowCheckRow } from './FlowCheckRow';
+import { FlowResultCard } from './FlowResultCard';
+
+const COLORS = { surface: 'rgb(1, 1, 1)', border: 'rgb(2, 2, 2)', edge: 'rgb(200, 0, 0)', text: 'rgb(3, 3, 3)', muted: 'rgb(4, 4, 4)', tint: 'rgb(254, 226, 226)' };
+
+describe('FlowCheckRow', () => {
+  it('while waiting, fills with the tint and borders in the edge colour', () => {
+    render(<FlowCheckRow waiting colors={COLORS} status={<span />} testID="row" title="Screening" />);
+
+    const style = screen.getByTestId('row').style;
+
+    expect({ fill: style.backgroundColor, border: style.borderTopColor }).toEqual({ fill: 'rgb(254, 226, 226)', border: 'rgba(200,0,0,1.00)' });
+  });
+
+  it('when settled, keeps the edge colour on the left border only', () => {
+    render(<FlowCheckRow colors={COLORS} status={<span />} testID="row" title="Liveness" />);
+
+    const style = screen.getByTestId('row').style;
+
+    expect({ left: style.borderLeftColor, top: style.borderTopColor, fill: style.backgroundColor }).toEqual({ left: 'rgba(200,0,0,1.00)', top: 'rgba(2,2,2,1.00)', fill: 'rgb(1, 1, 1)' });
+  });
+
+  it('with an onPress, pressing the head calls it', () => {
+    const onPress = jest.fn();
+    render(<FlowCheckRow colors={COLORS} status={<span />} testID="row" title="Address" onPress={onPress} />);
+
+    fireEvent.click(screen.getByTestId('row-head'));
+
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('with a reason, meta and actions, shows each in its slot', () => {
+    render(<FlowCheckRow actions={<span>Run</span>} colors={COLORS} meta="No run yet" reason="Matches wait" status={<span />} testID="row" title="Face match" />);
+
+    const shown = ['row-reason', 'row-meta', 'row-actions'].map((id) => screen.getByTestId(id).textContent);
+
+    expect(shown).toEqual(['Matches wait', 'No run yet', 'Run']);
+  });
+});
+
+describe('FlowResultCard', () => {
+  it('without optional slots, renders only the label and the title line', () => {
+    render(<FlowResultCard colors={COLORS} label="Result" testID="card" title="Awaiting review" />);
+
+    const shown = { head: screen.getByTestId('card-head').textContent, links: screen.queryByTestId('card-links'), reason: screen.queryByTestId('card-reason') };
+
+    expect(shown).toEqual({ head: 'Awaiting review', links: null, reason: null });
+  });
+});

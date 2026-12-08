@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
 
-import { FlowChart } from './FlowChart';
+import { curvePath, FlowChart } from './FlowChart';
+
+jest.mock('react-native-svg', () => ({ __esModule: true, default: ({ children }: { children?: unknown }) => <svg>{children as never}</svg>, Path: ({ d }: { d: string }) => <path d={d} /> }));
 
 const COLORS = { line: 'rgb(9, 9, 9)', path: 'rgb(200, 0, 0)' };
 const STEPS = [<span key="a">Screening</span>, <span key="b">Liveness</span>];
@@ -20,5 +22,13 @@ describe('FlowChart', () => {
     const box = { rail: screen.queryByTestId('chart-rail'), width: screen.getByTestId('chart-result').style.width };
 
     expect(box).toEqual({ rail: null, width: '420px' });
+  });
+
+  it('curvePath, from a step at height 10, bends into the result middle at 50', () => {
+    const y = 10;
+
+    const d = curvePath(y);
+
+    expect(d).toBe('M0 10 C24 10 16 50 40 50');
   });
 });
