@@ -8,6 +8,7 @@ export interface ScrollSpyOptions {
   enabled: boolean;
   activationRatio: number;
   onActive: (index: number) => void;
+  activationOffset?: number;
 }
 
 export interface ScrollSpyControl {
@@ -31,7 +32,7 @@ function findAnchors(ids: ReadonlyArray<string>): Array<{ index: number; element
 }
 
 /** Reports the section crossing the activation line on web; a no-op on native, where presses drive the index. */
-export function useScrollSpy({ anchorIds, enabled, activationRatio, onActive }: ScrollSpyOptions): ScrollSpyControl {
+export function useScrollSpy({ anchorIds, enabled, activationRatio, onActive, activationOffset }: ScrollSpyOptions): ScrollSpyControl {
   const onActiveRef = useRef(onActive);
   onActiveRef.current = onActive;
   const pausedUntil = useRef(0);
@@ -47,7 +48,7 @@ export function useScrollSpy({ anchorIds, enabled, activationRatio, onActive }: 
     const evaluate = (): void => {
       if (Date.now() < pausedUntil.current) return;
       const tops = anchors.map((anchor) => anchor.element.getBoundingClientRect().top);
-      const picked = pickSpyIndex(tops, scrollViewport(first.element), activationRatio);
+      const picked = pickSpyIndex(tops, scrollViewport(first.element), activationRatio, activationOffset);
       const index = anchors[picked]?.index ?? 0;
       if (index === last.current) return;
       last.current = index;
@@ -60,7 +61,7 @@ export function useScrollSpy({ anchorIds, enabled, activationRatio, onActive }: 
       document.removeEventListener('scroll', evaluate, LISTEN_OPTIONS);
       window.removeEventListener('resize', evaluate, LISTEN_OPTIONS);
     };
-  }, [enabled, activationRatio, idsKey]);
+  }, [enabled, activationRatio, activationOffset, idsKey]);
 
   const pause = useCallback((ms: number) => {
     pausedUntil.current = Date.now() + ms;

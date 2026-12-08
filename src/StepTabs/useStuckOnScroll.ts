@@ -10,8 +10,8 @@ export interface StuckOnScroll {
 }
 
 /** Whether a sticky header is stuck; it lets go only `release` px above its place. */
-export function useStuckOnScroll(release: number = DEFAULT_RELEASE): StuckOnScroll {
-  const top = useRef(Number.POSITIVE_INFINITY);
+export function useStuckOnScroll(release: number = DEFAULT_RELEASE, unmeasuredTop: number = Number.POSITIVE_INFINITY): StuckOnScroll {
+  const top = useRef(unmeasuredTop);
   const [stuck, setStuck] = useState(false);
   const onLayout = useCallback((event: LayoutChangeEvent) => { top.current = event.nativeEvent.layout.y; }, []);
   const onScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {

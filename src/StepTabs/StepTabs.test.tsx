@@ -4,6 +4,9 @@ import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 
 import { StepTabs } from './StepTabs';
 import type { StepTab } from './StepTabs';
 import { useStuckOnScroll } from './useStuckOnScroll';
+import { StepTabsMarker } from './StepTabsMarker';
+import { StepTabsSurface } from './StepTabsSurface';
+import type { StepTabsLook } from './StepTabsLook';
 
 const COLORS = { fill: '#eeeeee', ring: '#cccccc', badgeFill: '#333333', badgeRing: '#ffffff' };
 const TABS: StepTab[] = [
@@ -81,5 +84,54 @@ describe('useStuckOnScroll', () => {
     act(() => result.current.onScroll(scrollTo(5000)));
 
     expect(result.current.stuck).toBe(false);
+  });
+});
+
+const lookOf = (surface: StepTabsSurface): StepTabsLook => ({ surface, marker: StepTabsMarker.Ring, colors: { background: '#ffffff', border: '#dddddd', shadow: '#000000' }, header: <span data-testid="strip-head" /> });
+const renderLook = (surface: StepTabsSurface, compact: boolean): void => {
+  render(<StepTabs accessibilityHint="steps.hint" accessibilityLabel="Steps" activeKey="one" activeRingColor="#0000ff" compact={compact} labelColor="#111111" look={lookOf(surface)} tabs={TABS} testID="steps" onChange={jest.fn()} />);
+};
+
+describe('StepTabs look', () => {
+  it('with the card-header surround at rest, wraps the strip and shows the header', () => {
+    renderLook(StepTabsSurface.CardHeader, false);
+
+    const shown = [screen.queryByTestId('steps-surround') !== null, screen.queryByTestId('strip-head') !== null];
+
+    expect(shown).toEqual([true, true]);
+  });
+
+  it('with the card-header surround stuck, drops the header and keeps the surround', () => {
+    renderLook(StepTabsSurface.CardHeader, true);
+
+    const shown = [screen.queryByTestId('steps-surround') !== null, screen.queryByTestId('strip-head') !== null];
+
+    expect(shown).toEqual([true, false]);
+  });
+
+  it('with the plain surround, renders no surround', () => {
+    renderLook(StepTabsSurface.Plain, false);
+
+    const surround = screen.queryByTestId('steps-surround');
+
+    expect(surround).toBeNull();
+  });
+
+  it('when compact, marks only the selected chip with a bar', () => {
+    renderLook(StepTabsSurface.Band, true);
+
+    const bars = [screen.queryByTestId('step-one-bar') !== null, screen.queryByTestId('step-two-bar') !== null];
+
+    expect(bars).toEqual([true, false]);
+  });
+});
+
+describe('useStuckOnScroll unmeasured top', () => {
+  it('with an unmeasured top of 0 and no layout, sticks once scrolled', () => {
+    const { result } = renderHook(() => useStuckOnScroll(24, 0));
+
+    act(() => result.current.onScroll(scrollTo(10)));
+
+    expect(result.current.stuck).toBe(true);
   });
 });

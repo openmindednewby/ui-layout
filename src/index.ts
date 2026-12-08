@@ -294,7 +294,4 @@ export { ReadOnlyBand } from './ReadOnlyBand/ReadOnlyBand';
 export type { LockedAction, ReadOnlyBandProps } from './ReadOnlyBand/ReadOnlyBand';
 export { BandList } from './BandList/BandList';
 export type { BandListItem, BandListProps } from './BandList/BandList';
-export { StepTabs } from './StepTabs/StepTabs';
-export type { StepTabsProps, StepTab, StepTabColors } from './StepTabs/StepTabs';
-export { useStuckOnScroll } from './StepTabs/useStuckOnScroll';
-export type { StuckOnScroll } from './StepTabs/useStuckOnScroll';
+export * from './StepTabs/stepTabsExports';
