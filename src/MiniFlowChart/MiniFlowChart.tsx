@@ -2,6 +2,7 @@ import React from 'react';
 
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useA11y } from '@dloizides/a11y';
 import { useUi } from '@dloizides/ui-feedback';
 
 import type { ViewProps } from 'react-native';
@@ -17,6 +18,7 @@ export interface MiniFlowChartProps {
   steps: readonly MiniFlowStep[];
   result: MiniFlowStep;
   accessibilityLabel: string;
+  accessibilityHint?: string;
   outline?: string;
   textColor?: string;
   large?: boolean;
@@ -52,18 +54,22 @@ const Bar = ({ step, outline, textColor, large }: BarProps): React.ReactElement 
   </View>
 );
 
+const MINI_FLOW_TEST_ID = 'mini-flow-chart';
+
 /** A shrunk decision chart: state bars feeding a result box, the changed bar or result outlined. */
-export const MiniFlowChart = ({ steps, result, accessibilityLabel, outline, textColor, large = false, testID }: MiniFlowChartProps): React.ReactElement => {
+export const MiniFlowChart = ({ steps, result, accessibilityLabel, accessibilityHint, outline, textColor, large = false, testID }: MiniFlowChartProps): React.ReactElement => {
   const { colors } = useUi().theme;
   const edge = outline ?? colors.text;
   const ink = textColor ?? colors.textSecondary;
+  const { a11yProps, hintNode } = useA11y({ label: accessibilityLabel, hint: accessibilityHint, testID: testID ?? MINI_FLOW_TEST_ID });
   return (
-    <View accessibilityLabel={accessibilityLabel} accessible style={styles.chart} testID={testID}>
+    <View {...a11yProps} accessible style={styles.chart} testID={testID}>
       <View style={styles.bars}>{steps.map((step) => <Bar key={step.key} large={large} outline={edge} step={step} textColor={ink} />)}</View>
       <View style={[styles.link, { backgroundColor: edge }]} />
       <View {...changedMark(result.changed)} style={[styles.result, { borderColor: result.changed ? edge : result.color }]}>
         <Text style={[large ? styles.labelLarge : styles.label, { color: result.color }]}>{result.label}</Text>
       </View>
+      {hintNode}
     </View>
   );
 };
