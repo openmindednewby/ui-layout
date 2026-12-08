@@ -1,0 +1,85 @@
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
+
+import { StepTabs } from './StepTabs';
+import type { StepTab } from './StepTabs';
+import { useStuckOnScroll } from './useStuckOnScroll';
+
+const COLORS = { fill: '#eeeeee', ring: '#cccccc', badgeFill: '#333333', badgeRing: '#ffffff' };
+const TABS: StepTab[] = [
+  { key: 'one', label: 'One', icon: null, badge: <span />, colors: COLORS, accessibilityLabel: 'One: passed', accessibilityHint: 'Opens one', testID: 'step-one' },
+  { key: 'two', label: 'Two', icon: null, colors: COLORS, accessibilityLabel: 'Two', accessibilityHint: 'Opens two', testID: 'step-two' },
+];
+
+const layoutAt = (y: number): LayoutChangeEvent => ({ nativeEvent: { layout: { x: 0, y, width: 0, height: 0 } } }) as LayoutChangeEvent;
+const scrollTo = (y: number): NativeSyntheticEvent<NativeScrollEvent> => ({ nativeEvent: { contentOffset: { x: 0, y } } }) as NativeSyntheticEvent<NativeScrollEvent>;
+
+const renderTabs = (compact: boolean, onChange: (key: string) => void = jest.fn()): void => {
+  render(<StepTabs accessibilityLabel="Steps" activeKey="one" activeRingColor="#0000ff" compact={compact} labelColor="#111111" tabs={TABS} testID="steps" onChange={onChange} />);
+};
+
+describe('StepTabs', () => {
+  it('with a step pressed, reports its key', () => {
+    const onChange = jest.fn();
+    renderTabs(false, onChange);
+
+    fireEvent.click(screen.getByTestId('step-two'));
+
+    expect(onChange).toHaveBeenCalledWith('two');
+  });
+
+  it('when compact, drops the labels and keeps the badge', () => {
+    renderTabs(true);
+
+    const label = screen.queryByTestId('step-one-label');
+
+    expect([label, screen.queryByTestId('step-one-badge') !== null]).toEqual([null, true]);
+  });
+
+  it('when not compact, shows each label', () => {
+    renderTabs(false);
+
+    const label = screen.getByTestId('step-two-label');
+
+    expect(label.textContent).toBe('Two');
+  });
+});
+
+describe('useStuckOnScroll', () => {
+  it('scrolled past the header place, is stuck', () => {
+    const { result } = renderHook(() => useStuckOnScroll());
+    act(() => result.current.onLayout(layoutAt(200)));
+
+    act(() => result.current.onScroll(scrollTo(201)));
+
+    expect(result.current.stuck).toBe(true);
+  });
+
+  it('once stuck and scrolled back less than the release, stays stuck', () => {
+    const { result } = renderHook(() => useStuckOnScroll(24));
+    act(() => result.current.onLayout(layoutAt(200)));
+    act(() => result.current.onScroll(scrollTo(260)));
+
+    act(() => result.current.onScroll(scrollTo(190)));
+
+    expect(result.current.stuck).toBe(true);
+  });
+
+  it('once stuck and scrolled back past the release, lets go', () => {
+    const { result } = renderHook(() => useStuckOnScroll(24));
+    act(() => result.current.onLayout(layoutAt(200)));
+    act(() => result.current.onScroll(scrollTo(260)));
+
+    act(() => result.current.onScroll(scrollTo(170)));
+
+    expect(result.current.stuck).toBe(false);
+  });
+
+  it('before any layout, is never stuck', () => {
+    const { result } = renderHook(() => useStuckOnScroll());
+
+    act(() => result.current.onScroll(scrollTo(5000)));
+
+    expect(result.current.stuck).toBe(false);
+  });
+});
