@@ -5,12 +5,12 @@ import { FlowStep } from './FlowStep';
 const COLORS = { surface: 'rgb(1, 1, 1)', border: 'rgb(2, 2, 2)', edge: 'rgb(200, 0, 0)', text: 'rgb(3, 3, 3)', muted: 'rgb(4, 4, 4)' };
 
 describe('FlowStep', () => {
-  it('while waiting, draws the edge colour on the leading border', () => {
-    render(<FlowStep waiting colors={COLORS} status={<span />} testID="step" title="Face match" />);
+  it('while waiting, draws the edge strip; a settled step has none', () => {
+    render(<><FlowStep waiting colors={COLORS} status={<span />} testID="step" title="Face match" /><FlowStep colors={COLORS} status={<span />} testID="settled" title="Liveness" /></>);
 
-    const style = getComputedStyle(screen.getByTestId('step'));
+    const edges = { waiting: screen.queryByTestId('step-edge') !== null, settled: screen.queryByTestId('settled-edge') !== null };
 
-    expect(style.borderLeftColor).toBe('rgb(200, 0, 0)');
+    expect(edges).toEqual({ waiting: true, settled: false });
   });
 
   it('when slim, drops the reason and the action slot', () => {
