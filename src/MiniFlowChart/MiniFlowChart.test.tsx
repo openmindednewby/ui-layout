@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
+import { describedByNode, expectVisuallyHidden } from '../__testing__/a11yVisibility';
 import { MiniFlowChart } from './MiniFlowChart';
 
 const OUTLINE = 'rgb(1, 2, 3)';
@@ -46,5 +47,14 @@ describe('MiniFlowChart', () => {
     const size = getComputedStyle(screen.getByText('First')).fontSize;
 
     expect(size).toBe('13px');
+  });
+
+  it('with a hint, announces it through a visually hidden description', () => {
+    render(<MiniFlowChart accessibilityHint="Pick the entry to see it" accessibilityLabel="Chart" result={RESULT} steps={STEPS} testID="hinted" />);
+
+    const hint = describedByNode(screen.getByTestId('hinted'));
+
+    expect(hint?.textContent).toBe('Pick the entry to see it');
+    expectVisuallyHidden(hint as HTMLElement);
   });
 });
