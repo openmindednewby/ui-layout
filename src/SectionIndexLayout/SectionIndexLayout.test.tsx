@@ -196,4 +196,12 @@ describe('SectionIndexLayout stackFrom', () => {
     expect(hit.minHeight).toBe('44px');
     expect(getComputedStyle(screen.getByTestId('section-index-pill-audit')).minHeight).toBe('38px');
   });
+
+  it('on a wide viewport with dense density, gives every index row a 44 px hit box', () => {
+    render(<SectionIndexLayout breakpoint={WIDE} density={SectionDensity.Dense} indexHeading="On this page" itemHint="Shows the section" sections={SECTIONS} />);
+
+    const item = window.getComputedStyle(screen.getByTestId('section-index-index-audit'));
+
+    expect(item.minHeight).toBe('44px');
+  });
 });
