@@ -80,6 +80,8 @@ const styles = StyleSheet.create({
   boxTitle: { flexShrink: 1, fontSize: BOX_TITLE_FONT_SIZE, fontWeight: TITLE_FONT_WEIGHT },
   chevron: { marginLeft: HEADER_GAP },
   marker: { marginRight: BOX_MARKER_GAP },
+  headerRow: { flexDirection: 'row', alignItems: 'center' },
+  headerGrow: { flexGrow: 1, flexShrink: 1 },
   body: { paddingHorizontal: BODY_PADDING_H, paddingBottom: BODY_PADDING_V },
   boxBody: { paddingHorizontal: 0, paddingBottom: BOX_BODY_PADDING_BOTTOM, paddingTop: BOX_BODY_PADDING_TOP },
 });
@@ -103,6 +105,8 @@ export interface AccordionItemProps {
   accessibilityLabel?: string;
   /** Accessible hint for the header button. */
   accessibilityHint?: string;
+  /** Optional action beside the header, outside its press target (e.g. a copy-link icon). */
+  action?: React.ReactNode;
 }
 
 /**
@@ -137,6 +141,7 @@ export const AccordionItem = ({
   testID,
   accessibilityLabel,
   accessibilityHint,
+  action,
 }: AccordionItemProps): React.ReactElement => {
   const { theme, t } = useUi();
   const { colors } = theme;
@@ -215,54 +220,62 @@ export const AccordionItem = ({
       title
     );
 
-  return (
-    <View style={itemStyle}>
-      <Pressable
-        accessibilityHint={accessibilityHint ?? t(LAYOUT_I18N.accordionToggleHint)}
-        accessibilityLabel={resolvedLabel}
-        accessibilityRole="button"
-        accessibilityState={{ expanded, disabled }}
-        aria-controls={bodyTestID}
-        aria-expanded={expanded}
-        disabled={disabled}
-        style={headerStyle}
-        testID={headerTestID}
-        onPress={handlePress}
-        {...keyboardProps}
-      >
-        <View style={styles.headerLeft}>
-          <View style={styles.titleGroup}>
-            {boxed ? (
-              // Decorative — the open/closed state is already conveyed by aria-expanded on the header.
-              <Animated.View
-                accessibilityElementsHidden
-                aria-hidden
-                importantForAccessibility="no-hide-descendants"
-                style={[styles.marker, { transform: [{ rotate }] }]}
-                testID={chevronTestID}
-              >
-                <SvgIcon color={colors.textSecondary} name="chevronRight" size={BOX_MARKER_SIZE} />
-              </Animated.View>
-            ) : null}
-            {titleNode}
-          </View>
-          {right === undefined || right === null ? null : (
-            <View style={styles.status} testID={`${headerTestID}-right`}>
-              {right}
-            </View>
-          )}
-        </View>
-        {boxed ? null : (
+  const header = (
+  <Pressable
+    accessibilityHint={accessibilityHint ?? t(LAYOUT_I18N.accordionToggleHint)}
+    accessibilityLabel={resolvedLabel}
+    accessibilityRole="button"
+    accessibilityState={{ expanded, disabled }}
+    aria-controls={bodyTestID}
+    aria-expanded={expanded}
+    disabled={disabled}
+    style={action === undefined ? headerStyle : [...headerStyle, styles.headerGrow]}
+    testID={headerTestID}
+    onPress={handlePress}
+    {...keyboardProps}
+  >
+    <View style={styles.headerLeft}>
+      <View style={styles.titleGroup}>
+        {boxed ? (
+          // Decorative — the open/closed state is already conveyed by aria-expanded on the header.
           <Animated.View
             accessibilityElementsHidden
             aria-hidden
             importantForAccessibility="no-hide-descendants"
-            style={[styles.chevron, { transform: [{ rotate }] }]}
+            style={[styles.marker, { transform: [{ rotate }] }]}
+            testID={chevronTestID}
           >
-            <SvgIcon color={colors.textSecondary} name="chevronDown" size={CHEVRON_SIZE} testID={chevronTestID} />
+            <SvgIcon color={colors.textSecondary} name="chevronRight" size={BOX_MARKER_SIZE} />
           </Animated.View>
-        )}
-      </Pressable>
+        ) : null}
+        {titleNode}
+      </View>
+      {right === undefined || right === null ? null : (
+        <View style={styles.status} testID={`${headerTestID}-right`}>
+          {right}
+        </View>
+      )}
+    </View>
+    {boxed ? null : (
+      <Animated.View
+        accessibilityElementsHidden
+        aria-hidden
+        importantForAccessibility="no-hide-descendants"
+        style={[styles.chevron, { transform: [{ rotate }] }]}
+      >
+        <SvgIcon color={colors.textSecondary} name="chevronDown" size={CHEVRON_SIZE} testID={chevronTestID} />
+      </Animated.View>
+    )}
+  </Pressable>
+  );
+  return (
+    <View style={itemStyle}>
+      {action === undefined ? header : (
+        <View style={styles.headerRow}>
+          {header}
+          <View testID={`${headerTestID}-action`}>{action}</View>
+        </View>
+      )}
 
       {/* `Collapse` (from @dloizides/ui-motion) animates the body height on web AND native —
           RN `LayoutAnimation` (the previous approach) is a no-op under react-native-web, so the
