@@ -280,3 +280,5 @@ export { StickyRowViewer } from './StickyRowViewer/StickyRowViewer';
 export type { StickyRowViewerProps } from './StickyRowViewer/StickyRowViewer';
 export { ReadOnlyBand } from './ReadOnlyBand/ReadOnlyBand';
 export type { LockedAction, ReadOnlyBandProps } from './ReadOnlyBand/ReadOnlyBand';
+export { BandList } from './BandList/BandList';
+export type { BandListItem, BandListProps } from './BandList/BandList';

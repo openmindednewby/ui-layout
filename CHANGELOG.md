@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.105.0
+
+- New `BandList`: a key of bands (swatch, label, value, optional share per row) with an optional title and closing note; colours come in through props. Showcase story in apps/ui-showcase.
+
 ## 1.101.1
 
 - `SideDock` (web): on open it scrolls the whole dock into view (`block: nearest`), so a dock opened near the page top no longer runs past the viewport bottom.
