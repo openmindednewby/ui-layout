@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.106.0
+
+- `FlowStep` opt-in `meta` (a muted line at the end of the head, kept on slim rows) and `tinted` (fills with `colors.tint`); a waiting step now draws its border in the edge colour.
+- New `FlowChart`: steps joined by lines to one result; wide = steps beside a full-height result of `resultWidth`, narrow = a rail into the result below; `pathFirst` draws the first step's way in the `path` colour. Colours come in through props.
+
 ## 1.105.0
 
 - New `BandList`: a key of bands (swatch, label, value, optional share per row) with an optional title and closing note; colours come in through props. Showcase story in apps/ui-showcase.

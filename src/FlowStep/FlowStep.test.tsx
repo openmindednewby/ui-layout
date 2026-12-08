@@ -29,4 +29,20 @@ describe('FlowStep', () => {
 
     expect(onPress).toHaveBeenCalledTimes(1);
   });
+
+  it('with a meta line, shows it in the head of a slim row', () => {
+    render(<FlowStep slim colors={COLORS} meta="Latest run 18:20 · 1 run" status={<span />} testID="step" title="Liveness" />);
+
+    const meta = screen.getByTestId('step-meta').textContent;
+
+    expect(meta).toBe('Latest run 18:20 · 1 run');
+  });
+
+  it('when tinted and waiting, fills with the tint and draws the border in the edge colour', () => {
+    render(<FlowStep tinted waiting colors={{ ...COLORS, tint: 'rgb(254, 226, 226)' }} status={<span />} testID="step" title="Screening" />);
+
+    const style = screen.getByTestId('step').style;
+
+    expect({ fill: style.backgroundColor, border: style.borderTopColor }).toEqual({ fill: 'rgb(254, 226, 226)', border: 'rgba(200,0,0,1.00)' });
+  });
 });

@@ -19,6 +19,7 @@ const styles = StyleSheet.create({
   head: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: GAP, justifyContent: 'space-between', minHeight: MIN_TARGET_PX },
   title: { flexShrink: 1, fontSize: TITLE_FONT, fontWeight: '600' },
   reason: { fontSize: REASON_FONT },
+  meta: { flexGrow: 1, fontSize: REASON_FONT, textAlign: 'right' },
   actions: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
 });
 
@@ -29,6 +30,7 @@ export interface FlowStepColors {
   edge: string;
   text: string;
   muted: string;
+  tint?: string;
 }
 
 export interface FlowStepProps {
@@ -42,17 +44,20 @@ export interface FlowStepProps {
   actions?: React.ReactNode;
   onPress?: () => void;
   accessibilityHint?: string;
+  meta?: string;
+  tinted?: boolean;
 }
 
-/** One step of a flow chart: name and status, a reason and an action slot while it waits; a slim row once settled. */
-export const FlowStep = ({ title, status, colors, testID, reason, waiting = false, slim = false, actions, onPress, accessibilityHint }: FlowStepProps): React.ReactElement => {
-  const head = <><Text style={[styles.title, { color: colors.text }]}>{title}</Text>{status}</>;
+/** One step of a flow chart: name, status and an optional meta line; a reason and an action slot while it waits; a slim row once settled. */
+export const FlowStep = ({ title, status, colors, testID, reason, waiting = false, slim = false, actions, onPress, accessibilityHint, meta, tinted = false }: FlowStepProps): React.ReactElement => {
+  const head = <><Text style={[styles.title, { color: colors.text }]}>{title}</Text>{status}{meta === undefined ? null : <Text style={[styles.meta, { color: colors.muted }]} testID={`${testID}-meta`}>{meta}</Text>}</>;
+  const fill = tinted && colors.tint !== undefined ? colors.tint : colors.surface;
   const pressable = onPress === undefined
     ? <View style={styles.head} testID={`${testID}-head`}>{head}</View>
     : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={styles.head} testID={`${testID}-head`} onPress={onPress}>{head}</Pressable>;
   const full = !slim;
   return (
-    <View style={[styles.node, slim ? styles.slim : null, { backgroundColor: colors.surface, borderColor: colors.border }]} testID={testID}>
+    <View style={[styles.node, slim ? styles.slim : null, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border }]} testID={testID}>
       {waiting ? <View style={[styles.edge, { backgroundColor: colors.edge }]} testID={`${testID}-edge`} /> : null}
       {pressable}
       {full && reason !== undefined ? <Text style={[styles.reason, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text> : null}

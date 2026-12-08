@@ -236,6 +236,8 @@ export { resolveListDetailPanes } from './ListDetailLayout/resolveListDetailPane
 export type { ListDetailVisibility } from './ListDetailLayout/resolveListDetailPanes';
 export { FlowStep } from './FlowStep/FlowStep';
 export type { FlowStepColors, FlowStepProps } from './FlowStep/FlowStep';
+export { FlowChart } from './FlowStep/FlowChart';
+export type { FlowChartColors, FlowChartProps } from './FlowStep/FlowChart';
 export { AlertBand, alertBandColorsOf } from './AlertBand/AlertBand';
 export type { AlertBandColors, AlertBandProps } from './AlertBand/AlertBand';
 export { LabelValueLine } from './LabelValueLine/LabelValueLine';
