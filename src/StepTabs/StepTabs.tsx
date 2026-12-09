@@ -9,6 +9,8 @@ const BADGE = 18;
 const BADGE_OFFSET = -4;
 const LABEL_SIZE = 12;
 const BAR = 2;
+const CAPTION_SIZE = 10;
+const CAPTION_OPACITY = 0.7;
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'space-between' },
@@ -17,6 +19,7 @@ const styles = StyleSheet.create({
   circle: { alignItems: 'center', borderRadius: CIRCLE / 2, borderWidth: 2, height: CIRCLE, justifyContent: 'center', width: CIRCLE },
   badge: { alignItems: 'center', borderRadius: BADGE / 2, borderWidth: 2, bottom: BADGE_OFFSET, height: BADGE, justifyContent: 'center', position: 'absolute', right: BADGE_OFFSET, width: BADGE },
   label: { fontSize: LABEL_SIZE, textAlign: 'center' },
+  caption: { fontSize: CAPTION_SIZE, opacity: CAPTION_OPACITY, textAlign: 'center' },
   active: { fontWeight: '700' },
   bar: { alignSelf: 'stretch', height: BAR },
 });
@@ -33,6 +36,7 @@ export interface StepTab {
   label: string;
   icon: React.ReactNode;
   badge?: React.ReactNode;
+  caption?: string;
   colors: StepTabColors;
   accessibilityLabel: string;
   accessibilityHint: string;
@@ -69,6 +73,7 @@ const Step = ({ tab, active, compact, ring, activeRingColor, labelColor, onChang
       {tab.badge === undefined ? null : <View style={[styles.badge, { backgroundColor: tab.colors.badgeFill, borderColor: tab.colors.badgeRing }]} testID={`${tab.testID}-badge`}>{tab.badge}</View>}
     </View>
     {compact ? null : <Text numberOfLines={1} style={[styles.label, active ? styles.active : null, { color: labelColor }]} testID={`${tab.testID}-label`}>{tab.label}</Text>}
+    {compact || tab.caption === undefined ? null : <Text numberOfLines={1} style={[styles.caption, { color: labelColor }]} testID={`${tab.testID}-caption`}>{tab.caption}</Text>}
     {compact && active ? <View style={[styles.bar, { backgroundColor: activeRingColor }]} testID={`${tab.testID}-bar`} /> : null}
   </Pressable>
 );

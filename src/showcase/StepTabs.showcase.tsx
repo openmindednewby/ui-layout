@@ -16,9 +16,9 @@ const SURFACE = { background: '#ffffff', border: '#dde1e8', shadow: '#0f172a' };
 const LOOKS = [StepTabsSurface.Card, StepTabsSurface.Band, StepTabsSurface.CardHeader].map((surface) => ({ surface, marker: StepTabsMarker.Fill, colors: SURFACE, header: null }));
 const RING_LOOK = { surface: StepTabsSurface.Card, marker: StepTabsMarker.Ring, colors: SURFACE };
 const hasBadge = (index: number): boolean => index > 0 && index < KEYS.length - 1;
-const TABS: StepTab[] = KEYS.map((key, index) => ({ key, label: key, icon: null, badge: hasBadge(index) ? <View /> : undefined, colors: COLORS, accessibilityLabel: key, accessibilityHint: key, testID: `showcase-step-${index}` }));
+const TABS: StepTab[] = KEYS.map((key, index) => ({ key, label: key, icon: null, badge: hasBadge(index) ? <View /> : undefined, caption: index === KEYS.length - 1 ? 'showcase.stepTabs.caption' : undefined, colors: COLORS, accessibilityLabel: key, accessibilityHint: key, testID: `showcase-step-${index}` }));
 
-/** Showcase story: seven round steps in a phone column, labelled, compact, then in each surround and marker. */
+/** Showcase story: seven round steps in a phone column, labelled with a caption on the last, compact, then in each surround and marker. */
 export const StepTabsShowcase = (): React.ReactElement => {
   const [active, setActive] = useState<string>(KEYS[1] ?? '');
   return (

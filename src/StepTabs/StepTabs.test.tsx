@@ -11,7 +11,7 @@ import type { StepTabsLook } from './StepTabsLook';
 const COLORS = { fill: '#eeeeee', ring: '#cccccc', badgeFill: '#333333', badgeRing: '#ffffff' };
 const TABS: StepTab[] = [
   { key: 'one', label: 'One', icon: null, badge: <span />, colors: COLORS, accessibilityLabel: 'One: passed', accessibilityHint: 'Opens one', testID: 'step-one' },
-  { key: 'two', label: 'Two', icon: null, colors: COLORS, accessibilityLabel: 'Two', accessibilityHint: 'Opens two', testID: 'step-two' },
+  { key: 'two', label: 'Two', caption: 'Every change', icon: null, colors: COLORS, accessibilityLabel: 'Two', accessibilityHint: 'Opens two', testID: 'step-two' },
 ];
 
 const layoutAt = (y: number): LayoutChangeEvent => ({ nativeEvent: { layout: { x: 0, y, width: 0, height: 0 } } }) as LayoutChangeEvent;
@@ -22,6 +22,22 @@ const renderTabs = (compact: boolean, onChange: (key: string) => void = jest.fn(
 };
 
 describe('StepTabs', () => {
+  it('with a caption on one step, shows it under that label only', () => {
+    renderTabs(false);
+
+    const captions = [screen.queryByTestId('step-one-caption'), screen.queryByTestId('step-two-caption')?.textContent];
+
+    expect(captions).toEqual([null, 'Every change']);
+  });
+
+  it('when compact, drops the caption with the label', () => {
+    renderTabs(true);
+
+    const caption = screen.queryByTestId('step-two-caption');
+
+    expect(caption).toBeNull();
+  });
+
   it('with a step pressed, reports its key', () => {
     const onChange = jest.fn();
     renderTabs(false, onChange);
