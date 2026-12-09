@@ -295,3 +295,7 @@ export type { LockedAction, ReadOnlyBandProps } from './ReadOnlyBand/ReadOnlyBan
 export { BandList } from './BandList/BandList';
 export type { BandListItem, BandListProps } from './BandList/BandList';
 export * from './StepTabs/stepTabsExports';
+export { FilesNotesHistory } from './FilesNotesHistory/FilesNotesHistory';
+export type { FilesNotesHistoryProps } from './FilesNotesHistory/FilesNotesHistory';
+export { RunHistoryRow } from './FilesNotesHistory/RunHistoryRow';
+export type { RunHistoryRowProps } from './FilesNotesHistory/RunHistoryRow';
