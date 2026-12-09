@@ -3,6 +3,7 @@ import React, { useCallback } from 'react';
 import { useUi } from '@dloizides/ui-feedback';
 
 import { Modal } from '../Modal/Modal';
+import type { ModalLook } from '../Modal/ModalLook';
 import type { ModalSize } from '../Modal/ModalSize';
 import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
 import { FormDialogActions, WebFormBody } from './FormDialogParts';
@@ -18,6 +19,8 @@ export interface FormDialogProps {
   onSubmit: () => void;
   onCancel: () => void;
   size?: ModalSize;
+  /** Opt-in width and title size, passed to the Modal. */
+  look?: ModalLook;
   testID?: string;
 }
 
@@ -33,6 +36,7 @@ export const FormDialog = ({
   onSubmit,
   onCancel,
   size = 'md',
+  look,
   testID = LAYOUT_TEST_IDS.formDialog,
 }: FormDialogProps): React.ReactElement => {
   const { t } = useUi();
@@ -54,7 +58,7 @@ export const FormDialog = ({
   );
 
   return (
-    <Modal footer={footer} size={size} testID={`${testID}-dialog`} title={title} visible={visible} onClose={onCancel}>
+    <Modal footer={footer} look={look} size={size} testID={`${testID}-dialog`} title={title} visible={visible} onClose={onCancel}>
       <WebFormBody visible={visible} onSubmit={submit}>
         {children}
       </WebFormBody>
