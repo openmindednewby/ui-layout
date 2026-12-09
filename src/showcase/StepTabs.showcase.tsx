@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { StepTabs } from '../StepTabs/StepTabs';
 import type { StepTab } from '../StepTabs/StepTabs';
+import { StepTabsChip } from '../StepTabs/StepTabsChip';
 import { StepTabsMarker } from '../StepTabs/StepTabsMarker';
 import { StepTabsSurface } from '../StepTabs/StepTabsSurface';
 
@@ -15,10 +16,11 @@ const KEYS = ['showcase.stepTabs.overview', 'showcase.stepTabs.one', 'showcase.s
 const SURFACE = { background: '#ffffff', border: '#dde1e8', shadow: '#0f172a' };
 const LOOKS = [StepTabsSurface.Card, StepTabsSurface.Band, StepTabsSurface.CardHeader].map((surface) => ({ surface, marker: StepTabsMarker.Fill, colors: SURFACE, header: null }));
 const RING_LOOK = { surface: StepTabsSurface.Card, marker: StepTabsMarker.Ring, colors: SURFACE };
+const PILL_LOOK = { surface: StepTabsSurface.Card, marker: StepTabsMarker.Fill, colors: SURFACE, chip: StepTabsChip.Pill };
 const hasBadge = (index: number): boolean => index > 0 && index < KEYS.length - 1;
 const TABS: StepTab[] = KEYS.map((key, index) => ({ key, label: key, icon: null, badge: hasBadge(index) ? <View /> : undefined, caption: index === KEYS.length - 1 ? 'showcase.stepTabs.caption' : undefined, colors: COLORS, accessibilityLabel: key, accessibilityHint: key, testID: `showcase-step-${index}` }));
 
-/** Showcase story: seven round steps in a phone column, labelled with a caption on the last, compact, then in each surround and marker. */
+/** Showcase story: seven round steps in a phone column, labelled with a caption on the last, compact, then in each surround and marker, then as compact pills. */
 export const StepTabsShowcase = (): React.ReactElement => {
   const [active, setActive] = useState<string>(KEYS[1] ?? '');
   return (
@@ -27,6 +29,7 @@ export const StepTabsShowcase = (): React.ReactElement => {
       <StepTabs compact accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} labelColor={LABEL_INK} tabs={TABS} testID="step-tabs-compact" onChange={setActive} />
       {LOOKS.map((look) => <StepTabs key={look.surface} accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} compact={false} labelColor={LABEL_INK} look={look} tabs={TABS} testID={`step-tabs-${look.surface}`} onChange={setActive} />)}
       <StepTabs compact accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} labelColor={LABEL_INK} look={RING_LOOK} tabs={TABS} testID="step-tabs-ring" onChange={setActive} />
+      <StepTabs compact accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} labelColor={LABEL_INK} look={PILL_LOOK} tabs={TABS} testID="step-tabs-pill" onChange={setActive} />
     </View>
   );
 };

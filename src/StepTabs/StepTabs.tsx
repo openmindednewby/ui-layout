@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { StepTabsSurround, isRingMarker } from './StepTabsLook';
+import { StepTabsSurround, isPillChip, isRingMarker } from './StepTabsLook';
+import { StepTabsPill } from './StepTabsPill';
 import type { StepTabsLook } from './StepTabsLook';
 
 const CIRCLE = 44;
@@ -78,10 +79,13 @@ const Step = ({ tab, active, compact, ring, activeRingColor, labelColor, onChang
   </Pressable>
 );
 
-/** Round icon steps as a tab list; compact drops the labels to 44 px chips in a sideways-scrolling row with a bar under the selected one. */
+/** Round icon steps as a tab list; compact drops the labels to 44 px chips (or, with the pill chip look, inline labelled pills) in a sideways-scrolling row. */
 export const StepTabs = ({ tabs, activeKey, activeRingColor, labelColor, compact, onChange, accessibilityLabel, accessibilityHint, testID, look }: StepTabsProps): React.ReactElement => {
   const ring = isRingMarker(look);
-  const steps = tabs.map((tab) => <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} ring={ring} tab={tab} onChange={onChange} />);
+  const pill = compact && isPillChip(look);
+  const steps = tabs.map((tab) => pill
+    ? <StepTabsPill key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} labelColor={labelColor} tab={tab} onChange={onChange} />
+    : <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} ring={ring} tab={tab} onChange={onChange} />);
   const row = compact
     ? <ScrollView horizontal accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" contentContainerStyle={styles.chips} showsHorizontalScrollIndicator={false} testID={testID}>{steps}</ScrollView>
     : <View accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" style={styles.row} testID={testID}>{steps}</View>;

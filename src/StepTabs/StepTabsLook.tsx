@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { StepTabsChip } from './StepTabsChip';
 import { StepTabsMarker } from './StepTabsMarker';
 import { StepTabsSurface } from './StepTabsSurface';
 
@@ -26,6 +27,7 @@ export interface StepTabsLook {
   marker: StepTabsMarker;
   colors: StepTabsLookColors;
   header?: React.ReactNode;
+  chip?: StepTabsChip;
 }
 
 interface SurroundProps {
@@ -54,4 +56,9 @@ export const StepTabsSurround = ({ look, stuck, testID, children }: SurroundProp
 /** Whether the selected step keeps its fill and only changes the ring. */
 export function isRingMarker(look: StepTabsLook | undefined): boolean {
   return look?.marker === StepTabsMarker.Ring;
+}
+
+/** Whether compact steps draw as inline pills with their labels. */
+export function isPillChip(look: StepTabsLook | undefined): boolean {
+  return look?.chip === StepTabsChip.Pill;
 }
