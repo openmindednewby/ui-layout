@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { View, Text } from 'react-native';
 
 import { StepTabs } from '../StepTabs/StepTabs';
 import type { StepTab } from '../StepTabs/StepTabs';
@@ -21,6 +21,8 @@ const hasBadge = (index: number): boolean => index > 0 && index < KEYS.length - 
 const TABS: StepTab[] = KEYS.map((key, index) => ({ key, label: key, icon: null, badge: hasBadge(index) ? <View /> : undefined, caption: index === KEYS.length - 1 ? 'showcase.stepTabs.caption' : undefined, colors: COLORS, accessibilityLabel: key, accessibilityHint: key, testID: `showcase-step-${index}` }));
 
 /** Showcase story: seven round steps in a phone column, labelled with a caption on the last, compact, then in each surround and marker, then as compact pills. */
+const SLOT_LOOK = { ...LOOKS[0], footer: <Text>showcase.stepTabs.footer</Text>, trailing: <View style={{ height: 44, width: 44 }} /> };
+
 export const StepTabsShowcase = (): React.ReactElement => {
   const [active, setActive] = useState<string>(KEYS[1] ?? '');
   return (
@@ -30,6 +32,8 @@ export const StepTabsShowcase = (): React.ReactElement => {
       {LOOKS.map((look) => <StepTabs key={look.surface} accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} compact={false} labelColor={LABEL_INK} look={look} tabs={TABS} testID={`step-tabs-${look.surface}`} onChange={setActive} />)}
       <StepTabs compact accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} labelColor={LABEL_INK} look={RING_LOOK} tabs={TABS} testID="step-tabs-ring" onChange={setActive} />
       <StepTabs compact accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} labelColor={LABEL_INK} look={PILL_LOOK} tabs={TABS} testID="step-tabs-pill" onChange={setActive} />
+      <StepTabs accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} compact={false} labelColor={LABEL_INK} look={SLOT_LOOK} tabs={TABS} testID="step-tabs-footer" onChange={setActive} />
+      <StepTabs compact accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} labelColor={LABEL_INK} look={SLOT_LOOK} tabs={TABS} testID="step-tabs-footer-stuck" onChange={setActive} />
     </View>
   );
 };
