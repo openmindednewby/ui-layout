@@ -15,6 +15,7 @@ const TICK_TOP = 21;
 const RAIL_TOP = 22;
 const RAIL_BOTTOM = 40;
 const DEFAULT_RESULT_W = 330;
+const MIN_STEPS_W = 260;
 
 const styles = StyleSheet.create({
   wide: { alignItems: 'stretch', flexDirection: 'row' },
@@ -107,14 +108,25 @@ const WideChart = ({ steps, result, colors, testID, resultWidth, pathFirst }: Om
 
 const Tick = ({ red, colors }: { red: boolean; colors: FlowChartColors }): React.ReactElement => <View style={[styles.tick, edge(red ? colors.path : colors.line, red ? PATH : LINE, false)]} />;
 
-/** A flow chart: steps joined by lines to one result; side by side with a full-height result when wide (a step never shrinks below its content), a rail into the result below when narrow. */
-export const FlowChart = ({ steps, result, wide, colors, testID, resultWidth = DEFAULT_RESULT_W, pathFirst = false }: FlowChartProps): React.ReactElement => {
-  if (wide) return <WideChart colors={colors} pathFirst={pathFirst} result={result} resultWidth={resultWidth} steps={steps} testID={testID} />;
-  return (
-    <View style={styles.rail} testID={testID}>
-      <View style={[styles.railLine, edge(colors.line, LINE, true)]} testID={`${testID}-rail`} />
-      {steps.map((step, i) => <View key={step.key} style={styles.railItem}><Tick colors={colors} red={pathFirst && i === 0} />{step}</View>)}
+/** True when a chart `width` px wide (0 = not measured yet) leaves the steps at least their minimum width beside the links and the result. */
+export function fitsWide(width: number, resultWidth: number): boolean {
+  return width === 0 || width - LINK_W - resultWidth >= MIN_STEPS_W;
+}
+
+const RailChart = ({ steps, result, colors, testID, pathFirst }: Omit<Required<FlowChartProps>, 'wide' | 'resultWidth'>): React.ReactElement => (
+  <View style={styles.rail} testID={testID}>
+    <View style={[styles.railLine, edge(colors.line, LINE, true)]} testID={`${testID}-rail`} />
+    {steps.map((step, i) => <View key={step.key} style={styles.railItem}><Tick colors={colors} red={pathFirst && i === 0} />{step}</View>)}
       <View style={styles.railItem} testID={`${testID}-result`}><Tick colors={colors} red={pathFirst} />{result}</View>
-    </View>
-  );
+  </View>
+);
+
+/** A flow chart: steps joined by lines to one result; side by side with a full-height result when wide and the measured width fits (a step never shrinks below its content), else a rail into the result below. */
+export const FlowChart = ({ steps, result, wide, colors, testID, resultWidth = DEFAULT_RESULT_W, pathFirst = false }: FlowChartProps): React.ReactElement => {
+  const [width, setWidth] = useState(0);
+  const measureWidth = useCallback((event: LayoutChangeEvent) => setWidth(event.nativeEvent.layout.width), []);
+  const chart = wide && fitsWide(width, resultWidth)
+    ? <WideChart colors={colors} pathFirst={pathFirst} result={result} resultWidth={resultWidth} steps={steps} testID={testID} />
+    : <RailChart colors={colors} pathFirst={pathFirst} result={result} steps={steps} testID={testID} />;
+  return <View testID={`${testID}-box`} onLayout={measureWidth}>{chart}</View>;
 };

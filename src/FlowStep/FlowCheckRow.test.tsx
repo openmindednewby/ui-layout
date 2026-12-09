@@ -31,6 +31,14 @@ describe('FlowCheckRow', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
+  it('with actions and an onPress, keeps the actions out of the head button in their own full-width row', () => {
+    render(<FlowCheckRow actions={<button type="button">Run</button>} colors={COLORS} status={<span>Passed</span>} testID="row" title="Liveness" onPress={jest.fn()} />);
+
+    const layout = { inHead: screen.getByTestId('row-head').querySelector('button') !== null, basis: getComputedStyle(screen.getByTestId('row-actions')).flexBasis };
+
+    expect(layout).toEqual({ inHead: false, basis: '100%' });
+  });
+
   it('with a reason, meta and actions, shows each in its slot', () => {
     render(<FlowCheckRow actions={<span>Run</span>} colors={COLORS} meta="No run yet" reason="Matches wait" status={<span />} testID="row" title="Face match" />);
 

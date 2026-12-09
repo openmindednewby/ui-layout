@@ -20,8 +20,8 @@ const styles = StyleSheet.create({
   main: { flexBasis: MAIN_BASIS, flexGrow: 1, flexShrink: 1, minWidth: 0 },
   head: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP },
   title: { fontSize: TITLE_FONT, fontWeight: '700' },
-  small: { fontSize: SMALL_FONT },
-  actions: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP },
+  small: { flexShrink: 1, fontSize: SMALL_FONT, minWidth: 0 },
+  actions: { alignItems: 'center', flexBasis: '100%', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP, minWidth: 0 },
 });
 
 export interface FlowCheckRowColors {
@@ -46,7 +46,7 @@ export interface FlowCheckRowProps {
   accessibilityHint?: string;
 }
 
-/** One compact flow chart row: status edge, name and pills, one-line reason, meta and actions on one line. */
+/** One flow chart row: status edge, a head button with only the name and pills, a wrapping reason and meta, and the actions in their own row. */
 export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, actions, waiting = false, onPress, accessibilityHint }: FlowCheckRowProps): React.ReactElement => {
   const head = <><Text style={[styles.title, { color: colors.text }]}>{title}</Text>{status}</>;
   const headBox = onPress === undefined
@@ -57,9 +57,9 @@ export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, acti
     <View style={[styles.row, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border, borderLeftColor: colors.edge }]} testID={testID}>
       <View style={styles.main}>
         {headBox}
-        {reason === undefined ? null : <Text numberOfLines={1} style={[styles.small, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}
+        {reason === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}
       </View>
-      {meta === undefined ? null : <Text numberOfLines={1} style={[styles.small, { color: colors.muted }]} testID={`${testID}-meta`}>{meta}</Text>}
+      {meta === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-meta`}>{meta}</Text>}
       {actions === undefined ? null : <View style={styles.actions} testID={`${testID}-actions`}>{actions}</View>}
     </View>
   );
