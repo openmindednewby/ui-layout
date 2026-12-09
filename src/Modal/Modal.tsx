@@ -45,6 +45,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
 import { isModalFooterStacked } from '../responsive';
+import type { ModalLook } from './ModalLook';
 import type { ModalSize } from './ModalSize';
 
 const OVERLAY_PADDING = 16;
@@ -61,6 +62,7 @@ const PANEL_ENTER_SCALE = 0.96;
 
 /** Max width per size preset. A floor-less card otherwise stretches to the full viewport on web. */
 const SIZE_MAX_WIDTH: Record<ModalSize, number> = { sm: 360, md: 480, lg: 640, xl: 880 };
+const TITLE_LG_FONT_SIZE = 18;
 
 const styles = StyleSheet.create({
   overlay: {
@@ -91,6 +93,7 @@ const styles = StyleSheet.create({
   },
   // Occupies the header's leading space so the ✕ pins to the trailing edge even without a title.
   titleWrap: { flex: 1 },
+  titleLg: { fontSize: TITLE_LG_FONT_SIZE },
   footerRow: {
     marginTop: FOOTER_MARGIN,
     flexDirection: 'row',
@@ -136,6 +139,8 @@ export interface ModalProps {
   footer?: React.ReactNode;
   /** Max-width preset. Default `md`. */
   size?: ModalSize;
+  /** Opt-in width and title size; omitted keeps the `size` preset and the 16 px title. */
+  look?: ModalLook;
   /**
    * Show the top-right ✕ close button. Default `true`. `ConfirmDialog` sets it `false` — it offers
    * an explicit Cancel, and hiding the ✕ lets the web focus trap land on the SAFE Cancel action.
@@ -158,6 +163,7 @@ export const Modal = ({
   children,
   footer,
   size = 'md',
+  look,
   showClose = true,
   testID = LAYOUT_TEST_IDS.modal,
   accessibilityLabel,
@@ -183,8 +189,8 @@ export const Modal = ({
   const closeLabel = t(LAYOUT_I18N.dialogClose);
 
   const dialogStyle = useMemo(
-    () => [styles.dialog, { backgroundColor: theme.colors.surface, maxWidth: SIZE_MAX_WIDTH[size] }],
-    [theme.colors.surface, size],
+    () => [styles.dialog, { backgroundColor: theme.colors.surface, maxWidth: look?.maxWidth ?? SIZE_MAX_WIDTH[size] }],
+    [theme.colors.surface, size, look?.maxWidth],
   );
 
   const hasHeader = title !== undefined || showClose;
@@ -211,7 +217,7 @@ export const Modal = ({
           {hasHeader ? (
             <View style={styles.headerRow}>
               <View style={styles.titleWrap}>
-                {title !== undefined ? <Heading>{title}</Heading> : null}
+                {title !== undefined ? <Heading style={look?.titleSize === 'lg' ? styles.titleLg : undefined}>{title}</Heading> : null}
               </View>
               {showClose ? (
                 <IconButton
