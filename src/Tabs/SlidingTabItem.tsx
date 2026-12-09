@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   caption: { fontSize: CAPTION_FONT },
   captioned: { alignItems: 'flex-start', flexDirection: 'column', gap: 0, justifyContent: 'center' },
   count: { borderRadius: PILL, fontSize: COUNT_FONT, fontWeight: '700', minWidth: COUNT_MIN, paddingHorizontal: COUNT_PAD, textAlign: 'center' },
-  label: { fontSize: FONT_SIZE, fontWeight: '600' },
+  label: { flexShrink: 0, fontSize: FONT_SIZE, fontWeight: '600' },
   tab: { alignItems: 'center', borderTopLeftRadius: RADIUS, borderTopRightRadius: RADIUS, flexDirection: 'row', gap: GAP, justifyContent: 'center', minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX, paddingHorizontal: PAD_H },
 });
 
