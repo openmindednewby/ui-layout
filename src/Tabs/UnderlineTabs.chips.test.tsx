@@ -59,4 +59,21 @@ describe('UnderlineTabs chips variant', () => {
 
     expect(heights).toEqual([`${MIN_TARGET_PX}px`, `${MIN_TARGET_PX}px`]);
   });
+
+  it('with the compact variant, draws a 32px pill with 12px text and 10px side padding inside a 44px hit box', () => {
+    render(<UnderlineTabs accessibilityLabel="jump" activeKey="screening" tabs={TABS} variant={TabsVariant.ChipsCompact} onChange={jest.fn()} />);
+
+    const pill = window.getComputedStyle(screen.getByTestId('chip-matches-pill'));
+
+    expect({ hit: window.getComputedStyle(screen.getByTestId('chip-matches')).minHeight, height: pill.height, pad: pill.paddingLeft, font: window.getComputedStyle(screen.getByText('Matches')).fontSize }).toEqual({ hit: `${MIN_TARGET_PX}px`, height: '32px', pad: '10px', font: '12px' });
+  });
+
+  it('with the compact variant, still calls onChange with the pressed chip key', () => {
+    const onChange = jest.fn();
+    render(<UnderlineTabs accessibilityLabel="jump" activeKey="screening" tabs={TABS} variant={TabsVariant.ChipsCompact} onChange={onChange} />);
+
+    fireEvent.click(screen.getByTestId('chip-matches-pill'));
+
+    expect(onChange).toHaveBeenCalledWith('matches');
+  });
 });
