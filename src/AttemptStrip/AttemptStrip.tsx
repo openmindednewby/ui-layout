@@ -33,15 +33,16 @@ export interface AttemptStripItem {
 export interface AttemptStripProps {
   items: readonly AttemptStripItem[];
   accessibilityLabel: string;
+  accessibilityHint?: string;
   testID: string;
 }
 
 /** A row of equal cards, one per attempt, the tone on a 4 px top rule; a tinted card marks a block. */
-export const AttemptStrip = ({ items, accessibilityLabel, testID }: AttemptStripProps): React.ReactElement | null => {
+export const AttemptStrip = ({ items, accessibilityLabel, accessibilityHint, testID }: AttemptStripProps): React.ReactElement | null => {
   const { theme } = useUi();
   if (items.length === 0) return null;
   return (
-    <View accessibilityLabel={accessibilityLabel} accessibilityRole="list" style={styles.strip} testID={testID}>
+    <View accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="list" style={styles.strip} testID={testID}>
       {items.map((item) => {
         const paint = attemptCardPaint(theme, item.tone ?? BadgeTone.Neutral, item.tinted === true);
         return (
