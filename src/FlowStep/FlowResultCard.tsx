@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 const BORDER = 2;
 const RADIUS = 10;
-const PAD = 10;
+const PAD = 12;
 const GAP = 6;
 const LINK_GAP = 14;
 const BADGE_MARGIN = 2;
