@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import { curvePath, FlowChart, linkYsOf } from './FlowChart';
+import { curvePath, fitsWide, FlowChart, linkYsOf } from './FlowChart';
 
 jest.mock('react-native-svg', () => ({ __esModule: true, default: ({ children }: { children?: unknown }) => <svg>{children as never}</svg>, Path: ({ d }: { d: string }) => <path d={d} /> }));
 
@@ -54,5 +54,23 @@ describe('FlowChart', () => {
     const shrink = screen.getAllByTestId('chart-step').map((step) => window.getComputedStyle(step).flexShrink);
 
     expect(shrink).toEqual(['0', '0']);
+  });
+
+  it('fitsWide, at 768 px with a 420 px result, leaves the steps too little room and stacks', () => {
+    const fits = fitsWide(768 - 300, 420);
+
+    expect(fits).toBe(false);
+  });
+
+  it('fitsWide, at 1280 px with a 330 px result, keeps the steps beside the result', () => {
+    const fits = fitsWide(1280 - 300, 330);
+
+    expect(fits).toBe(true);
+  });
+
+  it('fitsWide, before the chart is measured, keeps the wide layout asked for', () => {
+    const fits = fitsWide(0, 330);
+
+    expect(fits).toBe(true);
   });
 });
