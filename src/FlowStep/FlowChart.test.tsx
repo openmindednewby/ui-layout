@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import { curvePath, FlowChart } from './FlowChart';
+import { curvePath, FlowChart, linkYsOf } from './FlowChart';
 
 jest.mock('react-native-svg', () => ({ __esModule: true, default: ({ children }: { children?: unknown }) => <svg>{children as never}</svg>, Path: ({ d }: { d: string }) => <path d={d} /> }));
 
@@ -30,5 +30,29 @@ describe('FlowChart', () => {
     const d = curvePath(y);
 
     expect(d).toBe('M0 10 C24 10 16 50 40 50');
+  });
+
+  it('linkYsOf, with two measured steps of different heights, starts each line at its step centre', () => {
+    const boxes = [{ y: 0, height: 120 }, { y: 126, height: 74 }];
+
+    const ys = linkYsOf(boxes, 2, 200);
+
+    expect(ys).toEqual([30, 81.5]);
+  });
+
+  it('linkYsOf, before every step is measured, spaces the lines evenly', () => {
+    const boxes = [{ y: 0, height: 120 }, undefined];
+
+    const ys = linkYsOf(boxes, 2, 200);
+
+    expect(ys).toEqual([25, 75]);
+  });
+
+  it('when wide, lets no step shrink below its content', () => {
+    render(<FlowChart wide colors={COLORS} result={<span>Result</span>} steps={STEPS} testID="chart" />);
+
+    const shrink = screen.getAllByTestId('chart-step').map((step) => window.getComputedStyle(step).flexShrink);
+
+    expect(shrink).toEqual(['0', '0']);
   });
 });

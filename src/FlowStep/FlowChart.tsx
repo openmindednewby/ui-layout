@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 
 import { StyleSheet, View } from 'react-native';
+import type { LayoutChangeEvent } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 const LINK_W = 40;
@@ -18,7 +19,7 @@ const DEFAULT_RESULT_W = 330;
 const styles = StyleSheet.create({
   wide: { alignItems: 'stretch', flexDirection: 'row' },
   steps: { flex: 1, gap: GAP, minWidth: 0 },
-  step: { flex: 1, justifyContent: 'center', minWidth: 0 },
+  step: { flexBasis: 'auto', flexGrow: 1, flexShrink: 0, justifyContent: 'center', minWidth: 0 },
   links: { width: LINK_W },
   rail: { gap: GAP, paddingLeft: RAIL_PAD },
   railLine: { bottom: RAIL_BOTTOM, left: RAIL_X, position: 'absolute', top: RAIL_TOP },
@@ -55,32 +56,60 @@ export function curvePath(y: number): string {
   return `M0 ${y} C${CURVE_IN} ${y} ${CURVE_OUT} ${MID} ${LINK_W} ${MID}`;
 }
 
-const WideLinks = ({ count, colors, pathFirst }: { count: number; colors: FlowChartColors; pathFirst: boolean }): React.ReactElement => {
-  const step = VIEW_H / Math.max(count, 1);
+/** A measured step box inside the steps column. */
+export interface StepBox {
+  y: number;
+  height: number;
+}
+
+/** The connector start heights in the 100-high view box: each measured step's centre, else even spacing until every step is measured. */
+export function linkYsOf(boxes: readonly (StepBox | undefined)[], count: number, total: number): number[] {
+  const even = VIEW_H / Math.max(count, 1);
+  const measured = total > 0 && boxes.length === count && boxes.every((box) => box !== undefined);
+  return Array.from({ length: count }, (_, i) => {
+    const box = boxes[i];
+    return measured && box !== undefined ? ((box.y + box.height / 2) / total) * VIEW_H : even * (i + 0.5);
+  });
+}
+
+const WideLinks = ({ ys, colors, pathFirst }: { ys: readonly number[]; colors: FlowChartColors; pathFirst: boolean }): React.ReactElement => (
+  <View style={styles.links} testID="flow-chart-links">
+    <Svg height="100%" preserveAspectRatio="none" viewBox={`0 0 ${LINK_W} ${VIEW_H}`} width={LINK_W}>
+      {ys.map((y, i) => {
+        const red = pathFirst && i === 0;
+        return <Path key={i} d={curvePath(y)} fill="none" stroke={red ? colors.path : colors.line} strokeWidth={red ? PATH : CURVE_LINE} vectorEffect="non-scaling-stroke" />;
+      })}
+    </Svg>
+  </View>
+);
+
+function useStepBoxes(): { boxes: readonly (StepBox | undefined)[]; total: number; measure: (i: number) => (event: LayoutChangeEvent) => void; measureTotal: (event: LayoutChangeEvent) => void } {
+  const [boxes, setBoxes] = useState<readonly (StepBox | undefined)[]>([]);
+  const [total, setTotal] = useState(0);
+  const measure = useCallback((i: number) => (event: LayoutChangeEvent) => {
+    const { y, height } = event.nativeEvent.layout;
+    setBoxes((current) => (current[i]?.y === y && current[i]?.height === height ? current : Object.assign([...current], { [i]: { y, height } })));
+  }, []);
+  const measureTotal = useCallback((event: LayoutChangeEvent) => setTotal(event.nativeEvent.layout.height), []);
+  return { boxes, total, measure, measureTotal };
+}
+
+const WideChart = ({ steps, result, colors, testID, resultWidth, pathFirst }: Omit<Required<FlowChartProps>, 'wide'>): React.ReactElement => {
+  const { boxes, total, measure, measureTotal } = useStepBoxes();
   return (
-    <View style={styles.links} testID="flow-chart-links">
-      <Svg height="100%" preserveAspectRatio="none" viewBox={`0 0 ${LINK_W} ${VIEW_H}`} width={LINK_W}>
-        {Array.from({ length: count }, (_, i) => {
-          const red = pathFirst && i === 0;
-          return <Path key={i} d={curvePath(step * (i + 0.5))} fill="none" stroke={red ? colors.path : colors.line} strokeWidth={red ? PATH : CURVE_LINE} vectorEffect="non-scaling-stroke" />;
-        })}
-      </Svg>
+    <View style={styles.wide} testID={testID}>
+      <View style={styles.steps} onLayout={measureTotal}>{steps.map((step, i) => <View key={step.key} style={styles.step} testID={`${testID}-step`} onLayout={measure(i)}>{step}</View>)}</View>
+      <WideLinks colors={colors} pathFirst={pathFirst} ys={linkYsOf(boxes.slice(0, steps.length), steps.length, total)} />
+      <View style={{ width: resultWidth }} testID={`${testID}-result`}>{result}</View>
     </View>
   );
 };
 
 const Tick = ({ red, colors }: { red: boolean; colors: FlowChartColors }): React.ReactElement => <View style={[styles.tick, edge(red ? colors.path : colors.line, red ? PATH : LINE, false)]} />;
 
-/** A flow chart: steps joined by lines to one result; side by side with a full-height result when wide, a rail into the result below when narrow. */
+/** A flow chart: steps joined by lines to one result; side by side with a full-height result when wide (a step never shrinks below its content), a rail into the result below when narrow. */
 export const FlowChart = ({ steps, result, wide, colors, testID, resultWidth = DEFAULT_RESULT_W, pathFirst = false }: FlowChartProps): React.ReactElement => {
-  if (wide)
-    return (
-      <View style={styles.wide} testID={testID}>
-        <View style={styles.steps}>{steps.map((step) => <View key={step.key} style={styles.step}>{step}</View>)}</View>
-        <WideLinks colors={colors} count={steps.length} pathFirst={pathFirst} />
-        <View style={{ width: resultWidth }} testID={`${testID}-result`}>{result}</View>
-      </View>
-    );
+  if (wide) return <WideChart colors={colors} pathFirst={pathFirst} result={result} resultWidth={resultWidth} steps={steps} testID={testID} />;
   return (
     <View style={styles.rail} testID={testID}>
       <View style={[styles.railLine, edge(colors.line, LINE, true)]} testID={`${testID}-rail`} />
