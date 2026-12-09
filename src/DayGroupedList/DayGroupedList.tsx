@@ -15,6 +15,7 @@ export interface DayGroupedListProps<T> {
   dayLabel: (day: string) => string;
   renderItem: (item: T) => React.ReactNode;
   itemTops?: ItemTops;
+  dayKind?: TextKind;
   testID?: string;
 }
 
@@ -26,8 +27,8 @@ const styles = StyleSheet.create({
   list: { gap: 4 },
 });
 
-/** Items under one heading per day, in their given order; with itemTops it reports each item's top inside the whole list. */
-export const DayGroupedList = <T,>({ items, keyOf, dayOf, dayLabel, renderItem, itemTops, testID = DAY_GROUPED_TEST_ID }: DayGroupedListProps<T>): React.ReactElement => {
+/** Items under one heading per day, in their given order; with itemTops it reports each item's top inside the whole list; `dayKind` sets the heading text kind (default Overline). */
+export const DayGroupedList = <T,>({ items, keyOf, dayOf, dayLabel, renderItem, itemTops, dayKind = TextKind.Overline, testID = DAY_GROUPED_TEST_ID }: DayGroupedListProps<T>): React.ReactElement => {
   const groups = useMemo(() => groupByDay(items, dayOf), [items, dayOf]);
   return (
     <View style={styles.list} testID={testID}>
@@ -36,7 +37,7 @@ export const DayGroupedList = <T,>({ items, keyOf, dayOf, dayLabel, renderItem, 
         return (
           <View key={groupKey} style={styles.group} testID={`${testID}-group-${group.day}`} onLayout={(event) => itemTops?.onGroupLayout(groupKey, event.nativeEvent.layout.y)}>
             <View accessibilityRole="header" style={styles.heading}>
-              <AppText kind={TextKind.Overline} testID={`${testID}-day-${group.day}`}>{dayLabel(group.day)}</AppText>
+              <AppText kind={dayKind} testID={`${testID}-day-${group.day}`}>{dayLabel(group.day)}</AppText>
             </View>
             {group.items.map((item) => {
               const key = keyOf(item);

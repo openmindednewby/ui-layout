@@ -7,6 +7,7 @@ import { useUi } from '@dloizides/ui-feedback';
 import { ChipOverflow } from '../SectionIndexLayout/ChipOverflow';
 import { EdgeFadeStrip } from './EdgeFadeStrip';
 import { useEdgeFade } from './edgeFade';
+import { ChipSize } from './ChipSize';
 import { ChipTabItem, UnderlineTabItem } from './TabItems';
 import { TabsVariant } from './TabsVariant';
 import type { UnderlineTab } from './underlineTabTypes';
@@ -40,15 +41,16 @@ export interface UnderlineTabsProps {
   activeTextColor?: string;
 }
 
-/** A full-width tab strip: underline tabs (default) or a pill-chip jump row (`variant` Chips), with an optional count per tab; `chipOverflow` Wrap wraps either variant onto more rows. */
+/** A full-width tab strip: underline tabs (default) or a pill-chip jump row (`variant` Chips, or ChipsCompact for 32 px pills in 44 px hit boxes), with an optional count per tab; `chipOverflow` Wrap wraps either variant onto more rows. */
 export const UnderlineTabs = ({ tabs, activeKey, onChange, accessibilityLabel, accessibilityHint, underlineColor, fadeColor, testID, variant = TabsVariant.Underline, chipOverflow = ChipOverflow.Scroll, activeFillColor, activeTextColor }: UnderlineTabsProps): React.ReactElement => {
   const { theme } = useUi();
   const underline = underlineColor ?? theme.palette.primary[DEFAULT_UNDERLINE_STEP];
   const fade = useEdgeFade();
-  const chips = variant === TabsVariant.Chips;
+  const chips = variant === TabsVariant.Chips || variant === TabsVariant.ChipsCompact;
+  const chipSize = variant === TabsVariant.ChipsCompact ? ChipSize.Compact : ChipSize.Regular;
   const items = tabs.map((tab) => {
     const item = { tab, selected: tab.key === activeKey, onChange, activeText: activeTextColor };
-    return chips ? <ChipTabItem key={tab.key} {...item} activeFill={activeFillColor} /> : <UnderlineTabItem key={tab.key} {...item} underline={underline} />;
+    return chips ? <ChipTabItem key={tab.key} {...item} activeFill={activeFillColor} size={chipSize} /> : <UnderlineTabItem key={tab.key} {...item} underline={underline} />;
   });
   const border = { borderBottomColor: theme.colors.border, borderBottomWidth: 1 };
   if (chipOverflow === ChipOverflow.Wrap) {
