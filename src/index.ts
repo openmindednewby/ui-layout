@@ -295,7 +295,4 @@ export type { LockedAction, ReadOnlyBandProps } from './ReadOnlyBand/ReadOnlyBan
 export { BandList } from './BandList/BandList';
 export type { BandListItem, BandListProps } from './BandList/BandList';
 export * from './StepTabs/stepTabsExports';
-export { AttemptStrip } from './AttemptStrip/AttemptStrip';
-export type { AttemptStripItem, AttemptStripProps } from './AttemptStrip/AttemptStrip';
-export { DriftChip } from './DriftChip/DriftChip';
-export type { DriftChipProps } from './DriftChip/DriftChip';
+export * from './recordParts';
