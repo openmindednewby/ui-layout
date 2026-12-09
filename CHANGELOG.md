@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.117.0
+
+- `RunHistoryRow` opt-in `inset`: the card holds an inner row (`${testID}-row`) padded 8 px above and below (`cardInsetRowStyle` in the card look), so the history card is 16 px taller like a row inside a card. Default unchanged. Showcase story `RunHistoryInset.showcase.tsx`.
+
 ## 1.106.0
 
 - `FlowStep` opt-in `meta` (a muted line at the end of the head, kept on slim rows) and `tinted` (fills with `colors.tint`); a waiting step now draws its border in the edge colour.

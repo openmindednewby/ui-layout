@@ -38,3 +38,8 @@ export const cardBoxStyle = (look: CardLook | undefined): { borderRadius?: numbe
 /** Title override for a look; empty when the look keeps the default size. */
 export const cardTitleStyle = (look: CardLook | undefined): { fontSize?: number } =>
   look?.titleSize === 'sm' ? { fontSize: SMALL_TITLE_PX } : {};
+
+const INSET_ROW_PADDING_Y = 8;
+
+/** Padding of the row inside an inset card: 8 px above and below, none at the sides. */
+export const cardInsetRowStyle = (): { paddingVertical: number } => ({ paddingVertical: INSET_ROW_PADDING_Y });
