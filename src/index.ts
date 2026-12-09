@@ -64,6 +64,7 @@ export type { ModalShellProps } from './ModalShell/ModalShell';
 export { Modal } from './Modal/Modal';
 export type { ModalProps } from './Modal/Modal';
 export type { ModalSize } from './Modal/ModalSize';
+export type { ModalLook, ModalTitleSize } from './Modal/ModalLook';
 
 export { SideSheet } from './SideSheet/SideSheet';
 export type { SideSheetProps } from './SideSheet/SideSheet';
