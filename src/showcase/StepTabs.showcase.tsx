@@ -21,7 +21,7 @@ const hasBadge = (index: number): boolean => index > 0 && index < KEYS.length - 
 const TABS: StepTab[] = KEYS.map((key, index) => ({ key, label: key, icon: null, badge: hasBadge(index) ? <View /> : undefined, caption: index === KEYS.length - 1 ? 'showcase.stepTabs.caption' : undefined, colors: COLORS, accessibilityLabel: key, accessibilityHint: key, testID: `showcase-step-${index}` }));
 
 /** Showcase story: seven round steps in a phone column, labelled with a caption on the last, compact, then in each surround and marker, then as compact pills. */
-const SLOT_LOOK = { ...LOOKS[0], footer: <Text>showcase.stepTabs.footer</Text>, trailing: <View style={{ height: 44, width: 44 }} /> };
+const SLOT_LOOK = { surface: StepTabsSurface.Card, marker: StepTabsMarker.Fill, colors: SURFACE, footer: <Text>showcase.stepTabs.footer</Text>, trailing: <View style={{ height: 44, width: 44 }} /> };
 
 export const StepTabsShowcase = (): React.ReactElement => {
   const [active, setActive] = useState<string>(KEYS[1] ?? '');
