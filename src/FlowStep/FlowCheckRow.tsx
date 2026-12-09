@@ -9,15 +9,14 @@ const RADIUS = 8;
 const ROW_GAP = 4;
 const COL_GAP = 8;
 const INNER_GAP = 6;
-const PAD_H = 8;
-const PAD_V_WAITING = 4;
+const PAD_H = 10;
+const PAD_V = 8;
 const MAIN_BASIS = 200;
 const TITLE_FONT = 14;
 const SMALL_FONT = 12;
 
 const styles = StyleSheet.create({
-  row: { alignItems: 'center', borderLeftWidth: EDGE_PX, borderRadius: RADIUS, borderWidth: 1, columnGap: COL_GAP, flexDirection: 'row', flexWrap: 'wrap', minHeight: MIN_TARGET_PX, minWidth: 0, paddingHorizontal: PAD_H, paddingVertical: 0, rowGap: ROW_GAP },
-  waiting: { paddingVertical: PAD_V_WAITING },
+  row: { alignItems: 'center', borderLeftWidth: EDGE_PX, borderRadius: RADIUS, borderWidth: 1, columnGap: COL_GAP, flexDirection: 'row', flexWrap: 'wrap', minHeight: MIN_TARGET_PX, minWidth: 0, paddingHorizontal: PAD_H, paddingVertical: PAD_V, rowGap: ROW_GAP },
   main: { flexBasis: MAIN_BASIS, flexGrow: 1, flexShrink: 1, minWidth: 0 },
   head: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP },
   title: { fontSize: TITLE_FONT, fontWeight: '700' },
@@ -55,7 +54,7 @@ export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, acti
     : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={styles.head} testID={`${testID}-head`} onPress={onPress}>{head}</Pressable>;
   const fill = waiting && colors.tint !== undefined ? colors.tint : colors.surface;
   return (
-    <View style={[styles.row, waiting ? styles.waiting : null, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border, borderLeftColor: colors.edge }]} testID={testID}>
+    <View style={[styles.row, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border, borderLeftColor: colors.edge }]} testID={testID}>
       <View style={styles.main}>
         {headBox}
         {reason === undefined ? null : <Text numberOfLines={1} style={[styles.small, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}
