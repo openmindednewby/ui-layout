@@ -4,6 +4,7 @@ export { useStuckOnScroll } from './useStuckOnScroll';
 export type { StuckOnScroll } from './useStuckOnScroll';
 export { StepTabsSurface } from './StepTabsSurface';
 export { StepTabsMarker } from './StepTabsMarker';
+export { StepTabsChip } from './StepTabsChip';
 export type { StepTabsLook, StepTabsLookColors } from './StepTabsLook';
 export { cubicBezierEase, CSS_EASE } from '../ScrollSpy/scrollSpy';
 export { easedScrollTo, NAV_SCROLL_MS } from '../ScrollSpy/easedScroll';
