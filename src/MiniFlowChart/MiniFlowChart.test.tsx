@@ -57,4 +57,12 @@ describe('MiniFlowChart', () => {
     expect(hint?.textContent).toBe('Pick the entry to see it');
     expectVisuallyHidden(hint as HTMLElement);
   });
+
+  it('when framed, marks each bar with a left stripe in its own colour instead of a dot', () => {
+    render(<MiniFlowChart framed accessibilityLabel="Chart" result={RESULT} steps={STEPS} testID="framed" />);
+
+    const bar = screen.getByText('First').parentElement as HTMLElement;
+
+    expect({ stripe: getComputedStyle(bar).borderLeftColor, children: bar.children.length }).toEqual({ stripe: 'rgba(10,10,10,1.00)', children: 1 });
+  });
 });
