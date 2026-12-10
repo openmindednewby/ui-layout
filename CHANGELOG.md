@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.132.0
+
+- `AttemptStrip` opt-in `selectedRingColor`: the selected card's ring takes this colour instead of the theme's info ring; the info fill stays. Default unchanged.
+
 ## 1.121.0
 
 - `FlowCheckRow` opt-in `inline`: the actions sit at the right of the title line when they fit (wrap under it when not), for one-line check cards. Default unchanged.

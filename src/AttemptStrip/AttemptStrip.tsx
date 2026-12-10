@@ -45,12 +45,14 @@ export interface AttemptStripProps {
   accessibilityLabel: string;
   accessibilityHint?: string;
   cardHint?: string;
+  selectedRingColor?: string;
   testID: string;
 }
 
 interface CardProps {
   item: AttemptStripItem;
   cardHint?: string;
+  ringColor?: string;
   testID: string;
 }
 
@@ -66,14 +68,14 @@ const CardBody = ({ item }: { item: AttemptStripItem }): React.ReactElement => {
   );
 };
 
-const AttemptCard = ({ item, cardHint, testID }: CardProps): React.ReactElement => {
+const AttemptCard = ({ item, cardHint, ringColor, testID }: CardProps): React.ReactElement => {
   const { theme } = useUi();
   const paint = attemptCardPaint(theme, item.tone ?? BadgeTone.Neutral, item.tinted === true);
   const selected = item.selected === true;
   if (item.onPress === undefined) {
     return <View accessibilityRole="none" style={[styles.card, paint]} testID={testID}><CardBody item={item} /></View>;
   }
-  const styleOf = ({ hovered }: PressableStateCallbackType & { hovered?: boolean }): StyleProp<ViewStyle> => [styles.card, paint, selected ? styles.selected : null, attemptCardPressPaint(theme, { selected, hovered: hovered === true })];
+  const styleOf = ({ hovered }: PressableStateCallbackType & { hovered?: boolean }): StyleProp<ViewStyle> => [styles.card, paint, selected ? styles.selected : null, attemptCardPressPaint(theme, { selected, hovered: hovered === true, ringColor })];
   return (
     <Pressable accessibilityHint={cardHint} accessibilityLabel={`${item.title}, ${item.when}, ${item.summary}`} accessibilityRole="button" accessibilityState={{ selected }} aria-pressed={selected} style={styleOf} testID={testID} onPress={item.onPress}>
       <CardBody item={item} />
@@ -81,13 +83,14 @@ const AttemptCard = ({ item, cardHint, testID }: CardProps): React.ReactElement 
   );
 };
 
-/** A row of equal cards, at least 148 px each, that scrolls sideways when they do not fit; tone on a 4 px top rule; a card with onPress is a button. */
-export const AttemptStrip = ({ items, accessibilityLabel, accessibilityHint, cardHint, testID }: AttemptStripProps): React.ReactElement | null => {
+/** A row of equal cards, at least 148 px each, that scrolls sideways when they do not fit; tone on a 4 px top rule; a card with onPress is a button.
+ * @param selectedRingColor Opt-in ring of the selected card; defaults to the theme's info ring. */
+export const AttemptStrip = ({ items, accessibilityLabel, accessibilityHint, cardHint, selectedRingColor, testID }: AttemptStripProps): React.ReactElement | null => {
   if (items.length === 0) return null;
   return (
     <View accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="list" style={styles.strip} testID={testID}>
       <ScrollView horizontal contentContainerStyle={styles.row} testID={`${testID}-scroller`}>
-        {items.map((item) => <AttemptCard key={item.key} cardHint={cardHint} item={item} testID={`${testID}-${item.key}`} />)}
+        {items.map((item) => <AttemptCard key={item.key} cardHint={cardHint} item={item} ringColor={selectedRingColor} testID={`${testID}-${item.key}`} />)}
       </ScrollView>
     </View>
   );

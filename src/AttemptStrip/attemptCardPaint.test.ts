@@ -44,6 +44,22 @@ describe('attemptCardPressPaint', () => {
     expect(paint).toEqual({ backgroundColor: 'primary50', borderColor: 'primary400' });
   });
 
+  it('with a selected card and a ring colour, rings it with that colour and keeps the info fill', () => {
+    const press = { selected: true, hovered: false, ringColor: 'consumerRing' };
+
+    const paint = attemptCardPressPaint(theme, press);
+
+    expect(paint).toEqual({ backgroundColor: 'primary50', borderColor: 'consumerRing' });
+  });
+
+  it('with a ring colour on a card that is not selected, leaves the border untouched', () => {
+    const press = { selected: false, hovered: false, ringColor: 'consumerRing' };
+
+    const paint = attemptCardPressPaint(theme, press);
+
+    expect(paint).toEqual({});
+  });
+
   it('with a hovered card that is not selected, fills it with the page background only', () => {
     const press = { selected: false, hovered: true };
 

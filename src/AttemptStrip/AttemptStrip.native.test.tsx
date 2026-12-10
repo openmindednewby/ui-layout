@@ -6,7 +6,8 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { AttemptStrip } from './AttemptStrip';
 
 jest.mock('@dloizides/ui-feedback', () => ({ useUi: () => ({ theme: { colors: {} } }) }));
-jest.mock('./attemptCardPaint', () => ({ attemptCardPaint: () => ({}), attemptCardPressPaint: () => ({}) }));
+const mockPressPaint = jest.fn((_theme: unknown, _press: unknown) => ({}));
+jest.mock('./attemptCardPaint', () => ({ attemptCardPaint: () => ({}), attemptCardPressPaint: (theme: unknown, press: unknown) => mockPressPaint(theme, press) }));
 
 const HINT = 'Each card is one attempt';
 const ITEMS = [{ key: 'first', title: 'First', when: 'Today', summary: 'Done' }];
@@ -92,5 +93,27 @@ describe('AttemptStrip', () => {
     const pressables = buttonsOf(tree);
 
     expect(pressables).toHaveLength(0);
+  });
+
+  it('with a selectedRingColor, hands it to the selected card paint as the ring', () => {
+    let tree: TestRenderer.ReactTestRenderer | undefined;
+    act(() => {
+      tree = TestRenderer.create(<AttemptStrip accessibilityLabel="Attempts" items={[{ ...ITEMS[0], onPress: jest.fn(), selected: true }]} selectedRingColor="ring" testID="strip" />);
+    });
+
+    StyleSheet.flatten(buttonsOf(tree)[0]?.props.style({ pressed: false, hovered: false }));
+
+    expect(mockPressPaint).toHaveBeenLastCalledWith(expect.anything(), { selected: true, hovered: false, ringColor: 'ring' });
+  });
+
+  it('without a selectedRingColor, leaves the ring to the theme default', () => {
+    let tree: TestRenderer.ReactTestRenderer | undefined;
+    act(() => {
+      tree = TestRenderer.create(<AttemptStrip accessibilityLabel="Attempts" items={[{ ...ITEMS[0], onPress: jest.fn(), selected: true }]} testID="strip" />);
+    });
+
+    StyleSheet.flatten(buttonsOf(tree)[0]?.props.style({ pressed: false, hovered: false }));
+
+    expect(mockPressPaint).toHaveBeenLastCalledWith(expect.anything(), { selected: true, hovered: false, ringColor: undefined });
   });
 });

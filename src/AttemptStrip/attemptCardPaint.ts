@@ -36,13 +36,14 @@ const SELECTED_RING_STEP = '400';
 export interface AttemptCardPress {
   selected: boolean;
   hovered: boolean;
+  ringColor?: string;
 }
 
-/** Fill and ring of a pressable card: a selected card takes the info tint and ring, a hovered one the page background. */
+/** Fill and ring of a pressable card: a selected card takes the info tint and the given ring or the info ring, a hovered one the page background. */
 export function attemptCardPressPaint(theme: UiTheme, press: AttemptCardPress): Partial<AttemptCardPaint> {
   if (press.selected) {
     const scale = scaleOf(theme, BadgeTone.Info);
-    return { backgroundColor: scale?.[SELECTED_FILL_STEP] ?? theme.colors.background, borderColor: scale?.[SELECTED_RING_STEP] ?? theme.colors.text };
+    return { backgroundColor: scale?.[SELECTED_FILL_STEP] ?? theme.colors.background, borderColor: press.ringColor ?? scale?.[SELECTED_RING_STEP] ?? theme.colors.text };
   }
   return press.hovered ? { backgroundColor: theme.colors.background } : {};
 }
