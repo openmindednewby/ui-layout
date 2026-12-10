@@ -4,7 +4,9 @@ import type { LayoutChangeEvent } from 'react-native';
 import { useReducedMotion } from '@dloizides/rn-web-hooks';
 
 import { tabSelectedProps } from './tabSelectedProps';
-import { StepTabsSurround, isPillChip, isRingMarker } from './StepTabsLook';
+import { StepTabsSurround, isPillChip } from './StepTabsLook';
+import { stepCirclePaintOf, stepIconOf } from './stepCircle';
+import type { StepCirclePaint } from './stepCircle';
 import { StepTabsPill } from './StepTabsPill';
 import { stuckTransitionOf } from './stuckTransition';
 import { useActiveStepScroll } from './useActiveStepScroll';
@@ -40,7 +42,7 @@ export interface StepTabColors {
 export interface StepTab {
   key: string;
   label: string;
-  icon: React.ReactNode;
+  icon: React.ReactNode | ((ink: string) => React.ReactNode);
   badge?: React.ReactNode;
   caption?: string;
   colors: StepTabColors;
@@ -66,17 +68,17 @@ interface StepProps {
   tab: StepTab;
   active: boolean;
   compact: boolean;
-  ring: boolean;
+  paint: StepCirclePaint;
   activeRingColor: string;
   labelColor: string;
   onChange: (key: string) => void;
   onLayout?: (event: LayoutChangeEvent) => void;
 }
 
-const Step = ({ tab, active, compact, ring, activeRingColor, labelColor, onChange, onLayout }: StepProps): React.ReactElement => (
+const Step = ({ tab, active, compact, paint, activeRingColor, labelColor, onChange, onLayout }: StepProps): React.ReactElement => (
   <Pressable accessibilityHint={tab.accessibilityHint} accessibilityLabel={tab.accessibilityLabel} accessibilityRole="tab" {...tabSelectedProps(active)} style={styles.step} testID={tab.testID} onLayout={onLayout} onPress={() => onChange(tab.key)}>
-    <View style={[styles.circle, { backgroundColor: ring ? 'transparent' : tab.colors.fill, borderColor: active ? activeRingColor : tab.colors.ring }]}>
-      {tab.icon}
+    <View style={[styles.circle, paint]} testID={`${tab.testID}-circle`}>
+      {stepIconOf(tab, labelColor)}
       {tab.badge === undefined ? null : <View style={[styles.badge, { backgroundColor: tab.colors.badgeFill, borderColor: tab.colors.badgeRing }]} testID={`${tab.testID}-badge`}>{tab.badge}</View>}
     </View>
     {compact ? null : <Text style={[styles.label, active ? styles.active : null, { color: labelColor }]} testID={`${tab.testID}-label`}>{tab.label}</Text>}
@@ -87,13 +89,12 @@ const Step = ({ tab, active, compact, ring, activeRingColor, labelColor, onChang
 
 /** Round icon steps as a tab list; compact drops the labels to 44 px chips (or inline labelled pills) in a sideways-scrolling row that keeps the selected step in view. */
 export const StepTabs = ({ tabs, activeKey, activeRingColor, labelColor, compact, onChange, accessibilityLabel, accessibilityHint, testID, look }: StepTabsProps): React.ReactElement => {
-  const ring = isRingMarker(look);
   const pill = compact && isPillChip(look);
   const scroll = useActiveStepScroll(compact, activeKey);
   const motion = stuckTransitionOf(compact, useReducedMotion());
   const steps = tabs.map((tab) => pill
     ? <StepTabsPill key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} labelColor={labelColor} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />
-    : <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} ring={ring} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />);
+    : <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} paint={stepCirclePaintOf({ tab, active: tab.key === activeKey, activeRingColor, look })} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />);
   const row = compact
     ? <ScrollView ref={scroll.ref} horizontal accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" contentContainerStyle={styles.chips} showsHorizontalScrollIndicator={false} testID={testID}>{steps}</ScrollView>
     : <View accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" style={styles.row} testID={testID}>{steps}</View>;

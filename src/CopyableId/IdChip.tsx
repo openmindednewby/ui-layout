@@ -45,21 +45,24 @@ export interface IdChipProps {
   ellipsis?: IdEllipsis;
   /** Compact: a 22 px box inside a 44 px hit box that takes only 22 px of layout. */
   compact?: boolean;
+  /** Filled: a grey ground with no outline; the glyph shows only once copied. */
+  filled?: boolean;
 }
 
 /** An id chip: label and monospace value inside one box with a copy glyph; pressing it copies the full value; a set width keeps label and glyph whole and cuts the value at `ellipsis` */
-export const IdChip = ({ label, value, testID, accessibilityLabel, accessibilityHint, display, valueTestID, writer, width, ellipsis = IdEllipsis.Tail, compact = false }: IdChipProps): React.ReactElement => {
+export const IdChip = ({ label, value, testID, accessibilityLabel, accessibilityHint, display, valueTestID, writer, width, ellipsis = IdEllipsis.Tail, compact = false, filled = false }: IdChipProps): React.ReactElement => {
   const { theme } = useUi();
   const copyable = value !== null && value !== '';
   const { status, copy } = useCopyToClipboard(value ?? '', writer);
   const ink = { color: theme.colors.text };
   const sized = width === undefined ? null : { width };
-  const paint = { backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border };
+  const paint = filled ? { backgroundColor: theme.colors.border, borderColor: 'transparent' } : { backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border };
+  const glyphShown = copyable && (!filled || status === CopyStatus.Copied);
   const body = (
     <>
       <Text style={[styles.fixed, { color: theme.colors.textSecondary }]}>{label}</Text>
       <Text ellipsizeMode={ellipsis} numberOfLines={1} style={[styles.text, ink]} testID={valueTestID}>{display ?? value}</Text>
-      {copyable ? <View aria-hidden style={styles.icon} testID={`${testID}-glyph`}><SvgIcon color={ink.color} name={status === CopyStatus.Copied ? COPIED_ICON : COPY_ICON} size={ICON_SIZE} /></View> : null}
+      {glyphShown ? <View aria-hidden style={styles.icon} testID={`${testID}-glyph`}><SvgIcon color={ink.color} name={status === CopyStatus.Copied ? COPIED_ICON : COPY_ICON} size={ICON_SIZE} /></View> : null}
     </>
   );
   return (

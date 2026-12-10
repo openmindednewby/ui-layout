@@ -23,6 +23,8 @@ const styles = StyleSheet.create({
   small: { flexShrink: 1, fontSize: SMALL_FONT, minWidth: 0 },
   actions: { alignItems: 'center', flexBasis: '100%', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP, maxWidth: '100%', minWidth: 0 },
   inlineActions: { flexBasis: 'auto', justifyContent: 'flex-end', marginLeft: 'auto' },
+  sideRow: { flexWrap: 'nowrap' },
+  sideActions: { alignSelf: 'center', flexBasis: 'auto', flexShrink: 0, justifyContent: 'flex-end', marginLeft: 'auto', maxWidth: '50%' },
 });
 
 export interface FlowCheckRowColors {
@@ -44,25 +46,30 @@ export interface FlowCheckRowProps {
   actions?: React.ReactNode;
   waiting?: boolean;
   inline?: boolean;
+  /** Side: title, pills, reason and meta stack left; the actions sit right, centred, on every width. */
+  side?: boolean;
   onPress?: () => void;
   accessibilityHint?: string;
 }
 
 /** One flow chart row: status edge, a head button with only the name and pills, a wrapping reason and meta, and the actions in their own row, or at the right of the same line when `inline` and they fit. */
-export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, actions, waiting = false, inline = false, onPress, accessibilityHint }: FlowCheckRowProps): React.ReactElement => {
+export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, actions, waiting = false, inline = false, side = false, onPress, accessibilityHint }: FlowCheckRowProps): React.ReactElement => {
   const head = <><Text style={[styles.title, { color: colors.text }]}>{title}</Text>{status}</>;
   const headBox = onPress === undefined
     ? <View style={styles.head} testID={`${testID}-head`}>{head}</View>
     : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={styles.head} testID={`${testID}-head`} onPress={onPress}>{head}</Pressable>;
+  const metaText = meta === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-meta`}>{meta}</Text>;
+  const actionStyle = side ? styles.sideActions : inline ? styles.inlineActions : null;
   const fill = waiting && colors.tint !== undefined ? colors.tint : colors.surface;
   return (
-    <View style={[styles.row, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border, borderLeftColor: colors.edge }]} testID={testID}>
-      <View style={styles.main}>
+    <View style={[styles.row, side ? styles.sideRow : null, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border, borderLeftColor: colors.edge }]} testID={testID}>
+      <View style={styles.main} testID={`${testID}-main`}>
         {headBox}
         {reason === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}
+        {side ? metaText : null}
       </View>
-      {meta === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-meta`}>{meta}</Text>}
-      {actions === undefined ? null : <View style={[styles.actions, inline ? styles.inlineActions : null]} testID={`${testID}-actions`}>{actions}</View>}
+      {side ? null : metaText}
+      {actions === undefined ? null : <View style={[styles.actions, actionStyle]} testID={`${testID}-actions`}>{actions}</View>}
     </View>
   );
 };

@@ -65,11 +65,6 @@ export const StepTabsSurround = ({ look, stuck, motion, testID, children }: Surr
   );
 };
 
-/** Whether the selected step keeps its fill and only changes the ring. */
-export function isRingMarker(look: StepTabsLook | undefined): boolean {
-  return look?.marker === StepTabsMarker.Ring;
-}
-
 /** Whether compact steps draw as inline pills with their labels. */
 export function isPillChip(look: StepTabsLook | undefined): boolean {
   return look?.chip === StepTabsChip.Pill;
