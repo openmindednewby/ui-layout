@@ -140,6 +140,14 @@ describe('StepTabs look', () => {
 
     expect(bars).toEqual([true, false]);
   });
+
+  it('when not compact, lets a label run wider than its 44 px step instead of clipping it', () => {
+    renderTabs(false);
+
+    const style = window.getComputedStyle(screen.getByTestId('step-one-label'));
+
+    expect([style.maxWidth, style.overflow, style.textOverflow, style.flexShrink]).toEqual(['', '', '', '0']);
+  });
 });
 
 describe('useStuckOnScroll unmeasured top', () => {

@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
   step: { alignItems: 'center', flexBasis: 0, flexGrow: 1, gap: 4, minHeight: CIRCLE, minWidth: CIRCLE, paddingVertical: 2 },
   circle: { alignItems: 'center', borderRadius: CIRCLE / 2, borderWidth: 2, height: CIRCLE, justifyContent: 'center', width: CIRCLE },
   badge: { alignItems: 'center', borderRadius: BADGE / 2, borderWidth: 2, bottom: BADGE_OFFSET, height: BADGE, justifyContent: 'center', position: 'absolute', right: BADGE_OFFSET, width: BADGE },
-  label: { fontSize: LABEL_SIZE, textAlign: 'center' },
+  label: { flexShrink: 0, fontSize: LABEL_SIZE, textAlign: 'center' },
   caption: { fontSize: CAPTION_SIZE, opacity: CAPTION_OPACITY, textAlign: 'center' },
   active: { fontWeight: '700' },
   bar: { alignSelf: 'stretch', height: BAR },
@@ -76,7 +76,7 @@ const Step = ({ tab, active, compact, ring, activeRingColor, labelColor, onChang
       {tab.icon}
       {tab.badge === undefined ? null : <View style={[styles.badge, { backgroundColor: tab.colors.badgeFill, borderColor: tab.colors.badgeRing }]} testID={`${tab.testID}-badge`}>{tab.badge}</View>}
     </View>
-    {compact ? null : <Text numberOfLines={1} style={[styles.label, active ? styles.active : null, { color: labelColor }]} testID={`${tab.testID}-label`}>{tab.label}</Text>}
+    {compact ? null : <Text style={[styles.label, active ? styles.active : null, { color: labelColor }]} testID={`${tab.testID}-label`}>{tab.label}</Text>}
     {compact || tab.caption === undefined ? null : <Text numberOfLines={1} style={[styles.caption, { color: labelColor }]} testID={`${tab.testID}-caption`}>{tab.caption}</Text>}
     {compact && active ? <View style={[styles.bar, { backgroundColor: activeRingColor }]} testID={`${tab.testID}-bar`} /> : null}
   </Pressable>
