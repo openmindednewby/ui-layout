@@ -298,3 +298,7 @@ export { BandList } from './BandList/BandList';
 export type { BandListItem, BandListProps } from './BandList/BandList';
 export * from './StepTabs/stepTabsExports';
 export * from './recordParts';
+export { RuledHeading } from './RuledHeading/RuledHeading';
+export type { RuledHeadingProps } from './RuledHeading/RuledHeading';
+export { DecisionBars } from './DecisionBars/DecisionBars';
+export type { DecisionBar, DecisionBarsProps } from './DecisionBars/DecisionBars';
