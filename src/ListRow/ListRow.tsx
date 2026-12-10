@@ -3,6 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type PressableProps } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
+import { useInteractionWash } from '@dloizides/ui-motion';
 
 import { MIN_TARGET_PX } from '../constants';
 
@@ -58,11 +59,6 @@ export interface ListRowProps {
   accessibilityLabel: string;
   accessibilityHint: string;
   testID?: string;
-}
-
-interface WebPressState {
-  pressed: boolean;
-  hovered?: boolean;
 }
 
 function pressedProps(selected: boolean, radio: boolean): PressableProps & { 'aria-pressed'?: boolean; 'aria-checked'?: boolean } {
@@ -122,17 +118,14 @@ export const ListRow = ({
   const { colors } = useUi().theme;
   const [focused, setFocused] = useState(false);
   const rest = resolveRowLook(selectedStyle, { selected, hovered: false, pressed: false, focused }, palette);
+  const wash = useInteractionWash({ tint: palette.accent });
   const tone = useMemo(() => ({ textColor: rest.textColor, inverse: rest.inverse }), [rest.textColor, rest.inverse]);
   return (
     <ListRowToneContext.Provider value={tone}>
       <Pressable
         accessibilityHint={accessibilityHint}
         accessibilityLabel={accessibilityLabel}
-        style={(state) => {
-          const { pressed, hovered } = state as WebPressState;
-          const look = resolveRowLook(selectedStyle, { selected, pressed, focused, hovered: hovered === true }, palette);
-          return [styles.row, rowDensityStyle(density), { borderTopColor: colors.border, borderTopWidth: divider ? 1 : 0 }, look.container];
-        }}
+        style={[styles.row, rowDensityStyle(density), { borderTopColor: colors.border, borderTopWidth: divider ? 1 : 0 }, rest.container]}
         testID={testID}
         onBlur={() => {
           setFocused(false);
@@ -140,9 +133,14 @@ export const ListRow = ({
         onFocus={(event) => {
           setFocused(isFocusVisible(focusTarget(event)));
         }}
+        onHoverIn={wash.onHoverIn}
+        onHoverOut={wash.onHoverOut}
         onPress={onPress}
+        onPressIn={wash.onPressIn}
+        onPressOut={wash.onPressOut}
         {...pressedProps(selected, selectedStyle === RowSelectedStyle.Radio)}
       >
+        {wash.layer}
         {selectionMark(rest, palette, testID)}
         <View style={styles.body}>
           <View style={[styles.line, TITLE_LINE]}>
