@@ -75,7 +75,7 @@ const AttemptCard = ({ item, cardHint, testID }: CardProps): React.ReactElement 
   }
   const styleOf = ({ hovered }: PressableStateCallbackType & { hovered?: boolean }): StyleProp<ViewStyle> => [styles.card, paint, selected ? styles.selected : null, attemptCardPressPaint(theme, { selected, hovered: hovered === true })];
   return (
-    <Pressable accessibilityHint={cardHint} accessibilityLabel={`${item.title}, ${item.when}, ${item.summary}`} accessibilityRole="button" accessibilityState={{ selected }} style={styleOf} testID={testID} onPress={item.onPress}>
+    <Pressable accessibilityHint={cardHint} accessibilityLabel={`${item.title}, ${item.when}, ${item.summary}`} accessibilityRole="button" accessibilityState={{ selected }} aria-pressed={selected} style={styleOf} testID={testID} onPress={item.onPress}>
       <CardBody item={item} />
     </Pressable>
   );

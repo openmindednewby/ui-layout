@@ -83,7 +83,7 @@ describe('AttemptStrip', () => {
       tree = TestRenderer.create(<AttemptStrip accessibilityLabel="Attempts" cardHint={HINT} items={[{ ...ITEMS[0], onPress: jest.fn(), selected: true }]} testID="strip" />);
     });
 
-    expect(buttonsOf(tree)[0]?.props).toMatchObject({ accessibilityHint: HINT, accessibilityRole: 'button', accessibilityState: { selected: true } });
+    expect(buttonsOf(tree)[0]?.props).toMatchObject({ accessibilityHint: HINT, accessibilityRole: 'button', accessibilityState: { selected: true }, 'aria-pressed': true });
   });
 
   it('without an onPress, renders no pressable card', () => {
