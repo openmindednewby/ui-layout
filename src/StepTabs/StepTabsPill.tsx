@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 
+import { tabSelectedProps } from './tabSelectedProps';
 import type { StepTab } from './StepTabs';
 
 const MIN_TARGET = 44;
@@ -28,7 +29,7 @@ interface PillProps {
 
 /** One compact step as an inline pill: icon, status badge and label; the selected pill is filled with a bar under it. */
 export const StepTabsPill = ({ tab, active, activeRingColor, labelColor, onChange, onLayout }: PillProps): React.ReactElement => (
-  <Pressable accessibilityHint={tab.accessibilityHint} accessibilityLabel={tab.accessibilityLabel} accessibilityRole="tab" accessibilityState={{ selected: active }} style={[styles.pill, { backgroundColor: active ? tab.colors.fill : 'transparent', borderBottomColor: active ? activeRingColor : 'transparent' }]} testID={tab.testID} onLayout={onLayout} onPress={() => onChange(tab.key)}>
+  <Pressable accessibilityHint={tab.accessibilityHint} accessibilityLabel={tab.accessibilityLabel} accessibilityRole="tab" {...tabSelectedProps(active)} style={[styles.pill, { backgroundColor: active ? tab.colors.fill : 'transparent', borderBottomColor: active ? activeRingColor : 'transparent' }]} testID={tab.testID} onLayout={onLayout} onPress={() => onChange(tab.key)}>
     {tab.icon}
     {tab.badge === undefined ? null : <View style={[styles.badge, { backgroundColor: tab.colors.badgeFill, borderColor: tab.colors.badgeRing }]} testID={`${tab.testID}-badge`}>{tab.badge}</View>}
     <Text numberOfLines={1} style={[styles.label, active ? styles.active : null, { color: labelColor }]} testID={`${tab.testID}-label`}>{tab.label}</Text>

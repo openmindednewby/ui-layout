@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import { useReducedMotion } from '@dloizides/rn-web-hooks';
 
+import { tabSelectedProps } from './tabSelectedProps';
 import { StepTabsSurround, isPillChip, isRingMarker } from './StepTabsLook';
 import { StepTabsPill } from './StepTabsPill';
 import { stuckTransitionOf } from './stuckTransition';
@@ -73,7 +74,7 @@ interface StepProps {
 }
 
 const Step = ({ tab, active, compact, ring, activeRingColor, labelColor, onChange, onLayout }: StepProps): React.ReactElement => (
-  <Pressable accessibilityHint={tab.accessibilityHint} accessibilityLabel={tab.accessibilityLabel} accessibilityRole="tab" accessibilityState={{ selected: active }} style={styles.step} testID={tab.testID} onLayout={onLayout} onPress={() => onChange(tab.key)}>
+  <Pressable accessibilityHint={tab.accessibilityHint} accessibilityLabel={tab.accessibilityLabel} accessibilityRole="tab" {...tabSelectedProps(active)} style={styles.step} testID={tab.testID} onLayout={onLayout} onPress={() => onChange(tab.key)}>
     <View style={[styles.circle, { backgroundColor: ring ? 'transparent' : tab.colors.fill, borderColor: active ? activeRingColor : tab.colors.ring }]}>
       {tab.icon}
       {tab.badge === undefined ? null : <View style={[styles.badge, { backgroundColor: tab.colors.badgeFill, borderColor: tab.colors.badgeRing }]} testID={`${tab.testID}-badge`}>{tab.badge}</View>}

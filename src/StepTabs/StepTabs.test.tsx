@@ -56,6 +56,14 @@ describe('StepTabs', () => {
     expect([label, screen.queryByTestId('step-one-badge') !== null]).toEqual([null, true]);
   });
 
+  it('with one active key, marks only that tab aria-selected', () => {
+    render(<StepTabs accessibilityHint="steps.hint" accessibilityLabel="Steps" activeKey="one" activeRingColor="#0000ff" compact={false} labelColor="#111111" tabs={TABS} testID="steps" onChange={jest.fn()} />);
+
+    const selected = screen.getAllByRole('tab').map((tab) => tab.getAttribute('aria-selected'));
+
+    expect(selected).toEqual(TABS.map((tab) => String(tab.key === 'one')));
+  });
+
   it('when not compact, shows each label', () => {
     renderTabs(false);
 
