@@ -94,6 +94,16 @@ describe('useStuckOnScroll', () => {
     expect(result.current.stuck).toBe(false);
   });
 
+  it('with the header at the content top and scrolled back to the top, lets go', () => {
+    const { result } = renderHook(() => useStuckOnScroll(24));
+    act(() => result.current.onLayout(layoutAt(0)));
+    act(() => result.current.onScroll(scrollTo(400)));
+
+    act(() => result.current.onScroll(scrollTo(0)));
+
+    expect(result.current.stuck).toBe(false);
+  });
+
   it('before any layout, is never stuck', () => {
     const { result } = renderHook(() => useStuckOnScroll());
 
