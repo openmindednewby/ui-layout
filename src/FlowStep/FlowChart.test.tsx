@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import { curvePath, fitsWide, FlowChart, linkYsOf } from './FlowChart';
+import { curvePath, fitsWide, FlowChart, linkYsOf, tallestOf } from './FlowChart';
 
 jest.mock('react-native-svg', () => ({ __esModule: true, default: ({ children }: { children?: unknown }) => <svg>{children as never}</svg>, Path: ({ d }: { d: string }) => <path d={d} /> }));
 
@@ -80,5 +80,23 @@ describe('FlowChart', () => {
     const fits = fitsWide(0, 330);
 
     expect(fits).toBe(true);
+  });
+});
+
+describe('tallestOf', () => {
+  it('with every step measured, returns the tallest step height', () => {
+    const boxes = [{ y: 0, height: 52 }, { y: 58, height: 70 }];
+
+    const tallest = tallestOf(boxes, 2);
+
+    expect(tallest).toBe(70);
+  });
+
+  it('with a step not measured yet, returns 0', () => {
+    const boxes = [{ y: 0, height: 52 }, undefined];
+
+    const tallest = tallestOf(boxes, 2);
+
+    expect(tallest).toBe(0);
   });
 });

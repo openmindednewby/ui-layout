@@ -5,9 +5,9 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useUi } from '@dloizides/ui-feedback';
 
 const RADIUS = 12;
-const PAD = 16;
+const PAD = 14;
 const GAP = 8;
-const TITLE_FONT = 15;
+const TITLE_FONT = 14;
 
 const styles = StyleSheet.create({
   card: { borderRadius: RADIUS, borderWidth: 1, gap: GAP, minWidth: 0, padding: PAD },

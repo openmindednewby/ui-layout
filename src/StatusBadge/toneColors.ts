@@ -1,7 +1,8 @@
-import { UI_DEEP_STEP, UI_MAIN_STEP, canCarryAccessibleInk, isHexColor, resolveOnBrand } from '@dloizides/design-tokens';
+import { AA_NORMAL_TEXT_RATIO, UI_DEEP_STEP, UI_MAIN_STEP, UI_TINT_STEP, canCarryAccessibleInk, isHexColor, meetsContrast, resolveOnBrand } from '@dloizides/design-tokens';
 import type { UiTheme, UiThemeColors } from '@dloizides/ui-feedback';
 
 import { BadgeTone } from './BadgeTone';
+import { mixHex } from './mixHex';
 
 export interface ToneColors {
   color: string;
@@ -39,13 +40,19 @@ export function resolveToneColors(theme: UiTheme, tone: BadgeTone): ToneColors {
   return neutralColors(theme.colors);
 }
 
-const TINT_STEP = '100';
+const TINT_STEPS = ['50', UI_TINT_STEP];
+const MIX_SHARE = 0.14;
 
-/** Light tint fill with the tone's deep ink; a theme without a tint step falls back to the solid tone colours. */
+function inkOn(fill: string, scale: Scale, fallback: string): string {
+  const inks = [scale[UI_DEEP_STEP], scale[UI_MAIN_STEP], fallback];
+  return inks.find((ink): ink is string => ink !== undefined && isHexColor(ink) && meetsContrast(ink, fill, AA_NORMAL_TEXT_RATIO)) ?? fallback;
+}
+
+/** Light tint fill (step 50, else 100, else the main step mixed into the surface) with an ink that reads on it; a tone with no hex scale falls back to the solid tone colours. */
 export function resolveTintColors(theme: UiTheme, tone: BadgeTone): ToneColors {
   const scale = scaleFor(theme, tone);
-  const fill = scale?.[TINT_STEP];
-  const ink = scale?.[UI_DEEP_STEP];
-  if (fill === undefined || ink === undefined || !isHexColor(fill) || !isHexColor(ink)) return resolveToneColors(theme, tone);
-  return { color: ink, backgroundColor: fill };
+  const main = scale?.[UI_MAIN_STEP];
+  if (scale === undefined || main === undefined || !isHexColor(main) || !isHexColor(theme.colors.surface)) return resolveToneColors(theme, tone);
+  const fill = TINT_STEPS.map((step) => scale[step]).find((step): step is string => step !== undefined && isHexColor(step)) ?? mixHex(main, theme.colors.surface, MIX_SHARE);
+  return { color: inkOn(fill, scale, theme.colors.text), backgroundColor: fill };
 }

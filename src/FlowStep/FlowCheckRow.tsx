@@ -9,14 +9,14 @@ const RADIUS = 8;
 const ROW_GAP = 4;
 const COL_GAP = 8;
 const INNER_GAP = 6;
-const PAD_H = 10;
-const PAD_V = 8;
+const PAD_H = 8;
+const PAD_V = 4;
 const MAIN_BASIS = 200;
 const TITLE_FONT = 14;
 const SMALL_FONT = 12;
 
 const styles = StyleSheet.create({
-  row: { alignItems: 'center', borderLeftWidth: EDGE_PX, borderRadius: RADIUS, borderWidth: 1, columnGap: COL_GAP, flexDirection: 'row', flexWrap: 'wrap', minHeight: MIN_TARGET_PX, minWidth: 0, paddingHorizontal: PAD_H, paddingVertical: PAD_V, rowGap: ROW_GAP },
+  row: { alignItems: 'center', borderLeftWidth: EDGE_PX, borderRadius: RADIUS, borderWidth: 1, columnGap: COL_GAP, flexDirection: 'row', flexWrap: 'wrap', flexGrow: 1, minHeight: MIN_TARGET_PX, minWidth: 0, paddingHorizontal: PAD_H, paddingVertical: PAD_V, rowGap: ROW_GAP },
   main: { flexBasis: MAIN_BASIS, flexGrow: 1, flexShrink: 1, minWidth: 0 },
   head: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP },
   title: { fontSize: TITLE_FONT, fontWeight: '700' },

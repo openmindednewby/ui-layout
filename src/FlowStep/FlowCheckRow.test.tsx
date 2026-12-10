@@ -65,3 +65,21 @@ describe('FlowResultCard', () => {
     expect(shown).toEqual({ head: 'Awaiting review', links: null, reason: null });
   });
 });
+
+describe('FlowCheckRow and FlowResultCard padding', () => {
+  it('pads a check row 4 px top and bottom and 8 px at the sides and lets it fill its slot', () => {
+    render(<FlowCheckRow colors={COLORS} status={<span />} testID="row" title="Liveness" />);
+
+    const style = getComputedStyle(screen.getByTestId('row'));
+
+    expect({ v: style.paddingTop, h: style.paddingLeft, grow: style.flexGrow }).toEqual({ v: '4px', h: '8px', grow: '1' });
+  });
+
+  it('pads the result card 10 px', () => {
+    render(<FlowResultCard colors={COLORS} label="Result" testID="card" title="Applicant result" />);
+
+    const padding = getComputedStyle(screen.getByTestId('card')).paddingTop;
+
+    expect(padding).toBe('10px');
+  });
+});

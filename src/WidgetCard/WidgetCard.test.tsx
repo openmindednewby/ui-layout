@@ -37,4 +37,12 @@ describe('WidgetCard', () => {
 
     expect(card.backgroundColor).toBe('rgb(255, 255, 255)');
   });
+
+  it('pads the card 14 px and sets the title at 14 px', () => {
+    render(<WidgetCard testID="card" title="Recent activity"><span /></WidgetCard>);
+
+    const look = { pad: getComputedStyle(screen.getByTestId('card')).paddingTop, title: getComputedStyle(screen.getByRole('heading')).fontSize };
+
+    expect(look).toEqual({ pad: '14px', title: '14px' });
+  });
 });

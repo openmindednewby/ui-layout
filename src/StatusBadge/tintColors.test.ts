@@ -15,12 +15,20 @@ describe('resolveTintColors', () => {
     expect(colors).toEqual({ backgroundColor: '#fef3c7', color: '#92400e' });
   });
 
-  it('with no tint step in the theme, falls back to the solid tone colours', () => {
-    const tone = BadgeTone.Warning;
+  it('with a step 50 and a step 100, prefers the step 50 fill', () => {
+    const theme: UiTheme = { ...TINTED, semantic: { ...TINTED.semantic, warning: { '50': '#fffbeb', '100': '#fef3c7', '500': '#d97706', '700': '#92400e' } } };
+
+    const colors = resolveTintColors(theme, BadgeTone.Warning);
+
+    expect(colors).toEqual({ backgroundColor: '#fffbeb', color: '#92400e' });
+  });
+
+  it('with no tint step in the theme, mixes the main step into the surface and keeps a readable ink', () => {
+    const tone = BadgeTone.Danger;
 
     const colors = resolveTintColors(LIGHT_THEME, tone);
 
-    expect(colors).toEqual(resolveToneColors(LIGHT_THEME, tone));
+    expect(colors).toEqual({ backgroundColor: '#fae1e1', color: '#b91c1c' });
   });
 
   it('for the neutral tone, falls back to the neutral colours', () => {
