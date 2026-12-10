@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
   title: { fontSize: TITLE_FONT, fontWeight: '700' },
   small: { flexShrink: 1, fontSize: SMALL_FONT, minWidth: 0 },
   actions: { alignItems: 'center', flexBasis: '100%', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP, minWidth: 0 },
+  inlineActions: { flexBasis: 'auto', justifyContent: 'flex-end', marginLeft: 'auto' },
 });
 
 export interface FlowCheckRowColors {
@@ -42,12 +43,13 @@ export interface FlowCheckRowProps {
   meta?: string;
   actions?: React.ReactNode;
   waiting?: boolean;
+  inline?: boolean;
   onPress?: () => void;
   accessibilityHint?: string;
 }
 
-/** One flow chart row: status edge, a head button with only the name and pills, a wrapping reason and meta, and the actions in their own row. */
-export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, actions, waiting = false, onPress, accessibilityHint }: FlowCheckRowProps): React.ReactElement => {
+/** One flow chart row: status edge, a head button with only the name and pills, a wrapping reason and meta, and the actions in their own row, or at the right of the same line when `inline` and they fit. */
+export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, actions, waiting = false, inline = false, onPress, accessibilityHint }: FlowCheckRowProps): React.ReactElement => {
   const head = <><Text style={[styles.title, { color: colors.text }]}>{title}</Text>{status}</>;
   const headBox = onPress === undefined
     ? <View style={styles.head} testID={`${testID}-head`}>{head}</View>
@@ -60,7 +62,7 @@ export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, acti
         {reason === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}
       </View>
       {meta === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-meta`}>{meta}</Text>}
-      {actions === undefined ? null : <View style={styles.actions} testID={`${testID}-actions`}>{actions}</View>}
+      {actions === undefined ? null : <View style={[styles.actions, inline ? styles.inlineActions : null]} testID={`${testID}-actions`}>{actions}</View>}
     </View>
   );
 };

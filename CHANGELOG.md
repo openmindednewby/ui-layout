@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.121.0
+
+- `FlowCheckRow` opt-in `inline`: the actions sit at the right of the title line when they fit (wrap under it when not), for one-line check cards. Default unchanged.
+- `FlowChart` opt-in `rail={false}`: when not side by side, a plain stack with the result as a full-width card under the steps, no rail. Default unchanged. Showcase story `FlowCardsOneLine.showcase.tsx`.
+
 ## 1.117.0
 
 - `RunHistoryRow` opt-in `inset`: the card holds an inner row (`${testID}-row`) padded 8 px above and below (`cardInsetRowStyle` in the card look), so the history card is 16 px taller like a row inside a card. Default unchanged. Showcase story `RunHistoryInset.showcase.tsx`.

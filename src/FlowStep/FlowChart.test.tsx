@@ -16,6 +16,14 @@ describe('FlowChart', () => {
     expect(shown).toEqual({ rail: true, result: 'Result' });
   });
 
+  it('when narrow without the rail, stacks the result full width under the steps with no rail', () => {
+    render(<FlowChart colors={COLORS} rail={false} result={<span>Result</span>} steps={STEPS} testID="chart" wide={false} />);
+
+    const shown = { rail: screen.queryByTestId('chart-rail'), last: screen.getByTestId('chart').lastElementChild?.textContent };
+
+    expect(shown).toEqual({ rail: null, last: 'Result' });
+  });
+
   it('when wide, puts the result beside the steps at its given width, without the rail', () => {
     render(<FlowChart wide colors={COLORS} result={<span>Result</span>} resultWidth={420} steps={STEPS} testID="chart" />);
 

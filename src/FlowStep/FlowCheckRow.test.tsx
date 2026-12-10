@@ -39,6 +39,14 @@ describe('FlowCheckRow', () => {
     expect(layout).toEqual({ inHead: false, basis: '100%' });
   });
 
+  it('when inline, puts the actions at the right of the same line instead of a full-width row', () => {
+    render(<FlowCheckRow inline actions={<button type="button">Run</button>} colors={COLORS} status={<span>Passed</span>} testID="row" title="Liveness" onPress={jest.fn()} />);
+
+    const style = getComputedStyle(screen.getByTestId('row-actions'));
+
+    expect({ basis: style.flexBasis, left: style.marginLeft }).toEqual({ basis: 'auto', left: 'auto' });
+  });
+
   it('with a reason, meta and actions, shows each in its slot', () => {
     render(<FlowCheckRow actions={<span>Run</span>} colors={COLORS} meta="No run yet" reason="Matches wait" status={<span />} testID="row" title="Face match" />);
 
