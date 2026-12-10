@@ -261,6 +261,8 @@ export { visibleRows } from './ShowAllList/visibleRows';
 export type { VisibleRows } from './ShowAllList/visibleRows';
 export { SummaryDisclosure } from './SummaryDisclosure/SummaryDisclosure';
 export type { SummaryDisclosureProps } from './SummaryDisclosure/SummaryDisclosure';
+export { ActionCard } from './ActionCard/ActionCard';
+export type { ActionCardColors, ActionCardProps } from './ActionCard/ActionCard';
 export { SplitColumns, isSplitAt } from './SplitColumns/SplitColumns';
 export type { SplitColumnsProps } from './SplitColumns/SplitColumns';
 export { TileGrid, tileBasisOf, tileColumnsAt, tileWidthAt, nextGridMeasure } from './TileGrid';
