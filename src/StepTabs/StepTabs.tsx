@@ -1,9 +1,11 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
+import { useReducedMotion } from '@dloizides/rn-web-hooks';
 
 import { StepTabsSurround, isPillChip, isRingMarker } from './StepTabsLook';
 import { StepTabsPill } from './StepTabsPill';
+import { stuckTransitionOf } from './stuckTransition';
 import { useActiveStepScroll } from './useActiveStepScroll';
 import type { StepTabsLook } from './StepTabsLook';
 
@@ -87,11 +89,12 @@ export const StepTabs = ({ tabs, activeKey, activeRingColor, labelColor, compact
   const ring = isRingMarker(look);
   const pill = compact && isPillChip(look);
   const scroll = useActiveStepScroll(compact, activeKey);
+  const motion = stuckTransitionOf(compact, useReducedMotion());
   const steps = tabs.map((tab) => pill
     ? <StepTabsPill key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} labelColor={labelColor} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />
     : <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} ring={ring} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />);
   const row = compact
     ? <ScrollView ref={scroll.ref} horizontal accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" contentContainerStyle={styles.chips} showsHorizontalScrollIndicator={false} testID={testID}>{steps}</ScrollView>
     : <View accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" style={styles.row} testID={testID}>{steps}</View>;
-  return <StepTabsSurround look={look} stuck={compact} testID={testID}>{row}</StepTabsSurround>;
+  return <StepTabsSurround look={look} motion={motion} stuck={compact} testID={testID}>{row}</StepTabsSurround>;
 };

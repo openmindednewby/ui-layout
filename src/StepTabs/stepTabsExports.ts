@@ -2,6 +2,8 @@ export { StepTabs } from './StepTabs';
 export type { StepTabsProps, StepTab, StepTabColors } from './StepTabs';
 export { useStuckOnScroll } from './useStuckOnScroll';
 export type { StuckOnScroll } from './useStuckOnScroll';
+export { STUCK_TRANSITION_MS, stuckTransitionOf } from './stuckTransition';
+export type { StuckTransition } from './stuckTransition';
 export { StepTabsSurface } from './StepTabsSurface';
 export { StepTabsMarker } from './StepTabsMarker';
 export { StepTabsChip } from './StepTabsChip';

@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { StepTabsChip } from './StepTabsChip';
 import { StepTabsMarker } from './StepTabsMarker';
 import { StepTabsSurface } from './StepTabsSurface';
+import type { StuckTransition } from './stuckTransition';
 
 const CARD_RADIUS = 12;
 const SHADOW_RADIUS = 8;
@@ -38,6 +39,7 @@ export interface StepTabsLook {
 interface SurroundProps {
   look: StepTabsLook | undefined;
   stuck: boolean;
+  motion: StuckTransition;
   testID: string;
   children: React.ReactNode;
 }
@@ -45,7 +47,7 @@ interface SurroundProps {
 const SURFACE_STYLE = { [StepTabsSurface.Plain]: styles.plain, [StepTabsSurface.Card]: styles.card, [StepTabsSurface.Band]: styles.band, [StepTabsSurface.CardHeader]: styles.card } as const;
 
 /** Wraps the strip in the picked surround with its footer row; a stuck strip gains a soft shadow and keeps the trailing part at its end. */
-export const StepTabsSurround = ({ look, stuck, testID, children }: SurroundProps): React.ReactElement => {
+export const StepTabsSurround = ({ look, stuck, motion, testID, children }: SurroundProps): React.ReactElement => {
   if (look === undefined || look.surface === StepTabsSurface.Plain) return <>{children}</>;
   const tint = { backgroundColor: look.colors.background, borderColor: look.colors.border };
   const lift = stuck ? { boxShadow: `0 ${SHADOW_OFFSET}px ${SHADOW_RADIUS}px ${look.colors.shadow}` } : null;
@@ -56,7 +58,7 @@ export const StepTabsSurround = ({ look, stuck, testID, children }: SurroundProp
     ? <View style={styles.stuckRow}><View style={styles.stuckStrip}>{children}</View><View testID={`${testID}-trailing`}>{look.trailing}</View></View>
     : <>{children}{stuck ? null : footer}</>;
   return (
-    <View style={[SURFACE_STYLE[look.surface], tint, lift]} testID={`${testID}-surround`}>
+    <View style={[SURFACE_STYLE[look.surface], tint, lift, motion]} testID={`${testID}-surround`}>
       {stuck ? null : header}
       {body}
     </View>

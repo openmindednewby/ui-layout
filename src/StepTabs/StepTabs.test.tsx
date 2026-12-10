@@ -4,6 +4,7 @@ import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 
 import { StepTabs } from './StepTabs';
 import type { StepTab } from './StepTabs';
 import { useStuckOnScroll } from './useStuckOnScroll';
+import { STUCK_TRANSITION_MS } from './stuckTransition';
 import { StepTabsMarker } from './StepTabsMarker';
 import { StepTabsSurface } from './StepTabsSurface';
 import type { StepTabsLook } from './StepTabsLook';
@@ -65,6 +66,9 @@ describe('StepTabs', () => {
 });
 
 describe('useStuckOnScroll', () => {
+  beforeEach(() => { jest.useFakeTimers(); });
+  afterEach(() => { jest.useRealTimers(); });
+
   it('scrolled past the header place, is stuck', () => {
     const { result } = renderHook(() => useStuckOnScroll());
     act(() => result.current.onLayout(layoutAt(200)));
@@ -78,6 +82,7 @@ describe('useStuckOnScroll', () => {
     const { result } = renderHook(() => useStuckOnScroll(24));
     act(() => result.current.onLayout(layoutAt(200)));
     act(() => result.current.onScroll(scrollTo(260)));
+    act(() => { jest.advanceTimersByTime(STUCK_TRANSITION_MS); });
 
     act(() => result.current.onScroll(scrollTo(190)));
 
@@ -88,6 +93,7 @@ describe('useStuckOnScroll', () => {
     const { result } = renderHook(() => useStuckOnScroll(24));
     act(() => result.current.onLayout(layoutAt(200)));
     act(() => result.current.onScroll(scrollTo(260)));
+    act(() => { jest.advanceTimersByTime(STUCK_TRANSITION_MS); });
 
     act(() => result.current.onScroll(scrollTo(170)));
 
@@ -98,6 +104,7 @@ describe('useStuckOnScroll', () => {
     const { result } = renderHook(() => useStuckOnScroll(24));
     act(() => result.current.onLayout(layoutAt(0)));
     act(() => result.current.onScroll(scrollTo(400)));
+    act(() => { jest.advanceTimersByTime(STUCK_TRANSITION_MS); });
 
     act(() => result.current.onScroll(scrollTo(0)));
 
