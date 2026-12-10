@@ -18,10 +18,10 @@ const SMALL_FONT = 12;
 const styles = StyleSheet.create({
   row: { alignItems: 'center', borderLeftWidth: EDGE_PX, borderRadius: RADIUS, borderWidth: 1, columnGap: COL_GAP, flexDirection: 'row', flexWrap: 'wrap', flexGrow: 1, minHeight: MIN_TARGET_PX, minWidth: 0, paddingHorizontal: PAD_H, paddingVertical: PAD_V, rowGap: ROW_GAP },
   main: { flexBasis: MAIN_BASIS, flexGrow: 1, flexShrink: 1, minWidth: 0 },
-  head: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP },
+  head: { alignContent: 'center', alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP, minHeight: MIN_TARGET_PX },
   title: { fontSize: TITLE_FONT, fontWeight: '700' },
   small: { flexShrink: 1, fontSize: SMALL_FONT, minWidth: 0 },
-  actions: { alignItems: 'center', flexBasis: '100%', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP, minWidth: 0 },
+  actions: { alignItems: 'center', flexBasis: '100%', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP, maxWidth: '100%', minWidth: 0 },
   inlineActions: { flexBasis: 'auto', justifyContent: 'flex-end', marginLeft: 'auto' },
 });
 

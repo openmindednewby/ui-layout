@@ -31,6 +31,14 @@ describe('FlowCheckRow', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
+  it('with an onPress, gives the head button the 44 px target so the status needs no height of its own', () => {
+    render(<FlowCheckRow colors={COLORS} status={<span />} testID="row" title="Address" onPress={jest.fn()} />);
+
+    const style = getComputedStyle(screen.getByTestId('row-head'));
+
+    expect({ min: style.minHeight, lines: style.alignContent }).toEqual({ min: '44px', lines: 'center' });
+  });
+
   it('with actions and an onPress, keeps the actions out of the head button in their own full-width row', () => {
     render(<FlowCheckRow actions={<button type="button">Run</button>} colors={COLORS} status={<span>Passed</span>} testID="row" title="Liveness" onPress={jest.fn()} />);
 
@@ -45,6 +53,14 @@ describe('FlowCheckRow', () => {
     const style = getComputedStyle(screen.getByTestId('row-actions'));
 
     expect({ basis: style.flexBasis, left: style.marginLeft }).toEqual({ basis: 'auto', left: 'auto' });
+  });
+
+  it('when inline, caps the actions at the row width so wide actions wrap inside the row', () => {
+    render(<FlowCheckRow inline actions={<button type="button">Run</button>} colors={COLORS} status={<span>Passed</span>} testID="row" title="Liveness" onPress={jest.fn()} />);
+
+    const style = getComputedStyle(screen.getByTestId('row-actions'));
+
+    expect(style.maxWidth).toBe('100%');
   });
 
   it('with a reason, meta and actions, shows each in its slot', () => {
