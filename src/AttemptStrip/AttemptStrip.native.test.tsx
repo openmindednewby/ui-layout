@@ -6,7 +6,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { AttemptStrip } from './AttemptStrip';
 
 jest.mock('@dloizides/ui-feedback', () => ({ useUi: () => ({ theme: { colors: {} } }) }));
-jest.mock('./attemptCardPaint', () => ({ attemptCardPaint: () => ({}) }));
+jest.mock('./attemptCardPaint', () => ({ attemptCardPaint: () => ({}), attemptCardPressPaint: () => ({}) }));
 
 const HINT = 'Each card is one attempt';
 const ITEMS = [{ key: 'first', title: 'First', when: 'Today', summary: 'Done' }];
@@ -18,6 +18,8 @@ const stripHint = (accessibilityHint?: string): unknown => {
   });
   return tree?.root.findAll((node) => node.type === View && node.props.testID === 'strip')[0]?.props.accessibilityHint;
 };
+
+const buttonsOf = (tree?: TestRenderer.ReactTestRenderer): TestRenderer.ReactTestInstance[] => tree?.root.findAll((node) => node.props.testID === 'strip-first' && node.props.accessibilityRole === 'button' && typeof node.props.onPress === 'function', { deep: true }).slice(0, 1) ?? [];
 
 const renderStrip = (): TestRenderer.ReactTestRenderer => {
   let tree: TestRenderer.ReactTestRenderer | undefined;
@@ -60,5 +62,35 @@ describe('AttemptStrip', () => {
     const rendered = stripHint(hint);
 
     expect(rendered).toBeUndefined();
+  });
+
+  it('with an onPress on a card, runs it when the card is pressed', () => {
+    const onPress = jest.fn();
+    let tree: TestRenderer.ReactTestRenderer | undefined;
+    act(() => {
+      tree = TestRenderer.create(<AttemptStrip accessibilityLabel="Attempts" items={[{ ...ITEMS[0], onPress }]} testID="strip" />);
+    });
+
+    act(() => { buttonsOf(tree)[0]?.props.onPress(); });
+
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('with a selected pressable card, reports it selected to assistive tech', () => {
+    let tree: TestRenderer.ReactTestRenderer | undefined;
+
+    act(() => {
+      tree = TestRenderer.create(<AttemptStrip accessibilityLabel="Attempts" cardHint={HINT} items={[{ ...ITEMS[0], onPress: jest.fn(), selected: true }]} testID="strip" />);
+    });
+
+    expect(buttonsOf(tree)[0]?.props).toMatchObject({ accessibilityHint: HINT, accessibilityRole: 'button', accessibilityState: { selected: true } });
+  });
+
+  it('without an onPress, renders no pressable card', () => {
+    const tree = renderStrip();
+
+    const pressables = buttonsOf(tree);
+
+    expect(pressables).toHaveLength(0);
   });
 });
