@@ -18,7 +18,7 @@ const CAPTION_OPACITY = 0.7;
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'space-between' },
   chips: { flexDirection: 'row', flexGrow: 1, justifyContent: 'space-between' },
-  step: { alignItems: 'center', flexBasis: 0, flexGrow: 1, gap: 4, minHeight: CIRCLE, minWidth: CIRCLE, paddingVertical: 2 },
+  step: { alignItems: 'center', flexBasis: 'auto', flexGrow: 1, flexShrink: 1, gap: 4, minHeight: CIRCLE, minWidth: CIRCLE, paddingVertical: 2 },
   circle: { alignItems: 'center', borderRadius: CIRCLE / 2, borderWidth: 2, height: CIRCLE, justifyContent: 'center', width: CIRCLE },
   badge: { alignItems: 'center', borderRadius: BADGE / 2, borderWidth: 2, bottom: BADGE_OFFSET, height: BADGE, justifyContent: 'center', position: 'absolute', right: BADGE_OFFSET, width: BADGE },
   label: { flexShrink: 0, fontSize: LABEL_SIZE, textAlign: 'center' },
