@@ -3,6 +3,7 @@ export enum TextKind {
   Heading = 'heading',
   Body = 'body',
   Strong = 'strong',
+  Section = 'section',
   Muted = 'muted',
   Small = 'small',
   Overline = 'overline',

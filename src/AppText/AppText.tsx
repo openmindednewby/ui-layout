@@ -22,6 +22,7 @@ const SIZES: Record<TextKind, TextStyle> = {
   [TextKind.Heading]: { fontSize: 17, fontWeight: '700', lineHeight: 24 },
   [TextKind.Body]: { fontSize: 15, lineHeight: 22 },
   [TextKind.Strong]: { fontSize: 15, fontWeight: '700', lineHeight: 22 },
+  [TextKind.Section]: { fontSize: 14, fontWeight: '700', lineHeight: 20 },
   [TextKind.Muted]: { fontSize: 14, lineHeight: 20 },
   [TextKind.Small]: { fontSize: 12, lineHeight: 16 },
   [TextKind.Overline]: { fontSize: 11, fontWeight: '600', lineHeight: 16, letterSpacing: 0.66, textTransform: 'uppercase' },

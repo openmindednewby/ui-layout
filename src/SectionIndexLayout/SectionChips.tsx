@@ -13,6 +13,7 @@ import type { SectionIndexEntry } from './types';
 const DENSE_PILL_PX = 38;
 const DENSE_INSET = (MIN_TARGET_PX - DENSE_PILL_PX) / 2;
 const DENSE_ROW_GAP = 1;
+const SMALL_PILL_PX = 32;
 
 const styles = StyleSheet.create({
   root: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
@@ -25,14 +26,18 @@ const styles = StyleSheet.create({
   denseHit: { minHeight: MIN_TARGET_PX, justifyContent: 'center' },
   densePill: { minHeight: DENSE_PILL_PX, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 999, borderWidth: 1 },
   denseLabel: { fontSize: 13 },
+  smallPill: { minHeight: SMALL_PILL_PX },
+  smallLabel: { fontSize: 12 },
 });
 
 function ariaSelected(selected: boolean): PressableProps & { 'aria-selected': boolean } {
   return { 'aria-selected': selected };
 }
 
-function activeInk(active: boolean, dense: boolean, colors: { background: string; surface: string; text: string }): string {
+/** Label colour of a chip at rest or active, preferring the given active text colour. */
+export function activeInk(active: boolean, dense: boolean, colors: { background: string; surface: string; text: string }, activeTextColor?: string): string {
   if (!active) return colors.text;
+  if (activeTextColor !== undefined) return activeTextColor;
   return dense ? colors.surface : colors.background;
 }
 
@@ -47,11 +52,13 @@ export interface SectionChipsProps {
   dense?: boolean;
   /** With dense: a 38 px pill inside a 44 px hit box, rows 45 px apart. */
   pill?: boolean;
+  small?: boolean;
+  activeTextColor?: string;
   onSelect: (key: string) => void;
   testID: string;
 }
 
-export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overflow = ChipOverflow.Wrap, activeColor, dense = false, pill = false, onSelect, testID }: SectionChipsProps): React.ReactElement => {
+export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overflow = ChipOverflow.Wrap, activeColor, dense = false, pill = false, small = false, activeTextColor, onSelect, testID }: SectionChipsProps): React.ReactElement => {
   const { theme } = useUi();
   const { colors } = theme;
   const fill = activeColor ?? colors.text;
@@ -61,7 +68,7 @@ export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overfl
       {sections.map((entry) => {
         const active = entry.key === activeKey;
         const paint = { borderColor: colors.border, backgroundColor: active ? fill : colors.background };
-        const label = <Text style={[styles.label, dense && styles.denseLabel, { color: activeInk(active, dense, colors) }]}>{entry.title}</Text>;
+        const label = <Text style={[styles.label, dense && styles.denseLabel, small && styles.smallLabel, { color: activeInk(active, dense, colors, activeTextColor) }]}>{entry.title}</Text>;
         return (
           <Pressable
             key={entry.key}
@@ -73,7 +80,7 @@ export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overfl
             testID={`${testID}-chip-${entry.key}`}
             onPress={() => onSelect(entry.key)}
           >
-            {dense && pill ? <View style={[styles.densePill, paint]} testID={`${testID}-pill-${entry.key}`}>{label}</View> : label}
+            {dense && pill ? <View style={[styles.densePill, small && styles.smallPill, paint]} testID={`${testID}-pill-${entry.key}`}>{label}</View> : label}
           </Pressable>
         );
       })}

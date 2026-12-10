@@ -4,6 +4,7 @@ export enum RowSelectedStyle {
   Filled = 'filled',
   Raised = 'raised',
   Outline = 'outline',
+  OutlineTint = 'outline-tint',
   Check = 'check',
   Radio = 'radio',
 }

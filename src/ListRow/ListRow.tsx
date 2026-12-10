@@ -16,6 +16,7 @@ import { isFocusVisible } from './utils/focusVisible';
 import { keepCodesWhole } from './utils/keepCodesWhole';
 import { resolveRowLook, type RowLook, type RowPalette } from './utils/rowLook';
 import { TITLE_LINE, TITLE_WRAP, TRAILING_END } from './utils/titleWrap';
+import { rowDensityStyle } from './utils/rowDensityStyle';
 
 const FONT = 15;
 const PAD_H = 16;
@@ -23,7 +24,6 @@ const PAD_V = 12;
 const GAP = 4;
 const MARK_GAP = 12;
 const LINE_GAP = 8;
-const COMPACT_PAD_V = 6;
 const COMPACT_TRAILING_LINE = 20;
 
 const styles = StyleSheet.create({
@@ -41,7 +41,6 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1, minWidth: 0 },
   trailing: { flexShrink: 0, ...TRAILING_END },
   strong: { fontSize: FONT, fontWeight: '600' },
-  compactRow: { paddingVertical: COMPACT_PAD_V },
   compactLine: { marginVertical: -(MIN_TARGET_PX - COMPACT_TRAILING_LINE) / 2 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP, justifyContent: 'flex-end' },
 });
@@ -118,7 +117,8 @@ export const ListRow = ({
   testID,
 }: ListRowProps): React.ReactElement => {
   const palette = useRowPalette();
-  const compact = useRowDensity() === RowDensity.Compact;
+  const density = useRowDensity();
+  const compact = density === RowDensity.Compact;
   const { colors } = useUi().theme;
   const [focused, setFocused] = useState(false);
   const rest = resolveRowLook(selectedStyle, { selected, hovered: false, pressed: false, focused }, palette);
@@ -131,7 +131,7 @@ export const ListRow = ({
         style={(state) => {
           const { pressed, hovered } = state as WebPressState;
           const look = resolveRowLook(selectedStyle, { selected, pressed, focused, hovered: hovered === true }, palette);
-          return [styles.row, compact && styles.compactRow, { borderTopColor: colors.border, borderTopWidth: divider ? 1 : 0 }, look.container];
+          return [styles.row, rowDensityStyle(density), { borderTopColor: colors.border, borderTopWidth: divider ? 1 : 0 }, look.container];
         }}
         testID={testID}
         onBlur={() => {

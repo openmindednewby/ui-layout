@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   labelLarge: { fontSize: 13 },
   link: { height: 1, width: 10 },
   result: { borderRadius: 4, borderWidth: 1, paddingHorizontal: 6, paddingVertical: 2 },
-  resultFramed: { fontSize: 11, fontWeight: '700', maxWidth: 64, textAlign: 'center' },
+  resultFramed: { fontSize: 10, fontWeight: '700', maxWidth: 64, textAlign: 'center' },
 });
 
 const changedMark = (changed: boolean): ViewProps => ({ dataSet: { changed: String(changed) } }) as ViewProps;

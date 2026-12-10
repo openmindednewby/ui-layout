@@ -62,6 +62,8 @@ function selectedContainer(style: RowSelectedStyle, palette: RowPalette): ViewSt
       return { backgroundColor: palette.background, borderColor: palette.accent, boxShadow: CARD_SHADOW };
     case RowSelectedStyle.Outline:
       return { backgroundColor: palette.background, boxShadow: inset(OUTLINE_WIDTH, palette.accent) };
+    case RowSelectedStyle.OutlineTint:
+      return { backgroundColor: palette.accentTint, boxShadow: inset(OUTLINE_WIDTH, palette.accent) };
     case RowSelectedStyle.Check:
     case RowSelectedStyle.Radio:
       return { backgroundColor: palette.background };

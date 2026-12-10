@@ -10,6 +10,7 @@ export interface StickyRowViewerProps {
   viewer: React.ReactNode;
   rowTop: number;
   width: number;
+  stickyTop?: number;
   accessibilityLabel?: string;
   accessibilityHint?: string;
   testID?: string;
@@ -17,7 +18,8 @@ export interface StickyRowViewerProps {
 
 const STICKY_ROW_TEST_ID = 'sticky-row-viewer';
 
-const STICKY_WEB = { position: 'sticky', top: 0 } as unknown as ViewStyle;
+/** The web sticky style that pins the viewer this far below the top of the scroll area. */
+export const stickyAt = (top: number): ViewStyle => ({ position: 'sticky', top } as unknown as ViewStyle);
 
 const styles = StyleSheet.create({
   list: { flex: 1, minWidth: 0 },
@@ -26,13 +28,13 @@ const styles = StyleSheet.create({
 });
 
 /** A list with a viewer column that opens level with the picked row and sticks to the top while the list scrolls (web). */
-export const StickyRowViewer = ({ list, viewer, rowTop, width, accessibilityLabel, accessibilityHint, testID }: StickyRowViewerProps): React.ReactElement => {
+export const StickyRowViewer = ({ list, viewer, rowTop, width, stickyTop = 0, accessibilityLabel, accessibilityHint, testID }: StickyRowViewerProps): React.ReactElement => {
   const { a11yProps, hintNode } = useA11y({ label: accessibilityLabel ?? '', hint: accessibilityHint, testID: testID ?? STICKY_ROW_TEST_ID });
   const named = accessibilityLabel === undefined ? {} : a11yProps;
   return (
     <View {...named} style={styles.row} testID={testID}>
       <View style={styles.list}>{list}</View>
-      {viewer === null ? null : <View style={[styles.viewer, { marginTop: rowTop, width }, Platform.OS === 'web' ? STICKY_WEB : null]}>{viewer}</View>}
+      {viewer === null ? null : <View style={[styles.viewer, { marginTop: rowTop, width }, Platform.OS === 'web' ? stickyAt(stickyTop) : null]}>{viewer}</View>}
       {accessibilityLabel === undefined ? null : hintNode}
     </View>
   );

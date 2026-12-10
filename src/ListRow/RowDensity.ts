@@ -3,6 +3,7 @@ import { createContext, useContext } from 'react';
 export enum RowDensity {
   Comfortable = 'comfortable',
   Compact = 'compact',
+  Flush = 'flush',
 }
 
 export const ListRowDensityContext = createContext<RowDensity>(RowDensity.Comfortable);
