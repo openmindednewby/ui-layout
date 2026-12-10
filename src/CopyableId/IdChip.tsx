@@ -24,11 +24,11 @@ const COMPACT_PAD_H = 8;
 const MONO = Platform.select({ web: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', default: 'monospace' });
 
 const styles = StyleSheet.create({
-  chip: { alignItems: 'center', alignSelf: 'flex-start', borderRadius: RADIUS, borderWidth: 1, flexDirection: 'row', gap: GAP, maxWidth: '100%', minHeight: MIN_TARGET_PX, paddingHorizontal: PAD_H },
+  chip: { alignItems: 'center', alignSelf: 'flex-start', borderRadius: RADIUS, borderWidth: 1, flexDirection: 'row', gap: GAP, maxWidth: '100%', minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX, paddingHorizontal: PAD_H },
   text: { flexShrink: 1, fontFamily: MONO, fontSize: FONT_SIZE },
   fixed: { flexShrink: 0, fontFamily: MONO, fontSize: FONT_SIZE },
   icon: { flexShrink: 0 },
-  compactHit: { alignSelf: 'flex-start', justifyContent: 'center', marginVertical: -COMPACT_INSET, maxWidth: '100%', minHeight: MIN_TARGET_PX },
+  compactHit: { alignSelf: 'flex-start', justifyContent: 'center', marginVertical: -COMPACT_INSET, maxWidth: '100%', minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX },
   compactBox: { alignItems: 'center', borderRadius: COMPACT_RADIUS, borderWidth: 1, flexDirection: 'row', gap: GAP, minHeight: COMPACT_BOX_PX, paddingHorizontal: COMPACT_PAD_H },
 });
 

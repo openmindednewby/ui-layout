@@ -1,8 +1,10 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import type { LayoutChangeEvent } from 'react-native';
 
 import { StepTabsSurround, isPillChip, isRingMarker } from './StepTabsLook';
 import { StepTabsPill } from './StepTabsPill';
+import { useActiveStepScroll } from './useActiveStepScroll';
 import type { StepTabsLook } from './StepTabsLook';
 
 const CIRCLE = 44;
@@ -65,10 +67,11 @@ interface StepProps {
   activeRingColor: string;
   labelColor: string;
   onChange: (key: string) => void;
+  onLayout?: (event: LayoutChangeEvent) => void;
 }
 
-const Step = ({ tab, active, compact, ring, activeRingColor, labelColor, onChange }: StepProps): React.ReactElement => (
-  <Pressable accessibilityHint={tab.accessibilityHint} accessibilityLabel={tab.accessibilityLabel} accessibilityRole="tab" accessibilityState={{ selected: active }} style={styles.step} testID={tab.testID} onPress={() => onChange(tab.key)}>
+const Step = ({ tab, active, compact, ring, activeRingColor, labelColor, onChange, onLayout }: StepProps): React.ReactElement => (
+  <Pressable accessibilityHint={tab.accessibilityHint} accessibilityLabel={tab.accessibilityLabel} accessibilityRole="tab" accessibilityState={{ selected: active }} style={styles.step} testID={tab.testID} onLayout={onLayout} onPress={() => onChange(tab.key)}>
     <View style={[styles.circle, { backgroundColor: ring ? 'transparent' : tab.colors.fill, borderColor: active ? activeRingColor : tab.colors.ring }]}>
       {tab.icon}
       {tab.badge === undefined ? null : <View style={[styles.badge, { backgroundColor: tab.colors.badgeFill, borderColor: tab.colors.badgeRing }]} testID={`${tab.testID}-badge`}>{tab.badge}</View>}
@@ -79,15 +82,16 @@ const Step = ({ tab, active, compact, ring, activeRingColor, labelColor, onChang
   </Pressable>
 );
 
-/** Round icon steps as a tab list; compact drops the labels to 44 px chips (or, with the pill chip look, inline labelled pills) in a sideways-scrolling row. */
+/** Round icon steps as a tab list; compact drops the labels to 44 px chips (or inline labelled pills) in a sideways-scrolling row that keeps the selected step in view. */
 export const StepTabs = ({ tabs, activeKey, activeRingColor, labelColor, compact, onChange, accessibilityLabel, accessibilityHint, testID, look }: StepTabsProps): React.ReactElement => {
   const ring = isRingMarker(look);
   const pill = compact && isPillChip(look);
+  const scroll = useActiveStepScroll(compact, activeKey);
   const steps = tabs.map((tab) => pill
-    ? <StepTabsPill key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} labelColor={labelColor} tab={tab} onChange={onChange} />
-    : <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} ring={ring} tab={tab} onChange={onChange} />);
+    ? <StepTabsPill key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} labelColor={labelColor} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />
+    : <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} ring={ring} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />);
   const row = compact
-    ? <ScrollView horizontal accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" contentContainerStyle={styles.chips} showsHorizontalScrollIndicator={false} testID={testID}>{steps}</ScrollView>
+    ? <ScrollView ref={scroll.ref} horizontal accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" contentContainerStyle={styles.chips} showsHorizontalScrollIndicator={false} testID={testID}>{steps}</ScrollView>
     : <View accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" style={styles.row} testID={testID}>{steps}</View>;
   return <StepTabsSurround look={look} stuck={compact} testID={testID}>{row}</StepTabsSurround>;
 };
