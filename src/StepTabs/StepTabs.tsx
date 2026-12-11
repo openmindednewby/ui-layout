@@ -21,9 +21,8 @@ const CAPTION_SIZE = 10;
 const CAPTION_OPACITY = 0.7;
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', justifyContent: 'space-between' },
   chips: { flexDirection: 'row', flexGrow: 1, justifyContent: 'space-between' },
-  step: { alignItems: 'center', flexBasis: 'auto', flexGrow: 1, flexShrink: 1, gap: 4, minHeight: CIRCLE, minWidth: CIRCLE, paddingVertical: 2 },
+  step: { alignItems: 'center', flexBasis: 'auto', flexGrow: 1, flexShrink: 0, gap: 4, minHeight: CIRCLE, minWidth: CIRCLE, paddingVertical: 2 },
   circle: { alignItems: 'center', borderRadius: CIRCLE / 2, borderWidth: 2, height: CIRCLE, justifyContent: 'center', width: CIRCLE },
   badge: { alignItems: 'center', borderRadius: BADGE / 2, borderWidth: 2, bottom: BADGE_OFFSET, height: BADGE, justifyContent: 'center', position: 'absolute', right: BADGE_OFFSET, width: BADGE },
   label: { flexShrink: 0, fontSize: LABEL_SIZE, textAlign: 'center' },
@@ -95,8 +94,6 @@ export const StepTabs = ({ tabs, activeKey, activeRingColor, labelColor, compact
   const steps = tabs.map((tab) => pill
     ? <StepTabsPill key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} labelColor={labelColor} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />
     : <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} paint={stepCirclePaintOf({ tab, active: tab.key === activeKey, activeRingColor, look })} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />);
-  const row = compact
-    ? <ScrollView ref={scroll.ref} horizontal accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" contentContainerStyle={styles.chips} showsHorizontalScrollIndicator={false} testID={testID}>{steps}</ScrollView>
-    : <View accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" style={styles.row} testID={testID}>{steps}</View>;
+  const row = <ScrollView ref={scroll.ref} horizontal accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" contentContainerStyle={styles.chips} showsHorizontalScrollIndicator={false} testID={testID}>{steps}</ScrollView>;
   return <StepTabsSurround look={look} motion={motion} stuck={compact} testID={testID}>{row}</StepTabsSurround>;
 };

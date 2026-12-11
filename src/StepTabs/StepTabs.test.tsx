@@ -166,12 +166,12 @@ describe('StepTabs look', () => {
     expect(bars).toEqual([true, false]);
   });
 
-  it('when not compact, sizes each step from its label so a long label stays inside its step', () => {
+  it('when not compact, never shrinks a step below its label so a long label stays inside its step', () => {
     renderTabs(false);
 
     const style = window.getComputedStyle(screen.getByTestId('step-one'));
 
-    expect([style.flexBasis, style.flexGrow, style.flexShrink]).toEqual(['auto', '1', '1']);
+    expect([style.flexBasis, style.flexGrow, style.flexShrink]).toEqual(['auto', '1', '0']);
   });
 
   it('when not compact, lets a label run wider than its 44 px step instead of clipping it', () => {
