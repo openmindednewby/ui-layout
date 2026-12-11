@@ -68,11 +68,10 @@ describe('FullPageSheet open state', () => {
   it('with visible true, mounts a modal dialog with the content', () => {
     renderSheet({ accessibilityLabel: 'Invoice preview' });
 
-    const dialog = screen.getByTestId(DIALOG_ID);
+    const dialog = screen.getByRole('dialog', { name: 'Invoice preview' });
 
-    expect(dialog.getAttribute('role')).toBe('dialog');
     expect(dialog.getAttribute('aria-modal')).toBe('true');
-    expect(dialog.getAttribute('aria-label')).toBe('Invoice preview');
+    expect(dialog.contains(screen.getByTestId(DIALOG_ID))).toBe(true);
     expect(screen.getByTestId('sheet-content')).toBeTruthy();
   });
 

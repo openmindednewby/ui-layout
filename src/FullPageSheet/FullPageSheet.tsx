@@ -8,6 +8,7 @@ import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useScrollLock } from '../hooks/useScrollLock';
+import { PANEL_ROLE, useWebDialogName } from '../Modal/useWebDialogName';
 import { FullPageSheetPanel } from './FullPageSheetPanel';
 import type { FullPageSheetPanelProps } from './FullPageSheetPanel';
 
@@ -29,6 +30,8 @@ export const FullPageSheet = ({
 }: FullPageSheetProps): React.ReactElement => {
   const { t } = useUi();
   const dialogRef = useRef<View>(null);
+  const dialogName = accessibilityLabel ?? t(LAYOUT_I18N.dialog);
+  const namedDialogRef = useWebDialogName(dialogRef, dialogName);
 
   useFocusTrap(dialogRef, visible, `${testID}-close`);
   useEscapeKey(visible, panel.onClose);
@@ -39,12 +42,12 @@ export const FullPageSheet = ({
   return (
     <RNModal transparent visible={visible} onRequestClose={hardwareBackClose}>
       <View
-        ref={dialogRef}
+        ref={namedDialogRef}
         accessibilityViewIsModal
-        aria-modal
         accessibilityHint={accessibilityHint}
-        aria-label={accessibilityLabel ?? t(LAYOUT_I18N.dialog)}
-        role="dialog"
+        aria-label={PANEL_ROLE === undefined ? undefined : dialogName}
+        aria-modal={PANEL_ROLE === undefined ? undefined : true}
+        role={PANEL_ROLE}
         style={styles.root}
         testID={`${testID}-dialog`}
       >
