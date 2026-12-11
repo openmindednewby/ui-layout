@@ -32,4 +32,13 @@ describe('CopyLinkIconButton', () => {
     await waitFor(() => expect(screen.getByTestId('copy').getAttribute('aria-label')).toBe('copied'));
     expect({ written: writeText.mock.calls[0]?.[0], icon: screen.getByTestId('copy-icon').getAttribute('data-icon') }).toEqual({ written: LINK, icon: 'check' });
   });
+  it('with a writer given, copies the link through the writer instead of the clipboard', async () => {
+    const writer = jest.fn().mockResolvedValue(undefined);
+    render(<CopyLinkIconButton hint="hint" labels={LABELS} link={LINK} testID="copy" writer={writer} />);
+
+    fireEvent.click(screen.getByTestId('copy'));
+
+    await waitFor(() => expect(screen.getByTestId('copy').getAttribute('aria-label')).toBe('copied'));
+    expect(writer).toHaveBeenCalledWith(LINK);
+  });
 });
