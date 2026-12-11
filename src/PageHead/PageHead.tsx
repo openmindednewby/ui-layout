@@ -8,6 +8,7 @@ import { useUi } from '@dloizides/ui-feedback';
 import { LAYOUT_COLLAPSE_BREAKPOINT, LAYOUT_TEST_IDS } from '../constants';
 
 const TITLE_BASIS = 280;
+const OUT_OF_TAB_ORDER = -1;
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 },
@@ -43,7 +44,7 @@ export const PageHead = ({ title, subtitle, actions, initialFocus = false, compa
   const { width } = useWindowDimensions();
   const isCompact = compact ?? width < LAYOUT_COLLAPSE_BREAKPOINT;
   const titleRef = useInitialFocus<Text>();
-  const focusProps = initialFocus ? { ref: titleRef, ...INITIAL_FOCUS_PROPS } : {};
+  const focusProps = initialFocus ? { ref: titleRef, ...INITIAL_FOCUS_PROPS, tabIndex: OUT_OF_TAB_ORDER } : {};
   const subtitleNode = typeof subtitle === 'string'
     ? <Text style={[isCompact ? styles.subtitleCompact : styles.subtitle, { color: colors.textSecondary }]} testID={`${testID}-subtitle`}>{subtitle}</Text>
     : subtitle;

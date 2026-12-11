@@ -34,6 +34,14 @@ describe('PageHead', () => {
     expect(title.getAttribute('data-menu-default')).toBe('true');
   });
 
+  it('with initialFocus, keeps the title out of the tab order', () => {
+    render(<PageHead initialFocus testID="head" title="Policy" />);
+
+    const title = screen.getByTestId('head-title');
+
+    expect(title.getAttribute('tabindex')).toBe('-1');
+  });
+
   it('without initialFocus, leaves focus where it was', () => {
     render(<PageHead testID="head" title="Policy" />);
 
