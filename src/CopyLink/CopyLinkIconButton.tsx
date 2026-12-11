@@ -22,12 +22,13 @@ export interface CopyLinkIconButtonProps {
   labels: CopyLinkLabels;
   hint: string;
   testID?: string;
+  writer?: (text: string) => void | Promise<void>;
 }
 
-/** An icon-only 44 px button that copies a link; the icon turns to a check and the label announces copied or failed. Nothing for an empty link. */
-export const CopyLinkIconButton = ({ link, labels, hint, testID }: CopyLinkIconButtonProps): React.ReactElement | null => {
+/** An icon-only 44 px button that copies a link; the icon turns to a check and the label announces copied or failed; an optional writer replaces the clipboard write. Nothing for an empty link. */
+export const CopyLinkIconButton = ({ link, labels, hint, testID, writer }: CopyLinkIconButtonProps): React.ReactElement | null => {
   const { theme } = useUi();
-  const { status, copy } = useCopyToClipboard(link);
+  const { status, copy } = useCopyToClipboard(link, writer);
   if (link === '') return null;
   const copied = status === CopyStatus.Copied;
   return (
