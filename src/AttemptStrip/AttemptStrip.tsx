@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -27,6 +27,7 @@ const styles = StyleSheet.create({
   selected: { borderBottomWidth: RING, borderLeftWidth: RING, borderRightWidth: RING, paddingBottom: PAD_Y - 1, paddingHorizontal: PAD_X - 1 },
   title: { fontSize: FONT_SIZE, fontWeight: '700' },
   line: { fontSize: FONT_SIZE },
+  press: { gap: 2 },
 });
 
 /** One card of the strip: title, when, one-line outcome, tone, an optional slot under it, and an opt-in press with a selected state. */
@@ -60,15 +61,37 @@ interface CardProps {
   testID: string;
 }
 
-const CardBody = ({ item }: { item: AttemptStripItem }): React.ReactElement => {
+const CardText = ({ item }: { item: AttemptStripItem }): React.ReactElement => {
   const { theme } = useUi();
   return (
     <>
       <Text style={[styles.title, { color: theme.colors.text }]}>{item.title}</Text>
       <Text style={[styles.line, { color: theme.colors.textSecondary }]}>{item.when}</Text>
       <Text style={[styles.line, { color: theme.colors.text }]}>{item.summary}</Text>
-      {item.footer}
     </>
+  );
+};
+
+const pressProps = (item: AttemptStripItem, cardHint: string | undefined, testID: string): React.ComponentProps<typeof Pressable> & { 'aria-pressed': boolean } => {
+  const selected = item.selected === true;
+  return { accessibilityHint: cardHint, accessibilityLabel: `${item.title}, ${item.when}, ${item.summary}`, accessibilityRole: 'button', accessibilityState: { selected }, 'aria-pressed': selected, testID, onPress: item.onPress };
+};
+
+interface FramedCardProps extends CardProps {
+  frame: StyleProp<ViewStyle>;
+}
+
+const FooterCard = ({ item, cardHint, ringColor, frame, testID }: FramedCardProps): React.ReactElement => {
+  const { theme } = useUi();
+  const [hovered, setHovered] = useState(false);
+  const selected = item.selected === true;
+  return (
+    <View style={[frame, selected ? styles.selected : null, attemptCardPressPaint(theme, { selected, hovered, ringColor })]} testID={`${testID}-card`}>
+      <Pressable {...pressProps(item, cardHint, testID)} style={styles.press} onHoverIn={() => setHovered(true)} onHoverOut={() => setHovered(false)}>
+        <CardText item={item} />
+      </Pressable>
+      {item.footer}
+    </View>
   );
 };
 
@@ -77,13 +100,15 @@ const AttemptCard = ({ item, cardHint, ringColor, width, testID }: CardProps): R
   const paint = attemptCardPaint(theme, item.tone ?? BadgeTone.Neutral, item.tinted === true);
   const selected = item.selected === true;
   const sized = width === undefined ? null : { flexBasis: 'auto' as const, flexGrow: 0, width };
+  const frame = [styles.card, sized, paint];
   if (item.onPress === undefined) {
-    return <View accessibilityRole="none" style={[styles.card, sized, paint]} testID={testID}><CardBody item={item} /></View>;
+    return <View accessibilityRole="none" style={frame} testID={testID}><CardText item={item} />{item.footer}</View>;
   }
-  const styleOf = ({ hovered }: PressableStateCallbackType & { hovered?: boolean }): StyleProp<ViewStyle> => [styles.card, sized, paint, selected ? styles.selected : null, attemptCardPressPaint(theme, { selected, hovered: hovered === true, ringColor })];
+  if (item.footer !== undefined) return <FooterCard cardHint={cardHint} frame={frame} item={item} ringColor={ringColor} testID={testID} />;
+  const styleOf = ({ hovered }: PressableStateCallbackType & { hovered?: boolean }): StyleProp<ViewStyle> => [frame, selected ? styles.selected : null, attemptCardPressPaint(theme, { selected, hovered: hovered === true, ringColor })];
   return (
-    <Pressable accessibilityHint={cardHint} accessibilityLabel={`${item.title}, ${item.when}, ${item.summary}`} accessibilityRole="button" accessibilityState={{ selected }} aria-pressed={selected} style={styleOf} testID={testID} onPress={item.onPress}>
-      <CardBody item={item} />
+    <Pressable {...pressProps(item, cardHint, testID)} style={styleOf}>
+      <CardText item={item} />
     </Pressable>
   );
 };
