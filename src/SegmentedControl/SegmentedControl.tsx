@@ -39,6 +39,7 @@ const SEGMENT_PAD_V = 7;
 const SEGMENT_FONT = 14;
 const SEGMENT_WEIGHT = '600';
 const BORDER_WIDTH = 1;
+const DISABLED_OPACITY = 0.5;
 
 /**
  * Shadow under the SELECTED segment — matches v1 `.lf-mode__btn[aria-selected] box-shadow`.
@@ -119,6 +120,8 @@ export interface SegmentedControlProps<V extends string = string> {
   variant?: SegmentedVariant;
   /** Fill of the selected segment in the Filled (default: theme text colour) and Boxed (default: surface) variants. */
   selectedColor?: string;
+  /** Locks every segment: dimmed, announced as disabled, no press or keyboard change. */
+  disabled?: boolean;
   testID?: string;
 }
 
@@ -136,6 +139,7 @@ export function SegmentedControl<V extends string = string>({
   stretch = false,
   variant = SegmentedVariant.Raised,
   selectedColor,
+  disabled = false,
   testID,
 }: SegmentedControlProps<V>): React.ReactElement {
   const { theme } = useUi();
@@ -148,7 +152,7 @@ export function SegmentedControl<V extends string = string>({
       accessibilityRole="tablist"
       aria-label={accessibilityLabel}
       {...describedBy}
-      style={[styles.track, { backgroundColor: colors.background, borderColor: colors.border }, ...trackShape(variant, stretch), style]}
+      style={[styles.track, { backgroundColor: colors.background, borderColor: colors.border }, ...trackShape(variant, stretch), disabled ? { opacity: DISABLED_OPACITY } : null, style]}
       testID={testID}
     >
       {options.map((opt) => {
@@ -158,7 +162,9 @@ export function SegmentedControl<V extends string = string>({
           <Pressable
             key={opt.value}
             accessibilityRole="tab"
-            accessibilityState={{ selected }}
+            accessibilityState={{ selected, disabled }}
+            aria-disabled={disabled}
+            disabled={disabled}
             accessibilityLabel={opt.accessibilityLabel ?? opt.label}
             accessibilityHint={opt.accessibilityHint}
             onPress={() => onChange(opt.value)}
