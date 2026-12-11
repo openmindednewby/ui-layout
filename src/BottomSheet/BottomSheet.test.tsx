@@ -45,11 +45,10 @@ describe('BottomSheet open state', () => {
   it('with visible true, mounts a modal dialog named by the title', () => {
     renderSheet();
 
-    const dialog = screen.getByTestId(SHEET_ID);
+    const dialog = screen.getByRole('dialog', { name: 'Filters' });
 
-    expect(dialog.getAttribute('role')).toBe('dialog');
     expect(dialog.getAttribute('aria-modal')).toBe('true');
-    expect(dialog.getAttribute('aria-label')).toBe('Filters');
+    expect(dialog.contains(screen.getByTestId(SHEET_ID))).toBe(true);
   });
 
   it('with visible false, does not mount the dialog', () => {
@@ -63,7 +62,7 @@ describe('BottomSheet open state', () => {
   it('with an accessibilityLabel, names the dialog by it instead of the title', () => {
     renderSheet({ accessibilityLabel: 'Pattern filters' });
 
-    const dialog = screen.getByTestId(SHEET_ID);
+    const dialog = screen.getByRole('dialog');
 
     expect(dialog.getAttribute('aria-label')).toBe('Pattern filters');
   });

@@ -14,6 +14,7 @@ import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useIsWideViewport } from '../hooks/useIsWideViewport';
 import { useScrollLock } from '../hooks/useScrollLock';
+import { PANEL_ROLE, useWebDialogName } from '../Modal/useWebDialogName';
 
 const DEFAULT_MAX_HEIGHT_FRACTION = 0.92;
 const PERCENT = 100;
@@ -74,6 +75,8 @@ export const BottomSheet = ({
   const panel = useEnterExit({ visible, translateY: ENTER_OFFSET });
   const hasFooter = footer !== undefined && footer !== null;
   const panelSize = { maxHeight: `${maxHeightFraction * PERCENT}%` as const };
+  const panelName = accessibilityLabel ?? title;
+  const namedPanelRef = useWebDialogName(panelRef, panelName);
 
   useFocusTrap(panelRef, visible && panel.mounted, initialFocusTestID);
   useEscapeKey(visible, onClose);
@@ -94,11 +97,11 @@ export const BottomSheet = ({
           onPress={onClose}
         />
         <Animated.View
-          ref={panelRef}
+          ref={namedPanelRef}
           accessibilityViewIsModal
-          aria-modal
-          aria-label={accessibilityLabel ?? title}
-          role="dialog"
+          aria-label={PANEL_ROLE === undefined ? undefined : panelName}
+          aria-modal={PANEL_ROLE === undefined ? undefined : true}
+          role={PANEL_ROLE}
           style={[
             styles.panel,
             isWide ? styles.wide : null,
