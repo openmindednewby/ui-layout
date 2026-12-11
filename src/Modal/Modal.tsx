@@ -47,6 +47,7 @@ import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
 import { isModalFooterStacked } from '../responsive';
 import type { ModalLook } from './ModalLook';
 import type { ModalSize } from './ModalSize';
+import { PANEL_ROLE, useWebDialogName } from './useWebDialogName';
 
 const OVERLAY_PADDING = 16;
 const DIALOG_RADIUS = 12;
@@ -186,6 +187,7 @@ export const Modal = ({
   useScrollLock(visible);
 
   const accessibleName = accessibilityLabel ?? title ?? t(LAYOUT_I18N.dialog);
+  const panelRef = useWebDialogName(dialogRef, accessibleName);
   const closeLabel = t(LAYOUT_I18N.dialogClose);
 
   const dialogStyle = useMemo(
@@ -206,10 +208,10 @@ export const Modal = ({
           style={[StyleSheet.absoluteFill, styles.scrim, { opacity: backdrop.style.opacity }]}
         />
         <Animated.View
-          ref={dialogRef}
+          ref={panelRef}
           accessibilityViewIsModal
-          aria-label={accessibleName}
-          role="dialog"
+          aria-label={PANEL_ROLE === undefined ? undefined : accessibleName}
+          role={PANEL_ROLE}
           style={[dialogStyle, panel.style]}
           tabIndex={focusesDialog ? -1 : undefined}
           testID={testID}

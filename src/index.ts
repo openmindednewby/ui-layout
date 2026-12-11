@@ -14,11 +14,11 @@ export type { HeadingProps, HeadingLevel } from './Heading/Heading';
 
 export { StatusBadge } from './StatusBadge/StatusBadge';
 export type { StatusBadgeProps } from './StatusBadge/StatusBadge';
+export { StatusBadgeButton, type StatusBadgeButtonProps } from './StatusBadge/StatusBadgeButton';
 export { BadgeTone } from './StatusBadge/BadgeTone';
 export { BadgeSize } from './StatusBadge/BadgeSize';
-export { resolveToneColors } from './StatusBadge/toneColors';
+export { resolveToneColors, resolveTintColors, type ToneColors } from './StatusBadge/toneColors';
 export { TONE_GLYPH } from './StatusBadge/toneGlyph';
-export type { ToneColors } from './StatusBadge/toneColors';
 export { CountBadge } from './CountBadge/CountBadge';
 export type { CountBadgeProps } from './CountBadge/CountBadge';
 export { formatCount } from './CountBadge/formatCount';
@@ -176,7 +176,6 @@ export type { StickyActionBarProps } from './StickyActionBar/StickyActionBar';
 export { StickyActionBarDock } from './StickyActionBar/StickyActionBarDock';
 export { PageHead } from './PageHead/PageHead';
 export type { PageHeadProps } from './PageHead/PageHead';
-export { resolveTintColors } from './StatusBadge/toneColors';
 
 export { Timeline } from './Timeline/Timeline';
 export type { TimelineProps, TimelineEntry } from './Timeline/Timeline';
