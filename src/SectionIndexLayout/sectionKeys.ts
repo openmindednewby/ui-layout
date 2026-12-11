@@ -1,3 +1,5 @@
+import { findSectionAnchor } from './sectionAnchor';
+
 import type { SectionIndexEntry } from './types';
 
 export const SECTION_INDEX_BREAKPOINT = 1024;
@@ -14,6 +16,6 @@ export function sectionAnchorId(testID: string, key: string): string {
 
 export function scrollToSection(anchorId: string): void {
   if (typeof document === 'undefined') return;
-  const target = document.getElementById(anchorId);
+  const target = findSectionAnchor(anchorId);
   target?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
 }

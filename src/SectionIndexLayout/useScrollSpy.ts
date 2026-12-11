@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 
 import { pickSpyIndex } from './scrollSpy';
+import { findSectionAnchor } from './sectionAnchor';
 import { scrollViewport } from './scrollViewport';
 
 export interface ScrollSpyOptions {
@@ -26,7 +27,7 @@ function canObserve(): boolean {
 
 function findAnchors(ids: ReadonlyArray<string>): Array<{ index: number; element: HTMLElement }> {
   return ids.flatMap((id, index) => {
-    const element = document.getElementById(id);
+    const element = findSectionAnchor(id);
     return element === null ? [] : [{ index, element }];
   });
 }
