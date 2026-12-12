@@ -281,7 +281,7 @@ export { SectionTitle } from './SectionTitle/SectionTitle';
 export type { SectionTitleProps } from './SectionTitle/SectionTitle';
 export type { CopyLinkButtonProps } from './CopyLink/CopyLinkButton';
 export { copyStatusLabel } from './CopyLink/copyStatusLabel';
-export type { CopyLinkLabels } from './CopyLink/copyStatusLabel';
+export type { CopyLinkLabels, CopyLinkNotifier } from './CopyLink/copyStatusLabel';
 export { currentPageHref } from './CopyLink/currentPageHref';
 export { MiniFlowChart, type MiniFlowChartProps, type MiniFlowStep } from './MiniFlowChart/MiniFlowChart';
 export { TimeRailRow, type TimeRailRowProps } from './TimeRailRow/TimeRailRow';

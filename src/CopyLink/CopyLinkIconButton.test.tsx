@@ -41,4 +41,27 @@ describe('CopyLinkIconButton', () => {
     await waitFor(() => expect(screen.getByTestId('copy').getAttribute('aria-label')).toBe('copied'));
     expect(writer).toHaveBeenCalledWith(LINK);
   });
+  it('with a notifier given and the copy succeeding, shows the copied label through the notifier success', async () => {
+    const notify = { success: jest.fn(), error: jest.fn() };
+    const writer = jest.fn().mockResolvedValue(undefined);
+    render(<CopyLinkIconButton hint="hint" labels={LABELS} link={LINK} notify={notify} testID="copy" writer={writer} />);
+
+    fireEvent.click(screen.getByTestId('copy'));
+
+    await waitFor(() => expect(notify.success).toHaveBeenCalledWith('copied'));
+    expect(notify.error).not.toHaveBeenCalled();
+  });
+
+  it('with a notifier given and the copy failing, shows the failed label through the notifier error', async () => {
+    const notify = { success: jest.fn(), error: jest.fn() };
+    const writer = jest.fn().mockRejectedValue(new Error('denied'));
+    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+    Object.defineProperty(document, 'execCommand', { value: jest.fn().mockReturnValue(false), configurable: true });
+    render(<CopyLinkIconButton hint="hint" labels={LABELS} link={LINK} notify={notify} testID="copy" writer={writer} />);
+
+    fireEvent.click(screen.getByTestId('copy'));
+
+    await waitFor(() => expect(notify.error).toHaveBeenCalledWith('failed'));
+    expect(notify.success).not.toHaveBeenCalled();
+  });
 });

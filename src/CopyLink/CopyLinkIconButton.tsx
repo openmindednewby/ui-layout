@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 
 import { Pressable, StyleSheet } from 'react-native';
 
@@ -8,7 +8,7 @@ import { SvgIcon } from '@dloizides/ui-icons';
 import { CopyStatus } from '../CopyableId/CopyStatus';
 import { useCopyToClipboard } from '../CopyableId/useCopyToClipboard';
 import { MIN_TARGET_PX } from '../constants';
-import { copyStatusLabel, type CopyLinkLabels } from './copyStatusLabel';
+import { copyStatusLabel, type CopyLinkLabels, type CopyLinkNotifier } from './copyStatusLabel';
 
 const ICON_SIZE = 18;
 const TARGET_RADIUS = 8;
@@ -23,12 +23,18 @@ export interface CopyLinkIconButtonProps {
   hint: string;
   testID?: string;
   writer?: (text: string) => void | Promise<void>;
+  notify?: CopyLinkNotifier;
 }
 
-/** An icon-only 44 px button that copies a link; the icon turns to a check and the label announces copied or failed; an optional writer replaces the clipboard write. Nothing for an empty link. */
-export const CopyLinkIconButton = ({ link, labels, hint, testID, writer }: CopyLinkIconButtonProps): React.ReactElement | null => {
+/** An icon-only 44 px button that copies a link; the icon turns to a check and the label announces copied or failed; an optional writer replaces the clipboard write; an optional notifier shows the copied or failed label. Nothing for an empty link. */
+export const CopyLinkIconButton = ({ link, labels, hint, testID, writer, notify }: CopyLinkIconButtonProps): React.ReactElement | null => {
   const { theme } = useUi();
-  const { status, copy } = useCopyToClipboard(link, writer);
+  const onResult = useCallback((ok: boolean): void => {
+    if (notify === undefined) return;
+    if (ok) notify.success(labels.copied);
+    else notify.error(labels.failed);
+  }, [notify, labels.copied, labels.failed]);
+  const { status, copy } = useCopyToClipboard(link, writer, onResult);
   if (link === '') return null;
   const copied = status === CopyStatus.Copied;
   return (
