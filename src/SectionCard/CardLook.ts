@@ -1,5 +1,7 @@
 import { createContext, useContext } from 'react';
 
+import { CONTROL_ROW_PADDING_PX } from '@dloizides/design-tokens';
+
 /** Corner radius of a card: `md` (default) is 8 px, `lg` is 12 px. */
 export type CardRadius = 'md' | 'lg';
 
@@ -39,7 +41,7 @@ export const cardBoxStyle = (look: CardLook | undefined): { borderRadius?: numbe
 export const cardTitleStyle = (look: CardLook | undefined): { fontSize?: number } =>
   look?.titleSize === 'sm' ? { fontSize: SMALL_TITLE_PX } : {};
 
-const INSET_ROW_PADDING_Y = 8;
+const INSET_ROW_PADDING_Y = CONTROL_ROW_PADDING_PX;
 
 /** Padding of the row inside an inset card: 8 px above and below, none at the sides. */
 export const cardInsetRowStyle = (): { paddingVertical: number } => ({ paddingVertical: INSET_ROW_PADDING_Y });

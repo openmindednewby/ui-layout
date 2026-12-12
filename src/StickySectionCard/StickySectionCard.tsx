@@ -2,6 +2,7 @@ import React from 'react';
 
 import { Platform, StyleSheet, Text, View } from 'react-native';
 
+import { CONTROL_ROW_PADDING_PX } from '@dloizides/design-tokens';
 import { useUi } from '@dloizides/ui-feedback';
 
 import type { TextStyle, ViewStyle } from 'react-native';
@@ -12,8 +13,8 @@ const LIFTED_RADIUS = 10;
 const BAND_Z_INDEX = 3;
 
 const styles = StyleSheet.create({
-  band: { alignItems: 'center', borderBottomWidth: 1, borderTopLeftRadius: RADIUS, borderTopRightRadius: RADIUS, flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: PAD, marginHorizontal: -PAD, marginTop: -PAD, paddingHorizontal: PAD, paddingVertical: 8 },
-  barBand: { borderBottomWidth: 0, paddingVertical: 10 },
+  band: { alignItems: 'center', borderBottomWidth: 1, borderTopLeftRadius: RADIUS, borderTopRightRadius: RADIUS, flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: PAD, marginHorizontal: -PAD, marginTop: -PAD, paddingHorizontal: PAD, paddingVertical: CONTROL_ROW_PADDING_PX },
+  barBand: { borderBottomWidth: 0 },
   barLabel: { fontSize: 15, fontWeight: '700', letterSpacing: 0, lineHeight: 18, textTransform: 'none' },
   card: { borderRadius: RADIUS, borderWidth: 1, minWidth: 0, padding: PAD },
   label: { fontSize: 14, fontWeight: '700', letterSpacing: 0.3, textTransform: 'uppercase' },
