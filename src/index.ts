@@ -304,4 +304,4 @@ export type { RuledHeadingProps } from './RuledHeading/RuledHeading';
 export { DecisionBars } from './DecisionBars/DecisionBars';
 export type { DecisionBar, DecisionBarsProps } from './DecisionBars/DecisionBars';
 export { StickySectionCard } from './StickySectionCard/StickySectionCard';
-export type { StickySectionCardProps } from './StickySectionCard/StickySectionCard';
+export type { SectionBar, SectionLift, StickySectionCardProps } from './StickySectionCard/StickySectionCard';
