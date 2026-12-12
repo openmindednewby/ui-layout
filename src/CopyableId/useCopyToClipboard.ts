@@ -23,10 +23,12 @@ export interface CopyToClipboard {
 /**
  * @param value  the text to copy
  * @param writer optional platform clipboard writer (see `copyText`)
+ * @param onResult optional callback told whether each write succeeded
  */
 export function useCopyToClipboard(
   value: string,
   writer?: (text: string) => void | Promise<void>,
+  onResult?: (ok: boolean) => void,
 ): CopyToClipboard {
   const [status, setStatus] = useState<CopyStatus>(CopyStatus.Idle);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -45,6 +47,7 @@ export function useCopyToClipboard(
   const copy = useCallback((): void => {
     void (async () => {
       const ok = await copyText(value, writer);
+      onResult?.(ok);
       if (!mountedRef.current) return;
 
       setStatus(ok ? CopyStatus.Copied : CopyStatus.Failed);
@@ -54,7 +57,7 @@ export function useCopyToClipboard(
         if (mountedRef.current) setStatus(CopyStatus.Idle);
       }, COPY_FEEDBACK_MS);
     })();
-  }, [value, writer]);
+  }, [value, writer, onResult]);
 
   return { status, copy };
 }
