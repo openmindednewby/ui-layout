@@ -31,7 +31,7 @@ describe('FlowCheckRow', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
-  it('with an onPress, gives the head button a 44 px target from the control height plus the row padding', () => {
+  it('with an onPress, gives the head button a 44 px target from the control height plus half the control gap', () => {
     render(<FlowCheckRow colors={COLORS} status={<span />} testID="row" title="Address" onPress={jest.fn()} />);
 
     const style = getComputedStyle(screen.getByTestId('row-head'));
@@ -39,12 +39,12 @@ describe('FlowCheckRow', () => {
     expect({ min: style.minHeight, pad: style.paddingTop, lines: style.alignContent }).toEqual({ min: '32px', pad: '6px', lines: 'center' });
   });
 
-  it('as a status row, hugs its control with the shared row padding and sets no min-height of its own', () => {
+  it('as a status row, hugs its control with the shared 4 px row padding and sets no min-height of its own', () => {
     render(<FlowCheckRow colors={COLORS} status={<span />} testID="row" title="Address" />);
 
     const style = getComputedStyle(screen.getByTestId('row'));
 
-    expect({ min: style.minHeight, pad: style.paddingTop }).toEqual({ min: '0px', pad: '6px' });
+    expect({ min: style.minHeight, pad: style.paddingTop }).toEqual({ min: '0px', pad: '4px' });
   });
 
   it('with actions and an onPress, keeps the actions out of the head button in their own full-width row', () => {
@@ -53,6 +53,14 @@ describe('FlowCheckRow', () => {
     const layout = { inHead: screen.getByTestId('row-head').querySelector('button') !== null, basis: getComputedStyle(screen.getByTestId('row-actions')).flexBasis };
 
     expect(layout).toEqual({ inHead: false, basis: '100%' });
+  });
+
+  it('with stacked actions, spaces them by the 12 px control gap so their 44 px hit areas never overlap', () => {
+    render(<FlowCheckRow actions={<button type="button">Run</button>} colors={COLORS} status={<span>Passed</span>} testID="row" title="Liveness" />);
+
+    const style = getComputedStyle(screen.getByTestId('row-actions'));
+
+    expect(style.gap).toBe('12px');
   });
 
   it('when inline, puts the actions at the right of the same line instead of a full-width row', () => {
@@ -91,12 +99,12 @@ describe('FlowResultCard', () => {
 });
 
 describe('FlowCheckRow and FlowResultCard padding', () => {
-  it('pads a check row with the 6 px row padding top and bottom and 8 px at the sides and lets it fill its slot', () => {
+  it('pads a check row with the 4 px row padding top and bottom and 8 px at the sides and lets it fill its slot', () => {
     render(<FlowCheckRow colors={COLORS} status={<span />} testID="row" title="Liveness" />);
 
     const style = getComputedStyle(screen.getByTestId('row'));
 
-    expect({ v: style.paddingTop, h: style.paddingLeft, grow: style.flexGrow }).toEqual({ v: '6px', h: '8px', grow: '1' });
+    expect({ v: style.paddingTop, h: style.paddingLeft, grow: style.flexGrow }).toEqual({ v: '4px', h: '8px', grow: '1' });
   });
 
   it('pads the result card 10 px', () => {
