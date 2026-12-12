@@ -2,6 +2,7 @@ import React from 'react';
 
 import { StyleSheet, Text, View } from 'react-native';
 
+import { CONTROL_ROW_PADDING_PX } from '@dloizides/design-tokens';
 import { useUi } from '@dloizides/ui-feedback';
 
 import { resolveBannerColors } from './bannerColors';
@@ -10,7 +11,7 @@ import { bannerIconShape } from './BannerIconShape';
 import { BannerTone } from './BannerTone';
 
 const GAP = 8;
-const PAD_V = 10;
+const PAD_V = CONTROL_ROW_PADDING_PX;
 const PAD_H = 12;
 const RADIUS = 8;
 const FONT = 14;

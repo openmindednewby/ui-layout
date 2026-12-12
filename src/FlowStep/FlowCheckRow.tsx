@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { MIN_TARGET_PX } from '../constants';
+import { CONTROL_HEIGHT_PX, CONTROL_ROW_PADDING_PX } from '@dloizides/design-tokens';
 
 const EDGE_PX = 4;
 const RADIUS = 8;
@@ -10,15 +10,15 @@ const ROW_GAP = 4;
 const COL_GAP = 8;
 const INNER_GAP = 6;
 const PAD_H = 8;
-const PAD_V = 4;
 const MAIN_BASIS = 200;
 const TITLE_FONT = 14;
 const SMALL_FONT = 12;
 
 const styles = StyleSheet.create({
-  row: { alignItems: 'center', borderLeftWidth: EDGE_PX, borderRadius: RADIUS, borderWidth: 1, columnGap: COL_GAP, flexDirection: 'row', flexWrap: 'wrap', flexGrow: 1, minHeight: MIN_TARGET_PX, minWidth: 0, paddingHorizontal: PAD_H, paddingVertical: PAD_V, rowGap: ROW_GAP },
+  row: { alignItems: 'center', borderLeftWidth: EDGE_PX, borderRadius: RADIUS, borderWidth: 1, columnGap: COL_GAP, flexDirection: 'row', flexWrap: 'wrap', flexGrow: 1, minWidth: 0, paddingHorizontal: PAD_H, paddingVertical: CONTROL_ROW_PADDING_PX, rowGap: ROW_GAP },
   main: { flexBasis: MAIN_BASIS, flexGrow: 1, flexShrink: 1, minWidth: 0 },
-  head: { alignContent: 'center', alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP, minHeight: MIN_TARGET_PX },
+  head: { alignContent: 'center', alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP, minHeight: CONTROL_HEIGHT_PX },
+  headHit: { marginVertical: -CONTROL_ROW_PADDING_PX, paddingVertical: CONTROL_ROW_PADDING_PX },
   title: { fontSize: TITLE_FONT, fontWeight: '700' },
   small: { flexShrink: 1, fontSize: SMALL_FONT, minWidth: 0 },
   actions: { alignItems: 'center', flexBasis: '100%', flexDirection: 'row', flexWrap: 'wrap', gap: INNER_GAP, maxWidth: '100%', minWidth: 0 },
@@ -57,7 +57,7 @@ export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, acti
   const head = <><Text style={[styles.title, { color: colors.text }]}>{title}</Text>{status}</>;
   const headBox = onPress === undefined
     ? <View style={styles.head} testID={`${testID}-head`}>{head}</View>
-    : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={styles.head} testID={`${testID}-head`} onPress={onPress}>{head}</Pressable>;
+    : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={[styles.head, styles.headHit]} testID={`${testID}-head`} onPress={onPress}>{head}</Pressable>;
   const metaText = meta === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-meta`}>{meta}</Text>;
   const actionStyle = side ? styles.sideActions : inline ? styles.inlineActions : null;
   const fill = waiting && colors.tint !== undefined ? colors.tint : colors.surface;

@@ -44,14 +44,14 @@ describe('RunHistoryRow inset', () => {
     expect(getComputedStyle(screen.getByTestId('runs')).flexDirection).toBe('row');
   });
 
-  it('with inset, nests a row with 8 px above and below and none at the sides inside the card', () => {
+  it('with inset, nests a row with the 6 px row padding above and below and none at the sides inside the card', () => {
     render(<RunHistoryRow inset testID="runs" title="History: 1 run" />);
 
     const row = screen.getByTestId('runs-row');
 
     const style = getComputedStyle(row);
     expect(row.parentElement).toBe(screen.getByTestId('runs'));
-    expect({ top: style.paddingTop, bottom: style.paddingBottom, left: style.paddingLeft }).toEqual({ top: '8px', bottom: '8px', left: '0px' });
+    expect({ top: style.paddingTop, bottom: style.paddingBottom, left: style.paddingLeft }).toEqual({ top: '6px', bottom: '6px', left: '0px' });
     expect(screen.getByTestId('runs-title').parentElement).toBe(row);
   });
 });

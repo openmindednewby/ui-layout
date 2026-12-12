@@ -31,12 +31,20 @@ describe('FlowCheckRow', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
-  it('with an onPress, gives the head button the 44 px target so the status needs no height of its own', () => {
+  it('with an onPress, gives the head button a 44 px target from the control height plus the row padding', () => {
     render(<FlowCheckRow colors={COLORS} status={<span />} testID="row" title="Address" onPress={jest.fn()} />);
 
     const style = getComputedStyle(screen.getByTestId('row-head'));
 
-    expect({ min: style.minHeight, lines: style.alignContent }).toEqual({ min: '44px', lines: 'center' });
+    expect({ min: style.minHeight, pad: style.paddingTop, lines: style.alignContent }).toEqual({ min: '32px', pad: '6px', lines: 'center' });
+  });
+
+  it('as a status row, hugs its control with the shared row padding and sets no min-height of its own', () => {
+    render(<FlowCheckRow colors={COLORS} status={<span />} testID="row" title="Address" />);
+
+    const style = getComputedStyle(screen.getByTestId('row'));
+
+    expect({ min: style.minHeight, pad: style.paddingTop }).toEqual({ min: '0px', pad: '6px' });
   });
 
   it('with actions and an onPress, keeps the actions out of the head button in their own full-width row', () => {
@@ -83,12 +91,12 @@ describe('FlowResultCard', () => {
 });
 
 describe('FlowCheckRow and FlowResultCard padding', () => {
-  it('pads a check row 4 px top and bottom and 8 px at the sides and lets it fill its slot', () => {
+  it('pads a check row with the 6 px row padding top and bottom and 8 px at the sides and lets it fill its slot', () => {
     render(<FlowCheckRow colors={COLORS} status={<span />} testID="row" title="Liveness" />);
 
     const style = getComputedStyle(screen.getByTestId('row'));
 
-    expect({ v: style.paddingTop, h: style.paddingLeft, grow: style.flexGrow }).toEqual({ v: '4px', h: '8px', grow: '1' });
+    expect({ v: style.paddingTop, h: style.paddingLeft, grow: style.flexGrow }).toEqual({ v: '6px', h: '8px', grow: '1' });
   });
 
   it('pads the result card 10 px', () => {
