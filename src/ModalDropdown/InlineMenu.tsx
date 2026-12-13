@@ -73,6 +73,8 @@ const BORDER_RADIUS = 8;
 const BORDER_WIDTH = 1;
 const MENU_PADDING = 4;
 
+const CLOSED_FRAME_STYLE = { display: 'none' } as const;
+
 const styles = StyleSheet.create({
   /** Native (in-tree) popover — anchored absolutely just under the trigger. */
   popover: {
@@ -198,11 +200,12 @@ export const InlineMenu = <T extends string | number>({
       return [
         buildPortalPopoverStyle(rect ?? { top: 0, left: 0, width: 0, bottom: 0 }, menuMinWidth, viewportWidth, placement),
         themed,
+        isOpen ? null : CLOSED_FRAME_STYLE,
       ];
     }
     // Native: in-tree absolute popover under the trigger (stretched to the anchor, floored the same).
     return [styles.popover, { minWidth: menuMinWidth }, themed];
-  }, [colors.border, colors.surface, menuMinWidth, placement, rect]);
+  }, [colors.border, colors.surface, isOpen, menuMinWidth, placement, rect]);
 
   const scrollStyle = IS_WEB ? { maxHeight: menuScrollMaxHeight(placement.maxHeight) } : styles.scroll;
 
