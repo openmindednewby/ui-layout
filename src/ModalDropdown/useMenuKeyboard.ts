@@ -25,7 +25,7 @@
  * ahead of React's, and `stopPropagation` on the keys the open menu owns keeps the trigger from
  * re-toggling behind our back.
  */
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 
 import { Platform } from 'react-native';
@@ -100,18 +100,20 @@ function buildKeyHandler(params: MenuKeyboardParams): (event: KeyboardEvent) => 
 }
 
 export function useMenuKeyboard(params: MenuKeyboardParams): void {
-  const { containerRef, menuRef, enabled, onClose } = params;
+  const { containerRef, menuRef, enabled } = params;
+  const latest = useRef(params);
+  latest.current = params;
 
   useEffect(() => {
     if (Platform.OS !== 'web' || !enabled) return;
 
-    const onKeyDown = buildKeyHandler(params);
+    const onKeyDown = (event: KeyboardEvent): void => { buildKeyHandler(latest.current)(event); };
 
     const onMouseDown = (event: MouseEvent): void => {
       const target = event.target instanceof Node ? event.target : null;
       const insideAnchor = refContains(containerRef, target);
       const insideMenu = refContains(menuRef, target);
-      if (!insideAnchor && !insideMenu) onClose();
+      if (!insideAnchor && !insideMenu) latest.current.onClose();
     };
 
     // CAPTURE phase — see the file header: on the bubble phase React's root listener (the trigger's
@@ -124,6 +126,5 @@ export function useMenuKeyboard(params: MenuKeyboardParams): void {
       document.removeEventListener('keydown', onKeyDown, true);
       document.removeEventListener('mousedown', onMouseDown);
     };
-    // `params` is rebuilt each render; the primitive/callback members it carries are the real deps.
-  }, [containerRef, menuRef, enabled, onClose, params]);
+  }, [containerRef, menuRef, enabled]);
 }
