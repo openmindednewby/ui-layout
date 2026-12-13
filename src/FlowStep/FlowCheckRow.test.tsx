@@ -22,6 +22,15 @@ describe('FlowCheckRow', () => {
     expect({ left: style.borderLeftColor, top: style.borderTopColor, fill: style.backgroundColor }).toEqual({ left: 'rgba(200,0,0,1.00)', top: 'rgba(2,2,2,1.00)', fill: 'rgb(1, 1, 1)' });
   });
 
+  it('with an onPress and side, pressing the reason or the meta below the head calls it each time', () => {
+    const onPress = jest.fn();
+    render(<FlowCheckRow side colors={COLORS} meta="2 hits" reason="Waits for you" status={<span />} testID="row" title="AML" onPress={onPress} />);
+
+    [screen.getByTestId('row-reason'), screen.getByTestId('row-meta')].forEach((part) => fireEvent.click(part));
+
+    expect(onPress).toHaveBeenCalledTimes(2);
+  });
+
   it('with an onPress, pressing the head calls it', () => {
     const onPress = jest.fn();
     render(<FlowCheckRow colors={COLORS} status={<span />} testID="row" title="Address" onPress={onPress} />);

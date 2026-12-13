@@ -52,22 +52,19 @@ export interface FlowCheckRowProps {
   accessibilityHint?: string;
 }
 
-/** One flow chart row: status edge, a head button with only the name and pills, a wrapping reason and meta, and the actions in their own row, or at the right of the same line when `inline` and they fit. */
+/** One flow chart row: status edge, a text column (name, pills, reason, side meta) that is one button with `onPress`, a wrapping reason and meta, and the actions in their own row, or at the right of the same line when `inline` and they fit. */
 export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, actions, waiting = false, inline = false, side = false, onPress, accessibilityHint }: FlowCheckRowProps): React.ReactElement => {
   const head = <><Text style={[styles.title, { color: colors.text }]}>{title}</Text>{status}</>;
-  const headBox = onPress === undefined
-    ? <View style={styles.head} testID={`${testID}-head`}>{head}</View>
-    : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={[styles.head, styles.headHit]} testID={`${testID}-head`} onPress={onPress}>{head}</Pressable>;
+  const headBox = <View style={onPress === undefined ? styles.head : [styles.head, styles.headHit]} testID={`${testID}-head`}>{head}</View>;
   const metaText = meta === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-meta`}>{meta}</Text>;
+  const mainParts = <>{headBox}{reason === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}{side ? metaText : null}</>;
   const actionStyle = side ? styles.sideActions : inline ? styles.inlineActions : null;
   const fill = waiting && colors.tint !== undefined ? colors.tint : colors.surface;
   return (
     <View style={[styles.row, side ? styles.sideRow : null, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border, borderLeftColor: colors.edge }]} testID={testID}>
-      <View style={styles.main} testID={`${testID}-main`}>
-        {headBox}
-        {reason === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}
-        {side ? metaText : null}
-      </View>
+      {onPress === undefined
+        ? <View style={styles.main} testID={`${testID}-main`}>{mainParts}</View>
+        : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={styles.main} testID={`${testID}-main`} onPress={onPress}>{mainParts}</Pressable>}
       {side ? null : metaText}
       {actions === undefined ? null : <View style={[styles.actions, actionStyle]} testID={`${testID}-actions`}>{actions}</View>}
     </View>
