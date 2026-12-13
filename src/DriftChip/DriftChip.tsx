@@ -45,7 +45,7 @@ export const DriftChip = ({ label, badge = null, accessibilityLabel, accessibili
   const isSmall = size === 'sm';
   return (
     <View accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessible style={[styles.chip, isSmall ? styles.chipSm : null, { backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }]} testID={testID}>
-      <Text numberOfLines={1} testID={`${testID}-label`} style={[styles.label, isSmall ? styles.labelSm : null, { color: theme.colors.text }]}>{label}</Text>
+      <Text testID={`${testID}-label`} style={[styles.label, isSmall ? styles.labelSm : null, { color: theme.colors.text }]}>{label}</Text>
       {hasBadge ? <Text style={[styles.badge, isSmall ? styles.badgeSm : null, driftBadgePaint(theme)]} testID={`${testID}-badge`}>{badge}</Text> : null}
     </View>
   );
