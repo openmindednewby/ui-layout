@@ -104,6 +104,7 @@ const styles = StyleSheet.create({
     columnGap: FOOTER_GAP,
     rowGap: FOOTER_GAP,
   },
+  footerInline: { justifyContent: 'flex-start' },
   footerStack: {
     marginTop: FOOTER_MARGIN,
     flexDirection: 'column-reverse',
@@ -115,13 +116,16 @@ const styles = StyleSheet.create({
 interface ModalFooterProps {
   children: React.ReactNode;
   testID: string;
+  look?: ModalLook;
 }
 
-const ModalFooter = ({ children, testID }: ModalFooterProps): React.ReactElement => {
+const ModalFooter = ({ children, testID, look }: ModalFooterProps): React.ReactElement => {
   const { width } = useWindowDimensions();
-  const style = isModalFooterStacked(width) ? styles.footerStack : styles.footerRow;
+  const inline = look?.footerInline === true;
+  const base = !inline && isModalFooterStacked(width) ? styles.footerStack : styles.footerRow;
+  const gap = look?.footerGap === undefined ? undefined : { columnGap: look.footerGap, rowGap: look.footerGap };
   return (
-    <View style={style} testID={testID}>
+    <View style={[base, inline ? styles.footerInline : undefined, gap]} testID={testID}>
       {children}
     </View>
   );
@@ -239,7 +243,7 @@ export const Modal = ({
 
           <ScrollView>{children}</ScrollView>
 
-          {footer !== undefined ? <ModalFooter testID={`${testID}-footer`}>{footer}</ModalFooter> : null}
+          {footer !== undefined ? <ModalFooter look={look} testID={`${testID}-footer`}>{footer}</ModalFooter> : null}
         </Animated.View>
         <TouchableOpacity
           accessible

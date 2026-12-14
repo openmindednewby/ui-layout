@@ -6,4 +6,8 @@ export interface ModalLook {
   /** Max width in px; overrides the `size` preset, the dialog still shrinks to a narrow viewport. */
   maxWidth?: number;
   titleSize?: ModalTitleSize;
+  /** Footer buttons stay in one start-aligned, wrapping row at every width instead of stacking on a phone. */
+  footerInline?: boolean;
+  /** Gap between footer buttons in px. */
+  footerGap?: number;
 }

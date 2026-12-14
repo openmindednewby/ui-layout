@@ -82,6 +82,7 @@ export { fullPageContentWidth, FULL_PAGE_MAX_WIDTH, FULL_PAGE_SIDE_SPACE } from 
 
 export { ConfirmDialog } from './Modal/ConfirmDialog';
 export type { ConfirmDialogProps } from './Modal/ConfirmDialog';
+export type { ConfirmDialogLook } from './Modal/ConfirmDialogLook';
 export { ConfirmDialogFocus } from './Modal/ConfirmDialogFocus';
 
 export { FormDialog } from './FormDialog/FormDialog';
@@ -247,7 +248,7 @@ export type { AlertBandColors, AlertBandProps } from './AlertBand/AlertBand';
 export { LabelValueLine } from './LabelValueLine/LabelValueLine';
 export type { LabelValueLineProps } from './LabelValueLine/LabelValueLine';
 export { KeyValueRows } from './LabelValueLine/KeyValueRows';
-export type { KeyValueRow, KeyValueRowsProps } from './LabelValueLine/KeyValueRows';
+export type { KeyValueAlign, KeyValueRow, KeyValueRowsProps } from './LabelValueLine/KeyValueRows';
 export { SectionCard } from './SectionCard/SectionCard';
 export type { SectionCardProps } from './SectionCard/SectionCard';
 export { CardLookContext } from './SectionCard/CardLook';
