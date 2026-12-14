@@ -46,4 +46,21 @@ describe('SummaryDisclosure', () => {
     expect(onOpenChange).toHaveBeenCalledWith(true);
     expect(screen.queryByTestId('body')).toBeNull();
   });
+
+  it('when compact, puts the summary and the toggle in one head row', () => {
+    render(<SummaryDisclosure compact showAllLabel="Open" showFewerLabel="Close" summary={<span data-testid="line">line</span>} testID="k" toggleHint="Toggles"><span>body</span></SummaryDisclosure>);
+
+    const head = screen.getByTestId('k-head');
+
+    expect(head.contains(screen.getByTestId('line'))).toBe(true);
+    expect(head.contains(screen.getByTestId('k-toggle'))).toBe(true);
+  });
+
+  it('when not compact, renders no head row', () => {
+    renderDisclosure(false);
+
+    const head = screen.queryByTestId('d-head');
+
+    expect(head).toBeNull();
+  });
 });

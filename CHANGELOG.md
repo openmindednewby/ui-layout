@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.140.0
+
+- `SummaryDisclosure` opt-in `compact`: the summary and the Open toggle sit on one row (`${testID}-head`), for one-line folds. Default unchanged. Showcase story `SummaryDisclosureCompact.showcase.tsx`.
+
 ## 1.132.0
 
 - `AttemptStrip` opt-in `selectedRingColor`: the selected card's ring takes this colour instead of the theme's info ring; the info fill stays. Default unchanged.
