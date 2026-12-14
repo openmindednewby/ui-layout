@@ -12,6 +12,10 @@ export interface ConfirmDialogLook {
   top?: number;
   /** Dialog border width in px, in the theme border colour. */
   borderWidth?: number;
+  /** Space between the title and the body in px. */
+  headerGap?: number;
+  /** Button border width in px per button variant. */
+  buttonBorderWidthByVariant?: Readonly<Record<string, number>>;
   /** Horizontal padding of both buttons in px. */
   buttonPaddingX?: number;
   /** Minimum width of both buttons in px; 0 lets the label set the width. */

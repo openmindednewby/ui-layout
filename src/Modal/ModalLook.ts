@@ -14,4 +14,6 @@ export interface ModalLook {
   top?: number;
   /** Border width in px, drawn in the theme border colour. */
   borderWidth?: number;
+  /** Space between the header and the body in px. */
+  headerGap?: number;
 }
