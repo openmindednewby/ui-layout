@@ -244,7 +244,7 @@ export type { FlowCheckRowColors, FlowCheckRowProps } from './FlowStep/FlowCheck
 export { FlowResultCard } from './FlowStep/FlowResultCard';
 export type { FlowResultCardColors, FlowResultCardProps } from './FlowStep/FlowResultCard';
 export { AlertBand, alertBandColorsOf } from './AlertBand/AlertBand';
-export type { AlertBandColors, AlertBandProps } from './AlertBand/AlertBand';
+export type { AlertBandColors, AlertBandLook, AlertBandProps } from './AlertBand/AlertBand';
 export { LabelValueLine } from './LabelValueLine/LabelValueLine';
 export type { LabelValueLineProps } from './LabelValueLine/LabelValueLine';
 export { KeyValueRows } from './LabelValueLine/KeyValueRows';
