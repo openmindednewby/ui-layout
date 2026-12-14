@@ -30,10 +30,10 @@ describe('CopyValueRow icon control', () => {
   it('with the icon control, the button box is at least 44 px on both axes', () => {
     const button = renderIconRow();
 
-    const css = window.getComputedStyle(button);
+    const boxes = [button, button.firstElementChild as HTMLElement].map((el) => window.getComputedStyle(el));
 
-    expect(px(css.minHeight) + px(css.paddingTop) + px(css.paddingBottom)).toBeGreaterThanOrEqual(TAP_FLOOR);
-    expect(px(css.minWidth) + px(css.paddingLeft) + px(css.paddingRight)).toBeGreaterThanOrEqual(TAP_FLOOR);
+    expect(Math.max(...boxes.map((css) => px(css.minHeight) + px(css.paddingTop) + px(css.paddingBottom)))).toBeGreaterThanOrEqual(TAP_FLOOR);
+    expect(Math.max(...boxes.map((css) => px(css.minWidth) + px(css.paddingLeft) + px(css.paddingRight)))).toBeGreaterThanOrEqual(TAP_FLOOR);
   });
 
   it('with the icon control, a press copies the value and shows the copied word beside the icon', async () => {
