@@ -4,17 +4,8 @@ import type { RefObject } from 'react';
 import { Platform } from 'react-native';
 import type { View } from 'react-native';
 
-import { popOpenTrap, pushOpenTrap } from './focusTrapStack';
+import { FOCUSABLE_SELECTOR, popOpenTrap, pushOpenTrap } from './focusTrapStack';
 import type { OpenTrapEntry } from './focusTrapStack';
-
-const FOCUSABLE_SELECTOR = [
-  'a[href]',
-  'button:not([disabled])',
-  'input:not([disabled])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
-  '[tabindex]:not([tabindex="-1"])',
-].join(', ');
 
 type ReturnTimer = ReturnType<typeof setTimeout> | undefined;
 
