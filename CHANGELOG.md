@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.142.0
+
+- `ModalLook` opt-ins `top` (anchor the dialog that far from the viewport top instead of centring) and `borderWidth` (theme border colour); `ConfirmDialogLook` passes them through and adds `buttonPaddingX` / `buttonMinWidth` for both buttons (needs `@dloizides/ui-buttons` >= 1.36.0 for the button look); `KeyValueRows` opt-in `lineHeight`. Defaults unchanged. Story `ConfirmDialogAnchorShowcase` (FIN-P1 round 4).
+
 ## 1.140.0
 
 - `SummaryDisclosure` opt-in `compact`: the summary and the Open toggle sit on one row (`${testID}-head`), for one-line folds. Default unchanged. Showcase story `SummaryDisclosureCompact.showcase.tsx`.

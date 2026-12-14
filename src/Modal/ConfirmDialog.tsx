@@ -92,12 +92,14 @@ export const ConfirmDialog = ({
     [ConfirmDialogFocus.None]: testID,
   };
 
+  const buttonLook = look === undefined ? undefined : { paddingX: look.buttonPaddingX, minWidth: look.buttonMinWidth };
   const cancelButton = (
       <Button
         accessibilityHint={t(LAYOUT_I18N.cancelHint)}
         accessibilityLabel={resolvedCancel}
         disabled={busy}
         label={resolvedCancel}
+        look={buttonLook}
         testID={cancelTestID}
         variant="secondary"
         onPress={onCancel}
@@ -109,13 +111,14 @@ export const ConfirmDialog = ({
         accessibilityLabel={resolvedConfirm}
         label={resolvedConfirm}
         loading={busy}
+        look={buttonLook}
         testID={confirmTestID}
         variant={destructive ? 'danger' : 'primary'}
         onPress={onConfirm}
       />
   );
   const footer = look?.confirmFirst === true ? <>{confirmButton}{cancelButton}</> : <>{cancelButton}{confirmButton}</>;
-  const modalLook = look === undefined ? undefined : { maxWidth: look.maxWidth, footerInline: look.inlineButtons, footerGap: look.buttonGap };
+  const modalLook = look === undefined ? undefined : { maxWidth: look.maxWidth, footerInline: look.inlineButtons, footerGap: look.buttonGap, top: look.top, borderWidth: look.borderWidth };
 
   return (
     <Modal

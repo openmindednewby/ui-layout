@@ -10,4 +10,8 @@ export interface ModalLook {
   footerInline?: boolean;
   /** Gap between footer buttons in px. */
   footerGap?: number;
+  /** Distance from the viewport top in px; the dialog anchors there instead of centring. */
+  top?: number;
+  /** Border width in px, drawn in the theme border colour. */
+  borderWidth?: number;
 }
