@@ -19,6 +19,7 @@ import { Button } from '@dloizides/ui-buttons';
 import { useUi } from '@dloizides/ui-feedback';
 
 import { ConfirmDialogFocus } from './ConfirmDialogFocus';
+import type { ConfirmDialogLook } from './ConfirmDialogLook';
 import { Modal } from './Modal';
 import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
 
@@ -36,12 +37,14 @@ export interface ConfirmDialogProps {
   visible: boolean;
   /** Header title, e.g. "Remove attendee?". */
   title: string;
-  /** Body copy, e.g. "This can't be undone." */
-  message: string;
+  /** Body copy, e.g. "This can't be undone."; omitted renders no message line. */
+  message?: string;
   /** Confirm button label. Defaults to the host's `common.confirm` translation. */
   confirmLabel?: string;
   /** Cancel button label. Defaults to the host's `common.cancel` translation. */
   cancelLabel?: string;
+  /** Opt-in width, button order and button row; omitted keeps today's dialog. */
+  look?: ConfirmDialogLook;
   /** Red `danger` Confirm for an irreversible action. Default `false` (blue `primary`). */
   destructive?: boolean;
   /** Extra content between the message and the buttons, e.g. a reason field. Wrapped in `${testID}-slot`. */
@@ -69,6 +72,7 @@ export const ConfirmDialog = ({
   confirmLabel,
   cancelLabel,
   destructive = false,
+  look,
   children,
   onConfirm,
   onCancel,
@@ -88,10 +92,7 @@ export const ConfirmDialog = ({
     [ConfirmDialogFocus.None]: testID,
   };
 
-  const footer = (
-    <>
-      {/* Cancel FIRST — the web focus trap focuses the first focusable child, so the SAFE action is
-          the default, never a destructive Confirm. It is also visually first (Confirm trails right). */}
+  const cancelButton = (
       <Button
         accessibilityHint={t(LAYOUT_I18N.cancelHint)}
         accessibilityLabel={resolvedCancel}
@@ -101,6 +102,8 @@ export const ConfirmDialog = ({
         variant="secondary"
         onPress={onCancel}
       />
+  );
+  const confirmButton = (
       <Button
         accessibilityHint={t(LAYOUT_I18N.confirmHint)}
         accessibilityLabel={resolvedConfirm}
@@ -110,13 +113,15 @@ export const ConfirmDialog = ({
         variant={destructive ? 'danger' : 'primary'}
         onPress={onConfirm}
       />
-    </>
   );
+  const footer = look?.confirmFirst === true ? <>{confirmButton}{cancelButton}</> : <>{cancelButton}{confirmButton}</>;
+  const modalLook = look === undefined ? undefined : { maxWidth: look.maxWidth, footerInline: look.inlineButtons, footerGap: look.buttonGap };
 
   return (
     <Modal
       footer={footer}
       initialFocusTestID={focusTestID[initialFocus]}
+      look={modalLook}
       showClose={false}
       size="sm"
       testID={testID}
@@ -124,10 +129,12 @@ export const ConfirmDialog = ({
       visible={visible}
       onClose={onCancel}
     >
-      <Text style={[styles.message, { color: theme.colors.text }]} testID={`${testID}-message`}>
-        {message}
-      </Text>
-      {children !== undefined && children !== null ? <View style={styles.slot} testID={`${testID}-slot`}>{children}</View> : null}
+      {message === undefined ? null : (
+        <Text style={[styles.message, { color: theme.colors.text }]} testID={`${testID}-message`}>
+          {message}
+        </Text>
+      )}
+      {children !== undefined && children !== null ? <View style={message === undefined ? undefined : styles.slot} testID={`${testID}-slot`}>{children}</View> : null}
     </Modal>
   );
 };
