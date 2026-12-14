@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { CONTROL_GAP_PX, CONTROL_HEIGHT_PX, CONTROL_ROW_PADDING_PX, CONTROL_ROW_PADDING_X_PX } from '@dloizides/design-tokens';
 
@@ -53,6 +53,12 @@ export interface FlowCheckRowProps {
 }
 
 /** One flow chart row: status edge, a text column (name, pills, reason, side meta) that is one button with `onPress`, a wrapping reason and meta, and the actions in their own row, or at the right of the same line when `inline` and they fit. */
+type RowBoxProps = { rowStyle: StyleProp<ViewStyle>; testID: string; onPress?: () => void; children: React.ReactNode };
+
+const RowBox = ({ rowStyle, testID, onPress, children }: RowBoxProps): React.ReactElement => (onPress === undefined
+  ? <View style={rowStyle} testID={testID}>{children}</View>
+  : <Pressable accessible={false} focusable={false} style={rowStyle} testID={testID} onPress={onPress}>{children}</Pressable>);
+
 export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, actions, waiting = false, inline = false, side = false, onPress, accessibilityHint }: FlowCheckRowProps): React.ReactElement => {
   const head = <><Text style={[styles.title, { color: colors.text }]}>{title}</Text>{status}</>;
   const headBox = <View style={onPress === undefined ? styles.head : [styles.head, styles.headHit]} testID={`${testID}-head`}>{head}</View>;
@@ -60,13 +66,14 @@ export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, acti
   const mainParts = <>{headBox}{reason === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}{side ? metaText : null}</>;
   const actionStyle = side ? styles.sideActions : inline ? styles.inlineActions : null;
   const fill = waiting && colors.tint !== undefined ? colors.tint : colors.surface;
+  const rowStyle = [styles.row, side ? styles.sideRow : null, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border, borderLeftColor: colors.edge }];
   return (
-    <View style={[styles.row, side ? styles.sideRow : null, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border, borderLeftColor: colors.edge }]} testID={testID}>
+    <RowBox rowStyle={rowStyle} testID={testID} onPress={onPress}>
       {onPress === undefined
         ? <View style={styles.main} testID={`${testID}-main`}>{mainParts}</View>
         : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={styles.main} testID={`${testID}-main`} onPress={onPress}>{mainParts}</Pressable>}
       {side ? null : metaText}
       {actions === undefined ? null : <View style={[styles.actions, actionStyle]} testID={`${testID}-actions`}>{actions}</View>}
-    </View>
+    </RowBox>
   );
 };
