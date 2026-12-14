@@ -226,7 +226,7 @@ export const Modal = ({
           testID={testID}
         >
           {hasHeader ? (
-            <View style={styles.headerRow}>
+            <View style={look?.headerGap === undefined ? styles.headerRow : [styles.headerRow, { marginBottom: look.headerGap }]} testID={testID === undefined ? undefined : `${testID}-header`}>
               <View style={styles.titleWrap}>
                 {title !== undefined ? <Heading style={look?.titleSize === 'lg' ? styles.titleLg : undefined}>{title}</Heading> : null}
               </View>
