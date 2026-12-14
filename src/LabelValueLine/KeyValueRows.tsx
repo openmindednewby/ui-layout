@@ -23,6 +23,8 @@ export interface KeyValueRowsProps {
   rowGap?: number;
   /** `right` right-aligns each value in the width left after the label. Default `left`. */
   valueAlign?: KeyValueAlign;
+  /** Line height of label and value in px; omitted keeps the font's own. */
+  lineHeight?: number;
 }
 
 const styles = StyleSheet.create({
@@ -34,16 +36,17 @@ const styles = StyleSheet.create({
 });
 
 /** Labelled values in two aligned columns, one row per fact; each row is `${testID}-${key}`, its value `${testID}-${key}-value`. */
-export const KeyValueRows = ({ rows, testID, labelWidth = DEFAULT_LABEL_WIDTH, rowGap, valueAlign = 'left' }: KeyValueRowsProps): React.ReactElement => {
+export const KeyValueRows = ({ rows, testID, labelWidth = DEFAULT_LABEL_WIDTH, rowGap, valueAlign = 'left', lineHeight }: KeyValueRowsProps): React.ReactElement => {
   const { theme } = useUi();
   const rowStyle = rowGap === undefined ? styles.row : [styles.row, styles.rowTight];
-  const valueStyle = [styles.value, valueAlign === 'right' ? styles.valueRight : undefined, { color: theme.colors.text }];
+  const lead = lineHeight === undefined ? undefined : { lineHeight };
+  const valueStyle = [styles.value, valueAlign === 'right' ? styles.valueRight : undefined, lead, { color: theme.colors.text }];
   const rowId = (key: string): string | undefined => (testID === undefined ? undefined : `${testID}-${key}`);
   return (
     <View style={rowGap === undefined ? undefined : { rowGap }} testID={testID}>
       {rows.map((row) => (
         <View key={row.key} style={rowStyle} testID={rowId(row.key)}>
-          <Text style={[styles.label, { color: theme.colors.textSecondary, width: labelWidth }]}>{row.label}</Text>
+          <Text style={[styles.label, lead, { color: theme.colors.textSecondary, width: labelWidth }]}>{row.label}</Text>
           <Text style={valueStyle} testID={testID === undefined ? undefined : `${testID}-${row.key}-value`}>{row.value}</Text>
         </View>
       ))}

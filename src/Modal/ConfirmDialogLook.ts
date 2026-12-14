@@ -8,4 +8,12 @@ export interface ConfirmDialogLook {
   inlineButtons?: boolean;
   /** Gap between buttons in px. */
   buttonGap?: number;
+  /** Distance from the viewport top in px; the dialog anchors there instead of centring. */
+  top?: number;
+  /** Dialog border width in px, in the theme border colour. */
+  borderWidth?: number;
+  /** Horizontal padding of both buttons in px. */
+  buttonPaddingX?: number;
+  /** Minimum width of both buttons in px; 0 lets the label set the width. */
+  buttonMinWidth?: number;
 }

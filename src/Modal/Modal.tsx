@@ -195,9 +195,14 @@ export const Modal = ({
   const closeLabel = t(LAYOUT_I18N.dialogClose);
 
   const dialogStyle = useMemo(
-    () => [styles.dialog, { backgroundColor: theme.colors.surface, maxWidth: look?.maxWidth ?? SIZE_MAX_WIDTH[size] }],
-    [theme.colors.surface, size, look?.maxWidth],
+    () => [
+      styles.dialog,
+      { backgroundColor: theme.colors.surface, maxWidth: look?.maxWidth ?? SIZE_MAX_WIDTH[size] },
+      look?.borderWidth === undefined ? undefined : { borderWidth: look.borderWidth, borderColor: theme.colors.border },
+    ],
+    [theme.colors.surface, theme.colors.border, size, look?.maxWidth, look?.borderWidth],
   );
+  const overlayStyle = look?.top === undefined ? styles.overlay : [styles.overlay, { justifyContent: 'flex-start' as const, paddingTop: look.top }];
 
   const hasHeader = title !== undefined || showClose;
   const focusesDialog = initialFocusTestID === testID;
@@ -206,7 +211,7 @@ export const Modal = ({
 
   return (
     <RNModal transparent visible={mounted} onRequestClose={hardwareBackClose}>
-      <View style={styles.overlay}>
+      <View style={overlayStyle}>
         {/* Animated scrim layer — fades independently, behind the tap-catcher and the panel. */}
         <Animated.View
           style={[StyleSheet.absoluteFill, styles.scrim, { opacity: backdrop.style.opacity }]}
