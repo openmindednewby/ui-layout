@@ -4,6 +4,9 @@ import type { RefObject } from 'react';
 import { Platform } from 'react-native';
 import type { View } from 'react-native';
 
+import { popOpenTrap, pushOpenTrap } from './focusTrapStack';
+import type { OpenTrapEntry } from './focusTrapStack';
+
 const FOCUSABLE_SELECTOR = [
   'a[href]',
   'button:not([disabled])',
@@ -123,10 +126,7 @@ function useTrapLife(returnFocusID: string | undefined): RefObject<TrapLife> {
   return life;
 }
 
-/**
- * Traps web focus in the container, focusing `initialFocusTestID` (else an autoFocus child, else the first focusable) on open.
- * On close, when focus is in the dialog or lost, returns it to the opener, or to the element with nativeID `returnFocusID` if a redraw detached the opener.
- */
+/** Traps web focus in the container, focuses `initialFocusTestID` on open and returns focus to the opener on close. */
 export function useFocusTrap(
   containerRef: RefObject<View | null>,
   enabled: boolean,
@@ -142,6 +142,7 @@ export function useFocusTrap(
     clearTimeout(box.timer);
 
     let domNode: HTMLElement | null = null;
+    let entry: OpenTrapEntry | undefined;
     let frame = 0;
     let attempts = 0;
     const listener = (e: KeyboardEvent): void => {
@@ -159,6 +160,8 @@ export function useFocusTrap(
       domNode = node;
       const previous = savePreviousFocus();
       previousFocusRef.current = previous !== null && node.contains(previous) ? null : previous;
+      entry = { node, focusInitial: () => focusInitial(node, initialFocusTestID) };
+      pushOpenTrap(entry);
       queueMicrotask(() => focusInitial(node, initialFocusTestID));
       node.addEventListener('keydown', listener);
     };
@@ -169,6 +172,7 @@ export function useFocusTrap(
       domNode?.removeEventListener('keydown', listener);
       const saved = previousFocusRef.current;
       previousFocusRef.current = null;
+      if (entry !== undefined && popOpenTrap(entry)) return;
       box.timer = restoreFocus({ trapNode: domNode, saved, returnFocusID: box.returnFocusID, unmounted: box.unmounted });
     };
   }, [containerRef, enabled, initialFocusTestID, life]);
