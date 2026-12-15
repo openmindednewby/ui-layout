@@ -10,7 +10,7 @@ import type { StepCirclePaint } from './stepCircle';
 import { StepTabsPill } from './StepTabsPill';
 import { stuckTransitionOf } from './stuckTransition';
 import { useActiveStepScroll } from './useActiveStepScroll';
-import type { StepTabsLook } from './StepTabsLook';
+import type { StepTabsLook, StepTabsLookText } from './StepTabsLook';
 
 const CIRCLE = 44;
 const BADGE = 18;
@@ -30,6 +30,10 @@ const styles = StyleSheet.create({
   active: { fontWeight: '700' },
   bar: { alignSelf: 'stretch', height: BAR },
 });
+
+const labelWeightOf = (text: StepTabsLookText | undefined): { fontWeight: StepTabsLookText['labelWeight'] } | null => (text?.labelWeight === undefined ? null : { fontWeight: text.labelWeight });
+
+const captionTextOf = (text: StepTabsLookText | undefined, labelColor: string): { color: string; fontSize?: number; opacity?: number } => (text?.captionColor === undefined ? { color: labelColor, fontSize: text?.captionSize } : { color: text.captionColor, fontSize: text.captionSize, opacity: 1 });
 
 export interface StepTabColors {
   fill: string;
@@ -64,6 +68,7 @@ export interface StepTabsProps {
 }
 
 interface StepProps {
+  text?: StepTabsLookText;
   tab: StepTab;
   active: boolean;
   compact: boolean;
@@ -74,14 +79,14 @@ interface StepProps {
   onLayout?: (event: LayoutChangeEvent) => void;
 }
 
-const Step = ({ tab, active, compact, paint, activeRingColor, labelColor, onChange, onLayout }: StepProps): React.ReactElement => (
+const Step = ({ tab, active, compact, paint, activeRingColor, labelColor, text, onChange, onLayout }: StepProps): React.ReactElement => (
   <Pressable accessibilityHint={tab.accessibilityHint} accessibilityLabel={tab.accessibilityLabel} accessibilityRole="tab" {...tabSelectedProps(active)} style={styles.step} testID={tab.testID} onLayout={onLayout} onPress={() => onChange(tab.key)}>
     <View style={[styles.circle, paint]} testID={`${tab.testID}-circle`}>
       {stepIconOf(tab, labelColor)}
       {tab.badge === undefined ? null : <View style={[styles.badge, { backgroundColor: tab.colors.badgeFill, borderColor: tab.colors.badgeRing }]} testID={`${tab.testID}-badge`}>{tab.badge}</View>}
     </View>
-    {compact ? null : <Text style={[styles.label, active ? styles.active : null, { color: labelColor }]} testID={`${tab.testID}-label`}>{tab.label}</Text>}
-    {compact || tab.caption === undefined ? null : <Text numberOfLines={1} style={[styles.caption, { color: labelColor }]} testID={`${tab.testID}-caption`}>{tab.caption}</Text>}
+    {compact ? null : <Text style={[styles.label, active ? styles.active : null, labelWeightOf(text), { color: labelColor }]} testID={`${tab.testID}-label`}>{tab.label}</Text>}
+    {compact || tab.caption === undefined ? null : <Text numberOfLines={1} style={[styles.caption, captionTextOf(text, labelColor)]} testID={`${tab.testID}-caption`}>{tab.caption}</Text>}
     {compact && active ? <View style={[styles.bar, { backgroundColor: activeRingColor }]} testID={`${tab.testID}-bar`} /> : null}
   </Pressable>
 );
@@ -93,7 +98,7 @@ export const StepTabs = ({ tabs, activeKey, activeRingColor, labelColor, compact
   const motion = stuckTransitionOf(compact, useReducedMotion());
   const steps = tabs.map((tab) => pill
     ? <StepTabsPill key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} labelColor={labelColor} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />
-    : <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} paint={stepCirclePaintOf({ tab, active: tab.key === activeKey, activeRingColor, look })} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />);
+    : <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} paint={stepCirclePaintOf({ tab, active: tab.key === activeKey, activeRingColor, look })} text={look?.text} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />);
   const row = <ScrollView ref={scroll.ref} horizontal accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" contentContainerStyle={styles.chips} showsHorizontalScrollIndicator={false} testID={testID}>{steps}</ScrollView>;
   return <StepTabsSurround look={look} motion={motion} stuck={compact} testID={testID}>{row}</StepTabsSurround>;
 };
