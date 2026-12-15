@@ -26,6 +26,13 @@ export interface StepTabsLookColors {
   shadow: string;
 }
 
+/** Opt-in text treatment: one weight for every label, caption size and colour. */
+export interface StepTabsLookText {
+  labelWeight?: '400' | '500' | '600' | '700';
+  captionSize?: number;
+  captionColor?: string;
+}
+
 export interface StepTabsLook {
   surface: StepTabsSurface;
   marker: StepTabsMarker;
@@ -34,6 +41,7 @@ export interface StepTabsLook {
   chip?: StepTabsChip;
   footer?: React.ReactNode;
   trailing?: React.ReactNode;
+  text?: StepTabsLookText;
 }
 
 interface SurroundProps {
