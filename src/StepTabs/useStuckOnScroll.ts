@@ -20,7 +20,7 @@ interface StuckState {
 
 const REST_STATE: StuckState = { stuck: false, reserve: 0 };
 
-/** Whether a sticky header is stuck (lets go `release` px above its place); `reserve` is the height the stuck strip lost, kept as space below it so the page never shifts. */
+/** Whether a sticky header is stuck (lets go `release` px, or its own rest height if larger, above its place); `reserve` is the height the stuck strip lost, kept as space below it so the page never shifts. */
 export function useStuckOnScroll(release: number = DEFAULT_RELEASE, unmeasuredTop: number = Number.POSITIVE_INFINITY): StuckOnScroll {
   const top = useRef(unmeasuredTop);
   const heights = useRef({ rest: 0, stuck: 0 });
@@ -43,7 +43,7 @@ export function useStuckOnScroll(release: number = DEFAULT_RELEASE, unmeasuredTo
     if (Date.now() < settleUntil.current) return;
     const offset = event.nativeEvent.contentOffset.y;
     const was = current.current.stuck;
-    const stuck = was ? offset > Math.max(top.current - release, 0) : offset > top.current;
+    const stuck = was ? offset > Math.max(top.current - Math.max(release, heights.current.rest), 0) : offset > top.current;
     if (stuck === was) return;
     settleUntil.current = Date.now() + STUCK_TRANSITION_MS;
     show({ stuck, reserve: stuck ? lostHeight() : 0 });
