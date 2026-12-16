@@ -18,9 +18,9 @@ export interface FlowColumnsShowcaseProps {
 export const FlowColumnsShowcase = ({ theme }: FlowColumnsShowcaseProps): React.ReactElement => {
   const colors = { surface: theme.colors.surface, border: theme.colors.border, strong: theme.colors.text, text: theme.colors.text, muted: theme.colors.textSecondary, line: theme.colors.textSecondary };
   const columns = [
-    { key: 'in', weight: 1.3, nodes: [{ key: 'a', title: 'Document', detail: 'Passed, 2 runs', edge: theme.colors.text }, { key: 'b', title: 'Screening', detail: 'Needs review' }] },
-    { key: 'rule', nodes: [{ key: 'r', caption: 'Rule', title: 'Any check needs review', look: FlowNodeLook.Box }] },
-    { key: 'out', nodes: [{ key: 'o', caption: 'Result now', title: 'Awaiting review', look: FlowNodeLook.Strong }, { key: 'n', caption: 'Next', title: 'A person decides', look: FlowNodeLook.Dashed }] },
+    { key: 'in', weight: 1.3, nodes: [{ key: 'a', title: 'First input', detail: 'Done, 2 runs', edge: theme.colors.text }, { key: 'b', title: 'Second input', detail: 'Waits' }] },
+    { key: 'rule', nodes: [{ key: 'r', caption: 'Rule', title: 'Any input waits', look: FlowNodeLook.Box }] },
+    { key: 'out', nodes: [{ key: 'o', caption: 'Result now', title: 'On hold', look: FlowNodeLook.Strong }, { key: 'n', caption: 'Next', title: 'Someone decides', look: FlowNodeLook.Dashed }] },
   ];
   return (
     <View>

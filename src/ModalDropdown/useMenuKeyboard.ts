@@ -36,6 +36,7 @@ export interface MenuKeyboardParams {
   /** The popover node (portalled on web); clicks inside it are NOT "outside". */
   menuRef?: RefObject<View | null>;
   enabled: boolean;
+  closesOnOutsidePress?: boolean;
   itemCount: number;
   onHighlightChange: (next: (prev: number) => number) => void;
   onSelectHighlighted: () => void;
@@ -100,7 +101,7 @@ function buildKeyHandler(params: MenuKeyboardParams): (event: KeyboardEvent) => 
 }
 
 export function useMenuKeyboard(params: MenuKeyboardParams): void {
-  const { containerRef, menuRef, enabled } = params;
+  const { containerRef, menuRef, enabled, closesOnOutsidePress = true } = params;
   const latest = useRef(params);
   latest.current = params;
 
@@ -120,11 +121,11 @@ export function useMenuKeyboard(params: MenuKeyboardParams): void {
     // Enter → onPress) ran first, closed the menu, and unmounted this listener mid-flight, so Enter
     // never selected. Capture puts the open menu's keys ahead of it.
     document.addEventListener('keydown', onKeyDown, true);
-    document.addEventListener('mousedown', onMouseDown);
+    if (closesOnOutsidePress) document.addEventListener('mousedown', onMouseDown);
 
     return () => {
       document.removeEventListener('keydown', onKeyDown, true);
       document.removeEventListener('mousedown', onMouseDown);
     };
-  }, [containerRef, menuRef, enabled]);
+  }, [closesOnOutsidePress, containerRef, menuRef, enabled]);
 }

@@ -22,6 +22,15 @@ describe('StepTabsSurround slots', () => {
     expect({ summary: footer?.contains(screen.getByTestId('summary')), copy: footer?.contains(screen.getByTestId('copy')), inCard: screen.getByTestId('steps-surround').contains(footer) }).toEqual({ summary: true, copy: true, inCard: true });
   });
 
+  it('with a footer text longer than the row, lets the text shrink and keeps the trailing part whole', () => {
+    renderTabs(false);
+
+    const start = window.getComputedStyle(screen.getByTestId('summary').parentElement as HTMLElement);
+    const trailing = screen.getByTestId('steps-footer').lastElementChild;
+
+    expect({ shrink: start.flexShrink, min: start.minWidth, last: trailing === screen.getByTestId('copy') }).toEqual({ shrink: '1', min: '0px', last: true });
+  });
+
   it('when stuck, drops the footer and keeps the trailing part at the end of the strip inside the card', () => {
     renderTabs(true);
 

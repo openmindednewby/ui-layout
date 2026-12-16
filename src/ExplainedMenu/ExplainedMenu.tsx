@@ -6,6 +6,7 @@ import { useUi } from '@dloizides/ui-feedback';
 
 import { useMenuKeyboard } from '../ModalDropdown/useMenuKeyboard';
 import { ExplainedMenuRow } from './ExplainedMenuRow';
+import { useCloseOnOutsidePress } from './useCloseOnOutsidePress';
 import { useMenuFocus } from './useMenuFocus';
 
 import type { ExplainedMenuItem } from './ExplainedMenuItem';
@@ -30,12 +31,13 @@ export const ExplainedMenu = <TKey extends string>({ items, label, testID, ink, 
   const menuRef = useRef<View>(null);
   const entries = useRef<Array<View | null>>([]);
   const [highlighted, setHighlighted] = useState(0);
-  const opener = useMenuFocus(menuRef, entries, highlighted);
+  useMenuFocus(menuRef, entries, highlighted);
+  useCloseOnOutsidePress(menuRef, onClose);
   const pickHighlighted = (): void => {
     const item = items[highlighted];
     if (item !== undefined && !item.isOff) onPick(item.key);
   };
-  useMenuKeyboard({ containerRef: opener, enabled: true, itemCount: items.length, menuRef, onClose, onHighlightChange: setHighlighted, onSelectHighlighted: pickHighlighted });
+  useMenuKeyboard({ closesOnOutsidePress: false, containerRef: menuRef, enabled: true, itemCount: items.length, menuRef, onClose, onHighlightChange: setHighlighted, onSelectHighlighted: pickHighlighted });
   const keys = {
     onKeyDown: (event: { key: string; preventDefault: () => void }): void => {
       if (event.key === 'Tab') onClose();

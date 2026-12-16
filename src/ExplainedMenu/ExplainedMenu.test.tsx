@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { ExplainedMenu } from './ExplainedMenu';
 
@@ -21,18 +21,29 @@ const Opened = ({ onPick }: { onPick: (key: string) => void }) => {
   );
 };
 
-function openMenu(): { opener: HTMLElement; onPick: jest.Mock } {
+function openMenu(focused = true): { opener: HTMLElement; onPick: jest.Mock } {
   const onPick = jest.fn();
   render(<Opened onPick={onPick} />);
   const opener = screen.getByText('open');
-  opener.focus();
+  if (focused) opener.focus();
   fireEvent.click(opener);
   return { opener, onPick };
+}
+
+function pressWithMouse(target: HTMLElement): void {
+  fireEvent.mouseDown(target);
+  fireEvent.mouseUp(target);
+  fireEvent.click(target);
+  act(() => { jest.runOnlyPendingTimers(); });
 }
 
 function press(...keys: string[]): void {
   keys.forEach((key) => fireEvent.keyDown(document.activeElement ?? document.body, { key }));
 }
+
+afterEach(() => {
+  jest.useRealTimers();
+});
 
 describe('ExplainedMenu', () => {
   it('on open, is named and puts focus on the first entry, described by its text', () => {
@@ -90,19 +101,20 @@ describe('ExplainedMenu', () => {
     expect([screen.queryByRole('menu'), document.activeElement === opener]).toEqual([null, true]);
   });
 
-  it('with the opener pressed again, stays closed', () => {
-    const { opener } = openMenu();
+  it.each([['has focus', true], ['never took focus, as in Safari', false]])('with an opener that %s pressed again, closes and stays closed', (_name, focused) => {
+    jest.useFakeTimers();
+    const { opener } = openMenu(focused);
 
-    fireEvent.mouseDown(opener);
-    fireEvent.click(opener);
+    pressWithMouse(opener);
 
     expect(screen.queryByRole('menu')).toBeNull();
   });
 
   it('with a press outside, closes', () => {
+    jest.useFakeTimers();
     openMenu();
 
-    fireEvent.mouseDown(screen.getByText('other'));
+    pressWithMouse(screen.getByText('other'));
 
     expect(screen.queryByRole('menu')).toBeNull();
   });
