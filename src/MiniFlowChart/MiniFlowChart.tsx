@@ -24,7 +24,7 @@ export interface MiniFlowChartProps {
   textColor?: string;
   large?: boolean;
   framed?: boolean;
-  /** With framed: bars on their own `fill` with a 3 px edge, and no dash before the result. */
+  /** With framed: bars on their own `fill` with a 3 px edge, and no dash before the result; a result with a `fill` takes it, with its border and text in its own colour. */
   tinted?: boolean;
   testID?: string;
 }
@@ -69,6 +69,18 @@ const Bar = ({ step, outline, textColor, large, framed, tinted }: BarProps): Rea
   </View>
 );
 
+interface ResultLook {
+  box: StyleProp<ViewStyle>;
+  ink: string;
+}
+
+function resultLookOf(result: MiniFlowStep, outline: string, tinted: boolean): ResultLook {
+  if (!tinted) return { box: { borderColor: result.changed ? outline : result.color }, ink: result.color };
+  if (result.fill === undefined) return { box: [styles.resultTinted, { borderColor: outline }], ink: outline };
+  const changed = result.changed ? [styles.barTintedChanged, { outlineColor: outline }] : null;
+  return { box: [styles.resultTinted, { backgroundColor: result.fill, borderColor: result.color }, changed], ink: result.color };
+}
+
 const MINI_FLOW_TEST_ID = 'mini-flow-chart';
 
 /** A shrunk decision chart: state bars feeding a result box, the changed bar or result outlined. */
@@ -76,13 +88,14 @@ export const MiniFlowChart = ({ steps, result, accessibilityLabel, accessibility
   const { colors } = useUi().theme;
   const edge = outline ?? colors.text;
   const ink = textColor ?? colors.textSecondary;
+  const look = resultLookOf(result, edge, tinted);
   const { a11yProps, hintNode } = useA11y({ label: accessibilityLabel, hint: accessibilityHint, testID: testID ?? MINI_FLOW_TEST_ID });
   return (
     <View {...a11yProps} accessible style={[styles.chart, framed ? [styles.frame, { backgroundColor: colors.surface, borderColor: colors.border }] : null]} testID={testID}>
       <View style={styles.bars}>{steps.map((step) => <Bar key={step.key} framed={framed} large={large} outline={edge} step={step} textColor={ink} tinted={tinted} />)}</View>
       {tinted ? null : <View style={[styles.link, { backgroundColor: edge }]} />}
-      <View {...changedMark(result.changed)} style={[styles.result, tinted ? styles.resultTinted : null, { borderColor: result.changed || tinted ? edge : result.color }]}>
-        <Text style={[large ? styles.labelLarge : styles.label, framed ? styles.resultFramed : null, { color: tinted ? edge : result.color }]}>{result.label}</Text>
+      <View {...changedMark(result.changed)} style={[styles.result, look.box]}>
+        <Text style={[large ? styles.labelLarge : styles.label, framed ? styles.resultFramed : null, { color: look.ink }]}>{result.label}</Text>
       </View>
       {hintNode}
     </View>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.147.0
+
+- `MiniFlowChart` `tinted`: a `result` with a `fill` draws its box on that fill with the border and text in its own `color`; a changed one gets an outline. Without a `fill` nothing changes. Story `HistoryLook.showcase.tsx`.
+
 ## 1.146.0
 
 - `FormDialog` opt-in `initialFocusTestID` (web): the control focused on open, or the first control inside that element; default and unknown ids still focus the first field.

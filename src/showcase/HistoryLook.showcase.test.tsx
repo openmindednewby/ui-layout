@@ -38,6 +38,32 @@ describe('MiniFlowChart tinted', () => {
   });
 });
 
+describe('MiniFlowChart tinted result', () => {
+  it('with a fill on the result, draws its box on the fill with the border and text in its own colour', () => {
+    render(<MiniFlowChart framed tinted accessibilityLabel="Chart" outline={RING} result={{ ...RESULT, color: 'rgb(30, 30, 30)', fill: FILL }} steps={[STEP]} />);
+
+    const box = getComputedStyle(parentOf('Outcome'));
+
+    expect({ ground: box.backgroundColor, edge: box.borderTopColor, ink: getComputedStyle(screen.getByText('Outcome')).color }).toEqual({ ground: FILL, edge: 'rgba(30,30,30,1.00)', ink: 'rgb(30, 30, 30)' });
+  });
+
+  it('with a changed result on a fill, marks the change with an outline around its own border', () => {
+    render(<MiniFlowChart framed tinted accessibilityLabel="Chart" outline={RING} result={{ ...RESULT, fill: FILL, changed: true }} steps={[STEP]} />);
+
+    const box = getComputedStyle(parentOf('Outcome'));
+
+    expect({ edge: box.borderTopColor, outline: box.outlineWidth }).toEqual({ edge: 'rgba(30,30,30,1.00)', outline: '1px' });
+  });
+
+  it('without a fill on the result, keeps the outline colour for its border and text', () => {
+    render(<MiniFlowChart framed tinted accessibilityLabel="Chart" outline={RING} result={RESULT} steps={[STEP]} />);
+
+    const edge = getComputedStyle(parentOf('Outcome')).borderTopColor;
+
+    expect(edge).toBe(RING_CSS);
+  });
+});
+
 describe('DecisionBars tint', () => {
   it('with a fill and an ink, draws the bar on the fill with its text in the ink', () => {
     render(<DecisionBars accessibilityHint="h" accessibilityLabel="l" bars={[{ key: 'id', label: 'ID', word: 'passed', color: 'green', fill: FILL, ink: RING }]} resultCaption="r" resultValue="v" testID="d" />);

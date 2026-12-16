@@ -33,7 +33,7 @@ const Parts = ({ theme, tinted }: { theme: UiTheme; tinted: boolean }): React.Re
     { key: 'b', label: 'second', color: warn?.['500'] ?? line, fill: warn?.['100'], changed: true },
   ];
   const bars = steps.map((step) => ({ ...step, word: 'state', fill: tinted ? step.fill : undefined }));
-  const result = { key: 'result', label: 'result', color: theme.colors.text, changed: false };
+  const result = { key: 'result', label: 'result', color: warn?.['700'] ?? theme.colors.text, fill: warn?.['100'], changed: false };
   return (
     <View style={{ gap: GAP }}>
       <UnderlineTabs accessibilityLabel="showcase.tabs" activeKey="events" tabs={TABS} variant={tinted ? TabsVariant.UnderlineLight : TabsVariant.Underline} onChange={noop} />
