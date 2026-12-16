@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.148.0
+
+- `FlowColumns`: a flow read in columns (inputs, rule, result) with arrows between them, side by side when `wide`, else stacked. Nodes by `FlowNodeLook` (step with a coloured edge, box, strong, dashed). Story `FlowColumns.showcase.tsx`.
+
 ## 1.147.0
 
 - `MiniFlowChart` `tinted`: a `result` with a `fill` draws its box on that fill with the border and text in its own `color`; a changed one gets an outline. Without a `fill` nothing changes. Story `HistoryLook.showcase.tsx`.

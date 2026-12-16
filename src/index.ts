@@ -238,6 +238,9 @@ export { resolveListDetailPanes } from './ListDetailLayout/resolveListDetailPane
 export type { ListDetailVisibility } from './ListDetailLayout/resolveListDetailPanes';
 export { FlowStep } from './FlowStep/FlowStep';
 export type { FlowStepColors, FlowStepProps } from './FlowStep/FlowStep';
+export { FlowColumns } from './FlowColumns/FlowColumns';
+export type { FlowColumn, FlowColumnNode, FlowColumnsColors, FlowColumnsProps } from './FlowColumns/FlowColumns';
+export { FlowNodeLook } from './FlowColumns/FlowNodeLook';
 export { FlowChart } from './FlowStep/FlowChart';
 export type { FlowChartColors, FlowChartProps } from './FlowStep/FlowChart';
 export { FlowCheckRow } from './FlowStep/FlowCheckRow';
