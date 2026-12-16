@@ -28,4 +28,12 @@ describe('KeyValueRows look', () => {
 
     expect(style).toEqual({ right: false, pad: '2px' });
   });
+
+  it('with a value longer than its row and no break points, lets the value shrink and wrap inside the row', () => {
+    render(<KeyValueRows rows={[{ key: 'a', label: 'A', value: '0'.repeat(42) }]} testID="kv" />);
+
+    const value = getComputedStyle(screen.getByTestId('kv-a-value'));
+
+    expect({ shrink: value.flexShrink, min: value.minWidth, wrap: screen.getByTestId('kv-a-value').style.overflowWrap }).toEqual({ shrink: '1', min: '0px', wrap: 'anywhere' });
+  });
 });
