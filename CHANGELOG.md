@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `KeyValueRows`: a value with no break points (an address, a hash) wraps inside its row instead of running past the card. Values that fit are unchanged. Story `KeyValueRowsLongValue.showcase.tsx`.
+
 ## 1.142.0
 
 - `ModalLook` opt-ins `top` (anchor the dialog that far from the viewport top instead of centring) and `borderWidth` (theme border colour); `ConfirmDialogLook` passes them through and adds `buttonPaddingX` / `buttonMinWidth` for both buttons (needs `@dloizides/ui-buttons` >= 1.36.0 for the button look); `KeyValueRows` opt-in `lineHeight`. Defaults unchanged. Story `ConfirmDialogAnchorShowcase` (FIN-P1 round 4).
