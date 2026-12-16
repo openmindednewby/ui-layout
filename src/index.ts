@@ -93,6 +93,8 @@ export type { AccordionProps } from './Accordion/Accordion';
 export { AccordionItem } from './Accordion/AccordionItem';
 export type { AccordionItemProps } from './Accordion/AccordionItem';
 export type { AccordionVariant } from './Accordion/AccordionVariant';
+export { FoldCard } from './FoldCard/FoldCard';
+export type { FoldBarColors, FoldCardProps } from './FoldCard/FoldCard';
 
 export { TruncatedText } from './TruncatedText/TruncatedText';
 export type { TruncatedTextProps } from './TruncatedText/TruncatedText';

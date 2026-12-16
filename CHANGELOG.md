@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `FoldCard`: a card whose whole header folds its body, controlled or not, with an opt-in solid `bar` header and a slot at the right. Story `FoldCard.showcase.tsx`.
+
 ## 1.148.0
 
 - `FlowColumns`: a flow read in columns (inputs, rule, result) with arrows between them, side by side when `wide`, else stacked. Nodes by `FlowNodeLook` (step with a coloured edge, box, strong, dashed). Story `FlowColumns.showcase.tsx`.
