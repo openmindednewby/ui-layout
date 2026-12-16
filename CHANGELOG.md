@@ -3,6 +3,8 @@
 ## 1.149.0
 
 - `FoldCard`: a card whose whole header folds its body, controlled or not, with an opt-in solid `bar` header and a slot at the right. Story `FoldCard.showcase.tsx`.
+- `StepTrack`: named steps in one wrapping line, a mark and a spoken text per `StepTrackState` (done, current, todo, failed, cancelled), `aria-current` on the current one, a `bar` slot under them; `stepTrackPercent` gives the share done. Story `StepTrack.showcase.tsx`.
+- `ExplainedMenu`: an in-page menu with an explanation per entry: arrow keys, Home, End, Escape, focus on the first entry and back to what opened it; an entry that is off stays and says why. Story `ExplainedMenu.showcase.tsx`.
 
 ## 1.148.0
 
