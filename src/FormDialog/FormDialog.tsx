@@ -21,6 +21,8 @@ export interface FormDialogProps {
   size?: ModalSize;
   /** Opt-in width and title size, passed to the Modal. */
   look?: ModalLook;
+  /** Web: the control focused on open (or the first control inside it); default the first field. */
+  initialFocusTestID?: string;
   testID?: string;
 }
 
@@ -37,6 +39,7 @@ export const FormDialog = ({
   onCancel,
   size = 'md',
   look,
+  initialFocusTestID,
   testID = LAYOUT_TEST_IDS.formDialog,
 }: FormDialogProps): React.ReactElement => {
   const { t } = useUi();
@@ -59,7 +62,7 @@ export const FormDialog = ({
 
   return (
     <Modal footer={footer} look={look} size={size} testID={`${testID}-dialog`} title={title} visible={visible} onClose={onCancel}>
-      <WebFormBody visible={visible} onSubmit={submit}>
+      <WebFormBody initialFocusTestID={initialFocusTestID} visible={visible} onSubmit={submit}>
         {children}
       </WebFormBody>
     </Modal>
