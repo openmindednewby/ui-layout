@@ -4,6 +4,7 @@ import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { useIsWideViewport } from '../hooks/useIsWideViewport';
 import { ChipOverflow } from './ChipOverflow';
+import { activeInkOf } from './SectionActiveBox';
 import { SectionChips } from './SectionChips';
 import { SectionDensity } from './SectionDensity';
 import { SectionIndex, SECTION_INDEX_WIDTH } from './SectionIndex';
@@ -11,6 +12,7 @@ import { resolveSticky, type StickyIndexConfig } from './scrollSpy';
 import { sectionAnchorId, SECTION_INDEX_BREAKPOINT } from './sectionKeys';
 import { useSectionSelection } from './useSectionSelection';
 
+import type { SectionActiveColor } from './SectionActiveBox';
 import type { SectionFold, SectionIndexEntry } from './types';
 
 const COMFORTABLE_GAP = 12;
@@ -50,7 +52,7 @@ export interface SectionIndexLayoutProps {
   stickyIndex?: boolean | StickyIndexConfig;
   chipOverflow?: ChipOverflow;
   indexWidth?: number;
-  activeColor?: string;
+  activeColor?: SectionActiveColor;
   testID?: string;
 }
 
@@ -83,7 +85,7 @@ export const SectionIndexLayout = ({
     return (
       <View style={gap} testID={testID}>
         <SectionChips
-          activeColor={activeColor}
+          activeColor={activeInkOf(activeColor)}
           activeKey={activeKey}
           dense={dense}
           pill={density === SectionDensity.DensePill}

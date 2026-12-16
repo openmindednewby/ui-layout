@@ -154,6 +154,7 @@ export { SectionIndexLayout } from './SectionIndexLayout/SectionIndexLayout';
 export type { SectionIndexLayoutProps } from './SectionIndexLayout/SectionIndexLayout';
 export { SectionIndex } from './SectionIndexLayout/SectionIndex';
 export type { SectionIndexProps } from './SectionIndexLayout/SectionIndex';
+export type { SectionActiveBox, SectionActiveColor } from './SectionIndexLayout/SectionActiveBox';
 export { SECTION_INDEX_WIDTH } from './SectionIndexLayout/SectionIndex';
 export { SectionChips } from './SectionIndexLayout/SectionChips';
 export type { SectionChipsProps } from './SectionIndexLayout/SectionChips';
