@@ -29,7 +29,9 @@ const styles = StyleSheet.create({
   compactLabel: { fontSize: COMPACT_FONT, fontWeight: '600' },
   compactPill: { alignItems: 'center', borderRadius: PILL, borderWidth: 1, flexDirection: 'row', gap: GAP, height: COMPACT_PILL_HEIGHT, justifyContent: 'center', paddingHorizontal: COMPACT_PAD_H },
   count: { borderRadius: PILL, fontSize: COUNT_FONT, fontWeight: '700', minWidth: COUNT_MIN, paddingHorizontal: COUNT_PAD, textAlign: 'center' },
+  labelLight: { fontSize: 13, fontWeight: '400' },
   label: { fontSize: FONT_SIZE, fontWeight: '600' },
+  tabLight: { borderBottomWidth: 2 },
   tab: { alignItems: 'center', borderBottomWidth: UNDERLINE, flexDirection: 'row', gap: GAP, justifyContent: 'center', minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX, paddingHorizontal: PAD_H },
 });
 
@@ -60,14 +62,14 @@ const TabPressable = ({ tab, selected, onChange, style, children }: TabPressable
   </Pressable>
 );
 
-/** One tab of the underline strip: the selected tab carries the underline colour. */
-export const UnderlineTabItem = ({ underline, activeText, ...item }: TabItemProps & { underline: string | undefined }): React.ReactElement => {
+/** One tab of the underline strip: the selected tab carries the underline colour; `light` = 13 px regular, 2 px line. */
+export const UnderlineTabItem = ({ underline, activeText, light = false, ...item }: TabItemProps & { underline: string | undefined; light?: boolean }): React.ReactElement => {
   const { theme } = useUi();
   const selectedInk = activeText ?? theme.colors.text;
   return (
-    <TabPressable {...item} style={[styles.tab, { borderBottomColor: item.selected ? underline : 'transparent' }]}>
+    <TabPressable {...item} style={[styles.tab, light ? styles.tabLight : null, { borderBottomColor: item.selected ? underline : 'transparent' }]}>
       {item.tab.icon ?? null}
-      <Text style={[styles.label, { color: item.selected ? selectedInk : theme.colors.textSecondary }]}>{item.tab.label}</Text>
+      <Text style={[styles.label, light ? styles.labelLight : null, { color: item.selected ? selectedInk : theme.colors.textSecondary }]}>{item.tab.label}</Text>
       {item.tab.count === undefined ? null : <Text style={[styles.count, { backgroundColor: theme.colors.border, color: theme.colors.text }]}>{String(item.tab.count)}</Text>}
     </TabPressable>
   );

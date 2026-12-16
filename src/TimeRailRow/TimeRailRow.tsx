@@ -10,6 +10,7 @@ export interface TimeRailRowProps {
   children: React.ReactNode;
   aside?: React.ReactNode;
   stacked?: boolean;
+  timeWidth?: number;
   testID?: string;
 }
 
@@ -21,11 +22,11 @@ const styles = StyleSheet.create({
 });
 
 /** Molecule: a list entry laid out as a time column, a rail marker, the body slot and an optional aside (below the body when stacked). */
-export const TimeRailRow = ({ time, rail, children, aside, stacked = false, testID }: TimeRailRowProps): React.ReactElement => {
+export const TimeRailRow = ({ time, rail, children, aside, stacked = false, timeWidth, testID }: TimeRailRowProps): React.ReactElement => {
   const { colors } = useUi().theme;
   return (
     <View style={styles.row} testID={testID}>
-      <Text style={[styles.time, { color: colors.textSecondary }]} testID={testID === undefined ? undefined : `${testID}-time`}>{time}</Text>
+      <Text style={[styles.time, { color: colors.textSecondary }, timeWidth === undefined ? null : { width: timeWidth }]} testID={testID === undefined ? undefined : `${testID}-time`}>{time}</Text>
       <View>{rail}</View>
       <View style={styles.body}>
         {children}

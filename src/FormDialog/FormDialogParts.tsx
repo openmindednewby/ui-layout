@@ -5,22 +5,33 @@ import { Platform } from 'react-native';
 import { Button } from '@dloizides/ui-buttons';
 
 const FIELD_SELECTOR = 'input:not([disabled]), textarea:not([disabled]), select:not([disabled])';
+const CONTROL_SELECTOR = `${FIELD_SELECTOR}, button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])`;
 const FORM_STYLE = { display: 'contents' } as const;
+
+function controlOf(form: HTMLElement, testID: string): HTMLElement | null {
+  const target = Array.from(form.querySelectorAll<HTMLElement>('[data-testid]')).find((node) => node.dataset.testid === testID);
+  if (target === undefined) return null;
+  return target.matches(CONTROL_SELECTOR) ? target : target.querySelector<HTMLElement>(CONTROL_SELECTOR);
+}
 
 interface WebFormBodyProps {
   children: React.ReactNode;
   visible: boolean;
+  initialFocusTestID?: string;
   onSubmit: () => void;
 }
 
-/** On web, a native form: Enter in a single-line field submits it and the first field gets focus. */
-export const WebFormBody = ({ children, visible, onSubmit }: WebFormBodyProps): React.ReactElement => {
+/** On web, a native form: Enter submits it, and the named control or else the first field gets focus. */
+export const WebFormBody = ({ children, visible, initialFocusTestID, onSubmit }: WebFormBodyProps): React.ReactElement => {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     if (Platform.OS !== 'web' || !visible) return;
-    formRef.current?.querySelector<HTMLElement>(FIELD_SELECTOR)?.focus();
-  }, [visible]);
+    const form = formRef.current;
+    if (form === null) return;
+    const named = initialFocusTestID === undefined ? null : controlOf(form, initialFocusTestID);
+    (named ?? form.querySelector<HTMLElement>(FIELD_SELECTOR))?.focus();
+  }, [visible, initialFocusTestID]);
 
   const handleSubmit = useCallback(
     (event: React.FormEvent<HTMLFormElement>) => {

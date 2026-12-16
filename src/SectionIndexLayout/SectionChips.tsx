@@ -8,12 +8,14 @@ import { MIN_TARGET_PX } from '../constants';
 
 import { ChipOverflow } from './ChipOverflow';
 
+import type { SectionChipsLook } from './SectionChipsLook';
 import type { SectionIndexEntry } from './types';
 
 const DENSE_PILL_PX = 38;
 const DENSE_INSET = (MIN_TARGET_PX - DENSE_PILL_PX) / 2;
 const DENSE_ROW_GAP = 1;
 const SMALL_PILL_PX = 32;
+const FILLED_PADDING = 9;
 
 const styles = StyleSheet.create({
   root: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
@@ -27,6 +29,7 @@ const styles = StyleSheet.create({
   densePill: { minHeight: DENSE_PILL_PX, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 999, borderWidth: 1 },
   denseLabel: { fontSize: 13 },
   smallPill: { minHeight: SMALL_PILL_PX },
+  filled: { paddingHorizontal: FILLED_PADDING },
   smallLabel: { fontSize: 12 },
 });
 
@@ -54,11 +57,12 @@ export interface SectionChipsProps {
   pill?: boolean;
   small?: boolean;
   activeTextColor?: string;
+  look?: SectionChipsLook;
   onSelect: (key: string) => void;
   testID: string;
 }
 
-export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overflow = ChipOverflow.Wrap, activeColor, dense = false, pill = false, small = false, activeTextColor, onSelect, testID }: SectionChipsProps): React.ReactElement => {
+export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overflow = ChipOverflow.Wrap, activeColor, dense = false, pill = false, small = false, activeTextColor, look, onSelect, testID }: SectionChipsProps): React.ReactElement => {
   const { theme } = useUi();
   const { colors } = theme;
   const fill = activeColor ?? colors.text;
@@ -67,7 +71,9 @@ export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overfl
     <View accessibilityRole="tablist" accessibilityLabel={groupLabel} style={[scroll ? styles.scrollRow : styles.root, dense && (pill ? styles.pillRow : styles.denseRow)]} testID={`${testID}-chips`}>
       {sections.map((entry) => {
         const active = entry.key === activeKey;
-        const paint = { borderColor: colors.border, backgroundColor: active ? fill : colors.background };
+        const ground = active ? fill : (look?.restFill ?? colors.background);
+        const edge = look === undefined ? colors.border : ((active ? look.activeRing : undefined) ?? ground);
+        const paint = [{ borderColor: edge, backgroundColor: ground }, look === undefined ? null : styles.filled];
         const label = <Text style={[styles.label, dense && styles.denseLabel, small && styles.smallLabel, { color: activeInk(active, dense, colors, activeTextColor) }]}>{entry.title}</Text>;
         return (
           <Pressable
@@ -76,11 +82,11 @@ export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overfl
             accessibilityRole="tab"
             accessibilityLabel={entry.title}
             accessibilityHint={itemHint}
-            style={dense && pill ? styles.denseHit : [styles.chip, dense && styles.denseChip, paint]}
+            style={dense && pill ? styles.denseHit : [styles.chip, dense && styles.denseChip, ...paint]}
             testID={`${testID}-chip-${entry.key}`}
             onPress={() => onSelect(entry.key)}
           >
-            {dense && pill ? <View style={[styles.densePill, small && styles.smallPill, paint]} testID={`${testID}-pill-${entry.key}`}>{label}</View> : label}
+            {dense && pill ? <View style={[styles.densePill, small && styles.smallPill, ...paint]} testID={`${testID}-pill-${entry.key}`}>{label}</View> : label}
           </Pressable>
         );
       })}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.146.0
+
+- `FormDialog` opt-in `initialFocusTestID` (web): the control focused on open, or the first control inside that element; default and unknown ids still focus the first field.
+- `SectionChips` opt-in `look` (`restFill`, `activeRing`), `MiniFlowChart` opt-in `tinted` with a `fill` per step, `DecisionBars` opt-in `fill` / `ink` per bar and `stacked`, `TimeRailRow` opt-in `timeWidth`, `StickyRowViewer` opt-in `gap`, `TabsVariant.UnderlineLight`. Defaults unchanged. Story `HistoryLook.showcase.tsx`.
+
 ## Unreleased
 
 - `KeyValueRows`: a value with no break points (an address, a hash) wraps inside its row instead of running past the card. Values that fit are unchanged. Story `KeyValueRowsLongValue.showcase.tsx`.
