@@ -19,10 +19,12 @@ const LABEL_SIZE = 12;
 const BAR = 2;
 const CAPTION_SIZE = 10;
 const CAPTION_OPACITY = 0.7;
+const CAPTION_GAP = 6;
 
 const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexGrow: 1, justifyContent: 'space-between' },
   step: { alignItems: 'center', flexBasis: 'auto', flexGrow: 1, flexShrink: 0, gap: 4, minHeight: CIRCLE, minWidth: CIRCLE, paddingVertical: 2 },
+  spaced: { paddingHorizontal: CAPTION_GAP },
   circle: { alignItems: 'center', borderRadius: CIRCLE / 2, borderWidth: 2, height: CIRCLE, justifyContent: 'center', width: CIRCLE },
   badge: { alignItems: 'center', borderRadius: BADGE / 2, borderWidth: 2, bottom: BADGE_OFFSET, height: BADGE, justifyContent: 'center', position: 'absolute', right: BADGE_OFFSET, width: BADGE },
   label: { flexShrink: 0, fontSize: LABEL_SIZE, textAlign: 'center' },
@@ -80,7 +82,7 @@ interface StepProps {
 }
 
 const Step = ({ tab, active, compact, paint, activeRingColor, labelColor, text, onChange, onLayout }: StepProps): React.ReactElement => (
-  <Pressable accessibilityHint={tab.accessibilityHint} accessibilityLabel={tab.accessibilityLabel} accessibilityRole="tab" {...tabSelectedProps(active)} style={styles.step} testID={tab.testID} onLayout={onLayout} onPress={() => onChange(tab.key)}>
+  <Pressable accessibilityHint={tab.accessibilityHint} accessibilityLabel={tab.accessibilityLabel} accessibilityRole="tab" {...tabSelectedProps(active)} style={compact ? styles.step : [styles.step, styles.spaced]} testID={tab.testID} onLayout={onLayout} onPress={() => onChange(tab.key)}>
     <View style={[styles.circle, paint]} testID={`${tab.testID}-circle`}>
       {stepIconOf(tab, labelColor)}
       {tab.badge === undefined ? null : <View style={[styles.badge, { backgroundColor: tab.colors.badgeFill, borderColor: tab.colors.badgeRing }]} testID={`${tab.testID}-badge`}>{tab.badge}</View>}

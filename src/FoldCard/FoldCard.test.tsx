@@ -35,12 +35,20 @@ describe('FoldCard', () => {
     expect([expandedOf('c'), onOpenChange.mock.calls]).toEqual(['true', [[false]]]);
   });
 
-  it('with bar colours, paints the card and the title in them', () => {
+  it('with bar colours, paints the header and the title in them', () => {
     render(<FoldCard bar={{ background: 'rgb(1, 2, 3)', ink: 'rgb(250, 251, 252)' }} hint="Folds" testID="c" title="Card">body</FoldCard>);
 
-    const colours = [getComputedStyle(screen.getByTestId('c')).backgroundColor, getComputedStyle(screen.getByText('Card')).color];
+    const colours = [getComputedStyle(screen.getByTestId('c-fold')).backgroundColor, getComputedStyle(screen.getByText('Card')).color];
 
     expect(colours).toEqual(['rgb(1, 2, 3)', 'rgb(250, 251, 252)']);
+  });
+
+  it('with bar colours, keeps them off the card, so they never show at the corners of the body', () => {
+    render(<FoldCard bar={{ background: 'rgb(1, 2, 3)', ink: 'rgb(250, 251, 252)' }} hint="Folds" testID="c" title="Card">body</FoldCard>);
+
+    const behindBody = getComputedStyle(screen.getByTestId('c')).backgroundColor;
+
+    expect(behindBody).toBe('rgba(0, 0, 0, 0)');
   });
 
   it('with a label, names the header by it and not by the title', () => {

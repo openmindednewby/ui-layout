@@ -7,6 +7,8 @@
 - `ExplainedMenu`: an in-page menu with an explanation per entry: arrow keys, Home, End, Escape, focus on the first entry and back to what opened it; an entry that is off stays and says why. Story `ExplainedMenu.showcase.tsx`.
 - `SectionIndexLayout` / `SectionIndex`: `activeColor` also takes `{ chip, fill, ink, hover? }`, which draws the current entry as a tinted box without the side bar; `chip` colours the chips on a narrow screen. A plain colour looks as before. Story `SectionIndexBox.showcase.tsx`.
 - `StepTabs` look: a long `footer` shrinks, so the `trailing` part is no longer cut off on a narrow screen.
+- `StepTabs`: captions keep a gap between them on a narrow screen, where they ran into each other; the row scrolls sideways to the rest. With room to spare nothing moves.
+- `AccordionItem`: opt-in `headerStyle`.
 
 ## 1.148.0
 

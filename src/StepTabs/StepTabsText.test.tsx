@@ -14,6 +14,16 @@ const renderWith = (look: StepTabsLook): void => {
   render(<StepTabs accessibilityHint="steps.hint" accessibilityLabel="Steps" activeKey="one" activeRingColor="rgb(0, 0, 255)" compact={false} labelColor="rgb(17, 17, 17)" look={look} tabs={[tabOf('one'), tabOf('two')]} testID="steps" onChange={jest.fn()} />);
 };
 
+describe('StepTabs captions', () => {
+  it('beside each other, keep a gap on both sides', () => {
+    renderWith(BASE);
+
+    const step = window.getComputedStyle(screen.getByTestId('step-two'));
+
+    expect([step.paddingLeft, step.paddingRight]).toEqual(['6px', '6px']);
+  });
+});
+
 describe('StepTabs text look', () => {
   it('with a text look, every label takes its weight and the caption its size and colour', () => {
     const look: StepTabsLook = { ...BASE, text: { labelWeight: '600', captionSize: 12, captionColor: 'rgb(71, 85, 105)' } };

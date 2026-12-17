@@ -45,13 +45,14 @@ export const FoldCard = ({ title, hint, testID, children, bar, label, right, def
   const isOpen = open ?? ownOpen;
   const id = `${testID}-fold`;
   const ink = bar?.ink ?? theme.colors.text;
-  const headTheme = useMemo(() => ({ ...theme, colors: { ...theme.colors, border: TRANSPARENT, textSecondary: ink } }), [ink, theme]);
+  const headTheme = useMemo(() => ({ ...theme, colors: { ...theme.colors, border: bar?.background ?? TRANSPARENT, textSecondary: ink } }), [bar?.background, ink, theme]);
+  const headerStyle = useMemo(() => ({ backgroundColor: bar?.background ?? TRANSPARENT }), [bar?.background]);
   const change = (ids: readonly string[]): void => {
     const next = ids.includes(id);
     setOwnOpen(next);
     onOpenChange?.(next);
   };
-  const look = bar === undefined ? [styles.card, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }] : [styles.bar, { backgroundColor: bar.background }];
+  const look = bar === undefined ? [styles.card, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }] : styles.bar;
   const body = bar === undefined ? styles.cardBody : [styles.barBody, { backgroundColor: theme.colors.background }];
   const heading = <Text accessibilityRole="header" style={[bar === undefined ? styles.cardTitle : styles.barTitle, { color: ink }]}>{title}</Text>;
   const aside = right === undefined ? undefined : <UiProvider t={t} theme={theme}>{right}</UiProvider>;
@@ -59,7 +60,7 @@ export const FoldCard = ({ title, hint, testID, children, bar, label, right, def
     <View style={look} testID={testID}>
       <UiProvider t={t} theme={headTheme}>
         <Accordion openIds={isOpen ? [id] : []} onOpenChange={change}>
-          <AccordionItem accessibilityHint={hint} accessibilityLabel={label ?? title} id={id} right={aside} testID={id} title={heading}>
+          <AccordionItem accessibilityHint={hint} accessibilityLabel={label ?? title} headerStyle={headerStyle} id={id} right={aside} testID={id} title={heading}>
             <UiProvider t={t} theme={theme}>
               <View style={body}>{children}</View>
             </UiProvider>

@@ -107,6 +107,7 @@ export interface AccordionItemProps {
   accessibilityHint?: string;
   /** Optional action beside the header, outside its press target (e.g. a copy-link icon). */
   action?: React.ReactNode;
+  headerStyle?: ViewStyle;
 }
 
 /**
@@ -122,14 +123,6 @@ interface WebKeyboardProps {
 const ACTIVATION_KEYS = ['Enter', ' ', 'Spacebar'];
 const INSTANT_DURATION_MS = 0;
 
-/*
- * The local `prefersReducedMotion` that used to sit here was a character-for-character copy of
- * the one in accordionAnimation.ts. Both now come from @dloizides/rn-web-hooks. This call site
- * uses the HOOK rather than the imperative probe: it reads the preference during render, so the
- * chevron now responds when the user flips "reduce motion" mid-session — the one-shot copy kept
- * animating until some unrelated state change happened to re-run the effect.
- */
-
 export const AccordionItem = ({
   id,
   title,
@@ -142,6 +135,7 @@ export const AccordionItem = ({
   accessibilityLabel,
   accessibilityHint,
   action,
+  headerStyle: ownHeaderStyle,
 }: AccordionItemProps): React.ReactElement => {
   const { theme, t } = useUi();
   const { colors } = theme;
@@ -201,8 +195,9 @@ export const AccordionItem = ({
       styles.header,
       ...(boxed ? [styles.boxHeader] : []),
       { opacity: disabled ? DISABLED_OPACITY : FULL_OPACITY },
+      ...(ownHeaderStyle === undefined ? [] : [ownHeaderStyle]),
     ],
-    [boxed, disabled],
+    [boxed, disabled, ownHeaderStyle],
   );
 
   const resolvedLabel =
