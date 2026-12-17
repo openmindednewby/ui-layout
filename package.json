@@ -1,6 +1,6 @@
 {
   "name": "@dloizides/ui-layout",
-  "version": "1.149.0",
+  "version": "1.150.0",
   "description": "Themable, brand-agnostic React Native (RN-web) layout primitives — Section, Heading, StatusBadge, UpgradePrompt, ModalDropdown, Modal, ConfirmDialog — sharing the @dloizides/ui-feedback UI context.",
   "keywords": [
     "react",
@@ -84,6 +84,7 @@
     "@dloizides/ui-buttons": ">=1.8.0",
     "@dloizides/ui-feedback": ">=1.1.0",
     "@dloizides/ui-icons": ">=1.2.0",
+    "@dloizides/ui-primitives": ">=1.10.0",
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
     "react-native": ">=0.74.0",
@@ -99,6 +100,7 @@
     "@dloizides/ui-buttons": "^1.36.0",
     "@dloizides/ui-feedback": "^1.2.0",
     "@dloizides/ui-icons": "^1.4.0",
+    "@dloizides/ui-primitives": "^1.10.0",
     "@react-native/babel-preset": "^0.81.6",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
