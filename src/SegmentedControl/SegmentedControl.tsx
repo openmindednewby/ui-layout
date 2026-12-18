@@ -28,7 +28,7 @@ import { useA11y } from '@dloizides/a11y';
 import { useUi } from '@dloizides/ui-feedback';
 
 import { MIN_TARGET_PX } from '../constants';
-import { labelShape, segmentLook, segmentShape, trackShape } from './segmentLook';
+import { labelShape, liftsSelected, segmentLook, segmentShape, trackShape } from './segmentLook';
 import { SegmentedVariant } from './SegmentedVariant';
 
 const TRACK_PADDING = 3;
@@ -116,7 +116,7 @@ export interface SegmentedControlProps<V extends string = string> {
   style?: StyleProp<ViewStyle>;
   /** Fill the parent width, every segment an equal share. */
   stretch?: boolean;
-  /** Raised (default) lifts the selected segment; Filled paints it with `selectedColor`; Boxed is the square-cornered frame track that tints it with `selectedColor`. */
+  /** Raised (default) lifts the selected segment; Joined is Raised with no gap; Filled paints it with `selectedColor`; Boxed is the square-cornered frame track that tints it with `selectedColor`. */
   variant?: SegmentedVariant;
   /** Fill of the selected segment in the Filled (default: theme text colour) and Boxed (default: surface) variants. */
   selectedColor?: string;
@@ -171,7 +171,7 @@ export function SegmentedControl<V extends string = string>({
             style={[
               styles.segment,
               SEGMENT_KEEP_WORD,
-              selected && variant === SegmentedVariant.Raised ? styles.segmentSelected : null,
+              selected && liftsSelected(variant) ? styles.segmentSelected : null,
               ...segmentShape(variant, stretch),
               { backgroundColor: look.fill },
             ]}

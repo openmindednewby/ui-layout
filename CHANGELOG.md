@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `SegmentedControl`: `SegmentedVariant.Joined`, the Raised look with no gap between the segments. Raised, Filled and Boxed are unchanged. Story `SegmentedJoined.showcase.tsx`.
+
 ## 1.149.0
 
 - `FoldCard`: a card whose whole header folds its body, controlled or not, with an opt-in solid `bar` header and a slot at the right. Story `FoldCard.showcase.tsx`.

@@ -19,6 +19,7 @@ const styles = StyleSheet.create({
   boxedTrack: { borderRadius: BOXED_RADIUS, padding: BOXED_PAD, gap: BOXED_GAP, flexWrap: 'wrap' },
   boxedSegment: { borderRadius: BOXED_SEGMENT_RADIUS, paddingVertical: BOXED_PAD_V, paddingHorizontal: BOXED_PAD_H, flexShrink: 0 },
   boxedLabel: { fontSize: BOXED_FONT },
+  joinedTrack: { gap: 0 },
   stretchTrack: { alignSelf: 'stretch' },
   stretchSegment: { flex: 1 },
 });
@@ -34,7 +35,7 @@ export interface SegmentLook {
   ink: string;
 }
 
-/** Fill and label colour of one segment: Raised lifts the selected one onto the surface, Filled paints it with the ink colour, Boxed tints it with `selectedColor`. */
+/** Fill and label colour of one segment: Raised and Joined lift the selected one onto the surface, Filled paints it with the ink colour, Boxed tints it with `selectedColor`. */
 export function segmentLook(variant: SegmentedVariant, selected: boolean, colors: SegmentColors, selectedColor?: string): SegmentLook {
   if (!selected) return { fill: TRANSPARENT, ink: colors.textSecondary };
   if (variant === SegmentedVariant.Filled) return { fill: selectedColor ?? colors.text, ink: colors.surface };
@@ -42,11 +43,17 @@ export function segmentLook(variant: SegmentedVariant, selected: boolean, colors
   return { fill: colors.surface, ink: colors.text };
 }
 
-/** Extra track style for the variant and stretch options. */
+/** True for the variants that lift the selected segment onto the surface with a shadow. */
+export function liftsSelected(variant: SegmentedVariant): boolean {
+  return variant === SegmentedVariant.Raised || variant === SegmentedVariant.Joined;
+}
+
+/** Extra track style for the variant and stretch options; Joined is Raised with no gap between the segments. */
 export function trackShape(variant: SegmentedVariant, stretch: boolean): ViewStyle[] {
   const shape: ViewStyle[] = [];
   if (variant === SegmentedVariant.Filled) shape.push(styles.filledTrack);
   if (variant === SegmentedVariant.Boxed) shape.push(styles.boxedTrack);
+  if (variant === SegmentedVariant.Joined) shape.push(styles.joinedTrack);
   if (stretch) shape.push(styles.stretchTrack);
   return shape;
 }
