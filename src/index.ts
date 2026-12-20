@@ -310,3 +310,5 @@ export { DecisionBars } from './DecisionBars/DecisionBars';
 export type { DecisionBar, DecisionBarsProps } from './DecisionBars/DecisionBars';
 export { StickySectionCard } from './StickySectionCard/StickySectionCard';
 export type { SectionBar, SectionLift, StickySectionCardProps } from './StickySectionCard/StickySectionCard';
+export { StatusRow } from './StatusRow/StatusRow';
+export type { StatusRowPress, StatusRowProps } from './StatusRow/StatusRow';
