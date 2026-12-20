@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `StatusRow`: one of several divided rows in a card: a title with an amount or badge at the end of its line, then meta, badge and error slots, with optional actions (at the side, or below) and an optional press that makes only the text a button. Takes focus from script. Story `StatusRow.showcase.tsx`.
 - `SegmentedControl`: `SegmentedVariant.Joined`, the Raised look with no gap between the segments. Raised, Filled and Boxed are unchanged. Story `SegmentedJoined.showcase.tsx`.
 
 ## 1.149.0
