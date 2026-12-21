@@ -7,7 +7,7 @@ export type { FilesNotesHistoryProps } from './FilesNotesHistory/FilesNotesHisto
 export { RunHistoryRow } from './FilesNotesHistory/RunHistoryRow';
 export type { RunHistoryRowProps } from './FilesNotesHistory/RunHistoryRow';
 export { FoldCard } from './FoldCard/FoldCard';
-export type { FoldBarColors, FoldCardProps } from './FoldCard/FoldCard';
+export type { FoldBarColors, FoldCardProps, FoldHeaderInset } from './FoldCard/FoldCard';
 export * from './StepTrack/stepTrackExports';
 export * from './ExplainedMenu/explainedMenuExports';
 export type { SectionActiveBox, SectionActiveColor } from './SectionIndexLayout/SectionActiveBox';

@@ -25,12 +25,19 @@ export interface FoldBarColors {
   ink: string;
 }
 
+/** Header padding in px; an axis left out keeps the default (16 at the sides, 12 above and below). */
+export interface FoldHeaderInset {
+  x?: number;
+  y?: number;
+}
+
 export interface FoldCardProps {
   title: string;
   hint: string;
   testID: string;
   children: React.ReactNode;
   bar?: FoldBarColors;
+  headerInset?: FoldHeaderInset;
   label?: string;
   right?: React.ReactNode;
   defaultOpen?: boolean;
@@ -39,14 +46,18 @@ export interface FoldCardProps {
 }
 
 /** A card whose whole header folds its body; `bar` draws the header as a solid bar in those colours. */
-export const FoldCard = ({ title, hint, testID, children, bar, label, right, defaultOpen = true, open, onOpenChange }: FoldCardProps): React.ReactElement => {
+export const FoldCard = ({ title, hint, testID, children, bar, headerInset, label, right, defaultOpen = true, open, onOpenChange }: FoldCardProps): React.ReactElement => {
   const { theme, t } = useUi();
   const [ownOpen, setOwnOpen] = useState(defaultOpen);
   const isOpen = open ?? ownOpen;
   const id = `${testID}-fold`;
   const ink = bar?.ink ?? theme.colors.text;
   const headTheme = useMemo(() => ({ ...theme, colors: { ...theme.colors, border: bar?.background ?? TRANSPARENT, textSecondary: ink } }), [bar?.background, ink, theme]);
-  const headerStyle = useMemo(() => ({ backgroundColor: bar?.background ?? TRANSPARENT }), [bar?.background]);
+  const headerStyle = useMemo(() => ({
+    backgroundColor: bar?.background ?? TRANSPARENT,
+    ...(headerInset?.x === undefined ? null : { paddingHorizontal: headerInset.x }),
+    ...(headerInset?.y === undefined ? null : { paddingVertical: headerInset.y }),
+  }), [bar?.background, headerInset?.x, headerInset?.y]);
   const change = (ids: readonly string[]): void => {
     const next = ids.includes(id);
     setOwnOpen(next);

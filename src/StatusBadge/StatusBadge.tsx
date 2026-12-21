@@ -24,7 +24,11 @@ const ICON_GAP = 4;
 const COMPACT_PADDING_H = 8;
 const COMPACT_PADDING_V = 1;
 const COMPACT_RADIUS = 999;
-const COMPACT_LINE_HEIGHT = 17;
+const TAG_PADDING_H = 8;
+const TAG_PADDING_V = 3;
+const TAG_SLIM_PADDING_V = 2;
+const TAG_RADIUS = 6;
+const SIZED_LINE_HEIGHT = 17;
 
 const styles = StyleSheet.create({
   badge: {
@@ -50,6 +54,16 @@ const styles = StyleSheet.create({
     paddingVertical: COMPACT_PADDING_V,
     borderRadius: COMPACT_RADIUS,
   },
+  badgeTag: {
+    paddingHorizontal: TAG_PADDING_H,
+    paddingVertical: TAG_PADDING_V,
+    borderRadius: TAG_RADIUS,
+  },
+  badgeTagSlim: {
+    paddingHorizontal: TAG_PADDING_H,
+    paddingVertical: TAG_SLIM_PADDING_V,
+    borderRadius: TAG_RADIUS,
+  },
   badgeWrap: {
     flexShrink: 1,
     minWidth: 0,
@@ -57,8 +71,8 @@ const styles = StyleSheet.create({
   textWrap: {
     minWidth: 0,
   },
-  textCompact: {
-    lineHeight: COMPACT_LINE_HEIGHT,
+  textSized: {
+    lineHeight: SIZED_LINE_HEIGHT,
   },
   text: {
     fontSize: DEFAULT_FONT_SIZE,
@@ -66,6 +80,13 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
 });
+
+const SIZE_BOX = {
+  [BadgeSize.Regular]: null,
+  [BadgeSize.Compact]: styles.badgeCompact,
+  [BadgeSize.Tag]: styles.badgeTag,
+  [BadgeSize.TagSlim]: styles.badgeTagSlim,
+};
 
 export interface StatusBadgeProps {
   label: string;
@@ -76,7 +97,7 @@ export interface StatusBadgeProps {
   dashed?: boolean;
   /** Shows the tone's glyph before the label when no `icon` is given. */
   toneGlyph?: boolean;
-  /** `BadgeSize.Compact` is the chip for a compact table cell. Default regular. */
+  /** `Compact` is the chip for a compact table cell, `Tag` / `TagSlim` the 6 px radius tag. Default regular. */
   size?: BadgeSize;
   /** Lets the pill shrink to its cell so a long label wraps onto more lines. */
   wrap?: boolean;
@@ -110,8 +131,8 @@ export const StatusBadge = ({
   const dynamicBadge = useMemo(() => ({ backgroundColor }), [backgroundColor]);
   const dashedColor = useMemo(() => ({ borderColor: color }), [color]);
   const dynamicText = useMemo(() => ({ color }), [color]);
-  const compact = size === BadgeSize.Compact;
-  const glyph = toneGlyph ? <Text style={[styles.text, compact && styles.textCompact, dynamicText]} testID={`${testID}-glyph`}>{TONE_GLYPH[tone]}</Text> : null;
+  const sizedText = size === BadgeSize.Regular ? null : styles.textSized;
+  const glyph = toneGlyph ? <Text style={[styles.text, sizedText, dynamicText]} testID={`${testID}-glyph`}>{TONE_GLYPH[tone]}</Text> : null;
   const shown = icon ?? glyph;
   const hasIcon = shown !== undefined && shown !== null;
 
@@ -119,11 +140,11 @@ export const StatusBadge = ({
     <View
       accessibilityHint={accessibilityHint ?? t(LAYOUT_I18N.statusBadgeHint)}
       accessibilityLabel={accessibilityLabel ?? label}
-      style={[styles.badge, compact && styles.badgeCompact, wrap && styles.badgeWrap, hasIcon && styles.badgeWithIcon, dynamicBadge, dashed && styles.badgeDashed, dashed && dashedColor]}
+      style={[styles.badge, SIZE_BOX[size], wrap && styles.badgeWrap, hasIcon && styles.badgeWithIcon, dynamicBadge, dashed && styles.badgeDashed, dashed && dashedColor]}
       testID={testID}
     >
       {hasIcon ? <View aria-hidden>{shown}</View> : null}
-      <Text style={[styles.text, compact && styles.textCompact, wrap && styles.textWrap, dynamicText]}>{label}</Text>
+      <Text style={[styles.text, sizedText, wrap && styles.textWrap, dynamicText]}>{label}</Text>
     </View>
   );
 };

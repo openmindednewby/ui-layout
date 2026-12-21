@@ -51,6 +51,30 @@ describe('FoldCard', () => {
     expect(behindBody).toBe('rgba(0, 0, 0, 0)');
   });
 
+  it('with a header inset, pads the header by it and keeps the 44 px target', () => {
+    render(<FoldCard headerInset={{ x: 12, y: 0 }} hint="Folds" testID="c" title="Card">body</FoldCard>);
+
+    const style = getComputedStyle(screen.getByTestId('c-fold'));
+
+    expect([style.paddingLeft, style.paddingTop, style.paddingBottom, style.minHeight]).toEqual(['12px', '0px', '0px', '44px']);
+  });
+
+  it('with only the vertical header inset, keeps the default 16 px at the sides', () => {
+    render(<FoldCard headerInset={{ y: 0 }} hint="Folds" testID="c" title="Card">body</FoldCard>);
+
+    const style = getComputedStyle(screen.getByTestId('c-fold'));
+
+    expect([style.paddingLeft, style.paddingTop]).toEqual(['16px', '0px']);
+  });
+
+  it('without a header inset, keeps the default 12 px by 16 px padding', () => {
+    render(<FoldCard hint="Folds" testID="c" title="Card">body</FoldCard>);
+
+    const style = getComputedStyle(screen.getByTestId('c-fold'));
+
+    expect([style.paddingLeft, style.paddingTop]).toEqual(['16px', '12px']);
+  });
+
   it('with a label, names the header by it and not by the title', () => {
     render(<FoldCard hint="Folds" label="Card, 2 of 3" testID="c" title="Card">body</FoldCard>);
 
