@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.156.0
+
+- SectionChips dense pill: the label line is 36 px so it fills the 38 px pill.
+
 ## 1.155.0
 
 - `IdChip`: `filled` also takes `{ ground }`, the same plate as `DriftChip` (6 px corner, 8x3 px padding, 12 px body-font text, no edge) on the caller's colour, with a dark label. `filled` true or omitted, copying and the 44 px tap area are unchanged. Story `ChipPlate.showcase.tsx`.

@@ -197,6 +197,14 @@ describe('SectionIndexLayout stackFrom', () => {
     expect(getComputedStyle(screen.getByTestId('section-index-pill-audit')).minHeight).toBe('38px');
   });
 
+  it('with dense pill chips, sets the label line to 36 px so it fills the 38 px pill', () => {
+    render(<SectionIndexLayout breakpoint={NARROW} density={SectionDensity.DensePill} indexHeading="On this page" itemHint="Shows the section" sections={SECTIONS} />);
+
+    const label = screen.getByTestId('section-index-pill-audit').firstElementChild;
+
+    expect(label === null ? '' : getComputedStyle(label).lineHeight).toBe('36px');
+  });
+
   it('on a wide viewport with dense density, gives every index row a 44 px hit box', () => {
     render(<SectionIndexLayout breakpoint={WIDE} density={SectionDensity.Dense} indexHeading="On this page" itemHint="Shows the section" sections={SECTIONS} />);
 
