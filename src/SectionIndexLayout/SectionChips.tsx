@@ -12,6 +12,8 @@ import type { SectionChipsLook } from './SectionChipsLook';
 import type { SectionIndexEntry } from './types';
 
 const DENSE_PILL_PX = 38;
+const PILL_BORDER = 1;
+const PILL_LINE = DENSE_PILL_PX - 2 * PILL_BORDER;
 const DENSE_INSET = (MIN_TARGET_PX - DENSE_PILL_PX) / 2;
 const DENSE_ROW_GAP = 1;
 const SMALL_PILL_PX = 32;
@@ -28,6 +30,7 @@ const styles = StyleSheet.create({
   denseHit: { minHeight: MIN_TARGET_PX, justifyContent: 'center' },
   densePill: { minHeight: DENSE_PILL_PX, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 999, borderWidth: 1 },
   denseLabel: { fontSize: 13 },
+  pillLabel: { lineHeight: PILL_LINE },
   smallPill: { minHeight: SMALL_PILL_PX },
   filled: { paddingHorizontal: FILLED_PADDING },
   smallLabel: { fontSize: 12 },
@@ -74,7 +77,7 @@ export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overfl
         const ground = active ? fill : (look?.restFill ?? colors.background);
         const edge = look === undefined ? colors.border : ((active ? look.activeRing : undefined) ?? ground);
         const paint = [{ borderColor: edge, backgroundColor: ground }, look === undefined ? null : styles.filled];
-        const label = <Text style={[styles.label, dense && styles.denseLabel, small && styles.smallLabel, { color: activeInk(active, dense, colors, activeTextColor) }]}>{entry.title}</Text>;
+        const label = <Text style={[styles.label, dense && styles.denseLabel, dense && pill && !small && styles.pillLabel, small && styles.smallLabel, { color: activeInk(active, dense, colors, activeTextColor) }]}>{entry.title}</Text>;
         return (
           <Pressable
             key={entry.key}
