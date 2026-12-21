@@ -1,5 +1,6 @@
 export { AttemptStrip } from './AttemptStrip/AttemptStrip';
 export type { AttemptStripItem, AttemptStripProps } from './AttemptStrip/AttemptStrip';
+export type { ChipPlate } from './chipPlate';
 export { DriftChip } from './DriftChip/DriftChip';
 export type { DriftChipPlate, DriftChipProps, DriftChipSize } from './DriftChip/DriftChip';
 export { FilesNotesHistory } from './FilesNotesHistory/FilesNotesHistory';
