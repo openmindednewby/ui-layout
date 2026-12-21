@@ -4,6 +4,9 @@ import { Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { Accordion } from '../Accordion/Accordion';
+import { AccordionItem } from '../Accordion/AccordionItem';
+import { FoldArrow } from '../Accordion/FoldArrow';
 import { FoldCard } from '../FoldCard/FoldCard';
 import { BadgeSize } from '../StatusBadge/BadgeSize';
 import { BadgeTone } from '../StatusBadge/BadgeTone';
@@ -11,7 +14,7 @@ import { StatusBadge } from '../StatusBadge/StatusBadge';
 
 const GAP = 12;
 
-/** Showcase story: a fold card, a folded one, the solid bar look with a count at the right, and the same bar with a tight header inset and a tag count. */
+/** Showcase story: a fold card, a folded one, the solid bar look with a count at the right, the same bar with a tight header inset and a tag count, and a turning arrow over an inner fold whose body has no side inset. */
 export const FoldCardShowcase = (): React.ReactElement => {
   const { colors } = useUi().theme;
   return (
@@ -27,6 +30,13 @@ export const FoldCardShowcase = (): React.ReactElement => {
       </FoldCard>
       <FoldCard bar={{ background: colors.text, ink: colors.surface }} headerInset={{ y: 0 }} hint="showcase.foldCard.hint" right={<StatusBadge label="showcase.foldCard.count" size={BadgeSize.Tag} tone={BadgeTone.Success} />} testID="showcase-fold-card-bar-tight" title="showcase.foldCard.barTight">
         <Text>showcase.foldCard.body</Text>
+      </FoldCard>
+      <FoldCard arrow={{ kind: FoldArrow.Turn, color: colors.textSecondary }} hint="showcase.foldCard.hint" testID="showcase-fold-card-turn" title="showcase.foldCard.turn">
+        <Accordion>
+          <AccordionItem id="inner" look={{ arrow: { kind: FoldArrow.Turn }, bodyInset: { x: 0 } }} testID="showcase-fold-card-inner" title="showcase.foldCard.inner">
+            <Text>showcase.foldCard.body</Text>
+          </AccordionItem>
+        </Accordion>
       </FoldCard>
     </View>
   );

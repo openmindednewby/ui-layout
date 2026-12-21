@@ -6,6 +6,7 @@ import { UiProvider, useUi } from '@dloizides/ui-feedback';
 
 import { Accordion } from '../Accordion/Accordion';
 import { AccordionItem } from '../Accordion/AccordionItem';
+import type { FoldArrowLook } from '../Accordion/AccordionItemLook';
 
 const TRANSPARENT = 'transparent';
 const BODY_INSET_X = 16;
@@ -37,6 +38,8 @@ export interface FoldCardProps {
   testID: string;
   children: React.ReactNode;
   bar?: FoldBarColors;
+  /** Opt-in fold arrow shape and colour; omitted keeps the chevron in the title colour. */
+  arrow?: FoldArrowLook;
   headerInset?: FoldHeaderInset;
   label?: string;
   right?: React.ReactNode;
@@ -46,7 +49,7 @@ export interface FoldCardProps {
 }
 
 /** A card whose whole header folds its body; `bar` draws the header as a solid bar in those colours. */
-export const FoldCard = ({ title, hint, testID, children, bar, headerInset, label, right, defaultOpen = true, open, onOpenChange }: FoldCardProps): React.ReactElement => {
+export const FoldCard = ({ title, hint, testID, children, bar, arrow, headerInset, label, right, defaultOpen = true, open, onOpenChange }: FoldCardProps): React.ReactElement => {
   const { theme, t } = useUi();
   const [ownOpen, setOwnOpen] = useState(defaultOpen);
   const isOpen = open ?? ownOpen;
@@ -71,7 +74,7 @@ export const FoldCard = ({ title, hint, testID, children, bar, headerInset, labe
     <View style={look} testID={testID}>
       <UiProvider t={t} theme={headTheme}>
         <Accordion openIds={isOpen ? [id] : []} onOpenChange={change}>
-          <AccordionItem accessibilityHint={hint} accessibilityLabel={label ?? title} headerStyle={headerStyle} id={id} right={aside} testID={id} title={heading}>
+          <AccordionItem accessibilityHint={hint} accessibilityLabel={label ?? title} headerStyle={headerStyle} id={id} look={arrow === undefined ? undefined : { arrow }} right={aside} testID={id} title={heading}>
             <UiProvider t={t} theme={theme}>
               <View style={body}>{children}</View>
             </UiProvider>

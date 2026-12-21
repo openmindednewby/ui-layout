@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.154.0
+
+- `DriftChip`: opt-in `plate` (`{ ground }`): a filled chip with a 6 px corner, 8x3 px padding, 12 px text and no edge, on the caller's colour. Story `DriftChipSize.showcase.tsx`.
+- `AccordionItem`: opt-in `look`: `arrow` (`kind`: `FoldArrow.Turn` is an 8 px corner that points right when folded and down when open; `color`) and `bodyInset` (`x`, `bottom` in px). `FoldCard` takes the same `arrow`. Omitted, both look as before. Story `FoldCard.showcase.tsx`.
+
+## 1.153.0
 
 - `SegmentedControl`: opt-in `segmentPaddingX`, the side padding of every segment in px. Omitted keeps each variant's own padding. Story `SegmentedJoined.showcase.tsx`.
 - `StatusBadge`: `BadgeSize.Tag` (8x3 px) and `BadgeSize.TagSlim` (8x2 px), tags with a 6 px radius and a 17 px line. Regular and Compact are unchanged. Story `StatusBadgeSizes.showcase.tsx`.

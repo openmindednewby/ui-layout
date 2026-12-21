@@ -92,6 +92,8 @@ export { Accordion } from './Accordion/Accordion';
 export type { AccordionProps } from './Accordion/Accordion';
 export { AccordionItem } from './Accordion/AccordionItem';
 export type { AccordionItemProps } from './Accordion/AccordionItem';
+export { FoldArrow } from './Accordion/FoldArrow';
+export type { AccordionBodyInset, AccordionItemLook, FoldArrowLook } from './Accordion/AccordionItemLook';
 export type { AccordionVariant } from './Accordion/AccordionVariant';
 
 export { TruncatedText } from './TruncatedText/TruncatedText';

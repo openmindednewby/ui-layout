@@ -17,7 +17,9 @@ import { useUi } from '@dloizides/ui-feedback';
 import { SvgIcon } from '@dloizides/ui-icons';
 import { Collapse } from '@dloizides/ui-motion';
 
+import { AccordionArrow } from './AccordionArrow';
 import { useAccordionContext } from './AccordionContext';
+import type { AccordionBodyInset, AccordionItemLook } from './AccordionItemLook';
 
 import { LAYOUT_I18N, MIN_TARGET_PX } from '../constants';
 
@@ -30,12 +32,10 @@ const HEADER_ROW_GAP = 4;
 const FULL_WIDTH = '100%';
 const TITLE_FONT_SIZE = 15;
 const TITLE_FONT_WEIGHT = '600' as const;
-const CHEVRON_SIZE = 18;
 const ROTATE_DURATION_MS = 160;
 const ROTATE_COLLAPSED = 0;
 const ROTATE_EXPANDED = 1;
 const COLLAPSED_DEG = '0deg';
-const PLAIN_EXPANDED_DEG = '180deg';
 const BOXED_EXPANDED_DEG = '90deg';
 const DISABLED_OPACITY = 0.5;
 const FULL_OPACITY = 1;
@@ -78,7 +78,6 @@ const styles = StyleSheet.create({
   status: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, maxWidth: FULL_WIDTH },
   title: { flexShrink: 1, fontSize: TITLE_FONT_SIZE, fontWeight: TITLE_FONT_WEIGHT },
   boxTitle: { flexShrink: 1, fontSize: BOX_TITLE_FONT_SIZE, fontWeight: TITLE_FONT_WEIGHT },
-  chevron: { marginLeft: HEADER_GAP },
   marker: { marginRight: BOX_MARKER_GAP },
   headerRow: { flexDirection: 'row', alignItems: 'center' },
   headerGrow: { flexGrow: 1, flexShrink: 1 },
@@ -108,6 +107,8 @@ export interface AccordionItemProps {
   /** Optional action beside the header, outside its press target (e.g. a copy-link icon). */
   action?: React.ReactNode;
   headerStyle?: ViewStyle;
+  /** Opt-in fold arrow and body padding; omitted keeps the variant's look. */
+  look?: AccordionItemLook;
 }
 
 /**
@@ -123,6 +124,14 @@ interface WebKeyboardProps {
 const ACTIVATION_KEYS = ['Enter', ' ', 'Spacebar'];
 const INSTANT_DURATION_MS = 0;
 
+function bodyInsetStyle(inset: AccordionBodyInset | undefined): ViewStyle | null {
+  if (inset === undefined) return null;
+  return {
+    ...(inset.x === undefined ? null : { paddingHorizontal: inset.x }),
+    ...(inset.bottom === undefined ? null : { paddingBottom: inset.bottom }),
+  };
+}
+
 export const AccordionItem = ({
   id,
   title,
@@ -136,6 +145,7 @@ export const AccordionItem = ({
   accessibilityHint,
   action,
   headerStyle: ownHeaderStyle,
+  look,
 }: AccordionItemProps): React.ReactElement => {
   const { theme, t } = useUi();
   const { colors } = theme;
@@ -161,7 +171,7 @@ export const AccordionItem = ({
 
   const rotate = rotation.interpolate({
     inputRange: [ROTATE_COLLAPSED, ROTATE_EXPANDED],
-    outputRange: [COLLAPSED_DEG, boxed ? BOXED_EXPANDED_DEG : PLAIN_EXPANDED_DEG],
+    outputRange: [COLLAPSED_DEG, BOXED_EXPANDED_DEG],
   });
 
   const handlePress = useCallback(() => {
@@ -252,14 +262,7 @@ export const AccordionItem = ({
       )}
     </View>
     {boxed ? null : (
-      <Animated.View
-        accessibilityElementsHidden
-        aria-hidden
-        importantForAccessibility="no-hide-descendants"
-        style={[styles.chevron, { transform: [{ rotate }] }]}
-      >
-        <SvgIcon color={colors.textSecondary} name="chevronDown" size={CHEVRON_SIZE} testID={chevronTestID} />
-      </Animated.View>
+      <AccordionArrow defaultColor={colors.textSecondary} look={look?.arrow} rotation={rotation} testID={chevronTestID} />
     )}
   </Pressable>
   );
@@ -282,7 +285,7 @@ export const AccordionItem = ({
           accessibilityLabel={resolvedLabel}
           nativeID={bodyTestID}
           role={ROLE_REGION}
-          style={boxed ? styles.boxBody : styles.body}
+          style={[boxed ? styles.boxBody : styles.body, bodyInsetStyle(look?.bodyInset)]}
           testID={bodyTestID}
         >
           {children}
