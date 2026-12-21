@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `SegmentedControl`: opt-in `segmentPaddingX`, the side padding of every segment in px. Omitted keeps each variant's own padding. Story `SegmentedJoined.showcase.tsx`.
 - `StatusBadge`: `BadgeSize.Tag` (8x3 px) and `BadgeSize.TagSlim` (8x2 px), tags with a 6 px radius and a 17 px line. Regular and Compact are unchanged. Story `StatusBadgeSizes.showcase.tsx`.
 - `FoldCard`: opt-in `headerInset` (`x`, `y` in px) for the header padding; the header keeps its 44 px minimum height. Story `FoldCard.showcase.tsx`.
 - `StatusRow`: one of several divided rows in a card: a title with an amount or badge at the end of its line, then meta, badge and error slots, with optional actions (at the side, or below) and an optional press that makes only the text a button. Takes focus from script. Story `StatusRow.showcase.tsx`.

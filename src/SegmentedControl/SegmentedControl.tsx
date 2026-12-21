@@ -118,6 +118,8 @@ export interface SegmentedControlProps<V extends string = string> {
   stretch?: boolean;
   /** Raised (default) lifts the selected segment; Joined is Raised with no gap; Filled paints it with `selectedColor`; Boxed is the square-cornered frame track that tints it with `selectedColor`. */
   variant?: SegmentedVariant;
+  /** Side padding of every segment in px; omitted keeps the variant's own. With `stretch`, 0 leaves the whole share to the label. */
+  segmentPaddingX?: number;
   /** Fill of the selected segment in the Filled (default: theme text colour) and Boxed (default: surface) variants. */
   selectedColor?: string;
   /** Locks every segment: dimmed, announced as disabled, no press or keyboard change. */
@@ -138,6 +140,7 @@ export function SegmentedControl<V extends string = string>({
   style,
   stretch = false,
   variant = SegmentedVariant.Raised,
+  segmentPaddingX,
   selectedColor,
   disabled = false,
   testID,
@@ -173,6 +176,7 @@ export function SegmentedControl<V extends string = string>({
               SEGMENT_KEEP_WORD,
               selected && liftsSelected(variant) ? styles.segmentSelected : null,
               ...segmentShape(variant, stretch),
+              segmentPaddingX === undefined ? null : { paddingHorizontal: segmentPaddingX },
               { backgroundColor: look.fill },
             ]}
             testID={opt.testID}

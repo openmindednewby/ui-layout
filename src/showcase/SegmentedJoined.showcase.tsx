@@ -15,12 +15,13 @@ export interface SegmentedJoinedShowcaseProps {
   theme: UiTheme;
 }
 
-/** Showcase story: SegmentedControl Raised (4 px gap) above Joined (no gap). */
+/** Showcase story: SegmentedControl Raised (4 px gap), Joined (no gap), then stretched with no side padding in the segments. */
 export const SegmentedJoinedShowcase = ({ theme }: SegmentedJoinedShowcaseProps): React.ReactElement => (
   <UiProvider t={(key) => key} theme={theme}>
     <View style={{ gap: GAP }}>
       <SegmentedControl accessibilityLabel="showcase.segmented.raised" options={OPTIONS} testID="segmented-raised" value="recent" onChange={noop} />
       <SegmentedControl accessibilityLabel="showcase.segmented.joined" options={OPTIONS} testID="segmented-joined" value="recent" variant={SegmentedVariant.Joined} onChange={noop} />
+      <SegmentedControl stretch accessibilityLabel="showcase.segmented.flush" options={OPTIONS} segmentPaddingX={0} testID="segmented-flush" value="recent" onChange={noop} />
     </View>
   </UiProvider>
 );
