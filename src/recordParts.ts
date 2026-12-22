@@ -12,3 +12,7 @@ export type { FoldBarColors, FoldCardProps, FoldHeaderInset } from './FoldCard/F
 export * from './StepTrack/stepTrackExports';
 export * from './ExplainedMenu/explainedMenuExports';
 export type { SectionActiveBox, SectionActiveColor } from './SectionIndexLayout/SectionActiveBox';
+export { Capsule, type CapsuleProps } from './Capsule/Capsule';
+export { CapsuleTone } from './Capsule/CapsuleTone';
+export { CapsuleSize } from './Capsule/CapsuleSize';
+export { resolveCapsulePaint, type CapsulePaint } from './Capsule/capsulePaint';
