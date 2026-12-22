@@ -4,7 +4,16 @@ import { Capsule } from './Capsule';
 import { CapsuleSize } from './CapsuleSize';
 import { CapsuleTone } from './CapsuleTone';
 
+jest.mock('react-native-svg', () => ({
+  __esModule: true,
+  default: ({ children, testID }: { children?: unknown; testID?: string }) => <svg data-testid={testID}>{children as never}</svg>,
+  Path: ({ d }: { d: string }) => <path d={d} />,
+  Circle: ({ r }: { r: number }) => <circle r={r} />,
+}));
+
 const TEST_ID = 'cap';
+const TICK = 'M2 5.2 4.2 7.4 8 3';
+const pathOf = (): string | null => screen.getByTestId(`${TEST_ID}-icon`).querySelector('path')?.getAttribute('d') ?? null;
 
 const draw = (props: { tone?: CapsuleTone; selected?: boolean; size?: CapsuleSize; icon?: React.ReactNode }): void => {
   render(<Capsule accessibilityHint="hint" accessibilityLabel="a11y" label="Standard KYC" testID={TEST_ID} {...props} />);
@@ -20,23 +29,23 @@ describe('Capsule', () => {
   });
 
   it.each([
-    [CapsuleTone.Good, '✓'],
-    [CapsuleTone.Bad, '✕'],
-    [CapsuleTone.Warn, '◷'],
-  ])('with the %s tone, draws its glyph before the label', (tone, glyph) => {
+    [CapsuleTone.Good, TICK],
+    [CapsuleTone.Bad, 'M2.6 2.6 7.4 7.4M7.4 2.6 2.6 7.4'],
+    [CapsuleTone.Warn, 'M5 3v2.2l1.3.9'],
+  ])('with the %s tone, draws the mock icon path before the label', (tone, d) => {
     const props = { tone };
 
     draw(props);
 
-    expect(screen.getByTestId(`${TEST_ID}-icon`).textContent).toBe(glyph);
+    expect(pathOf()).toBe(d);
   });
 
-  it('with the info tone, draws a filled dot', () => {
+  it('with the info tone, draws a filled 3.4 dot', () => {
     const tone = CapsuleTone.Info;
 
     draw({ tone });
 
-    expect(screen.getByTestId(`${TEST_ID}-icon-dot`)).toBeTruthy();
+    expect(screen.getByTestId(`${TEST_ID}-icon`).querySelector('circle')?.getAttribute('r')).toBe('3.4');
   });
 
   it('when selected, draws the tick, semibold text and reports the selected state', () => {
@@ -44,7 +53,7 @@ describe('Capsule', () => {
 
     draw({ selected, tone: CapsuleTone.Bad });
 
-    expect({ icon: screen.getByTestId(`${TEST_ID}-icon`).textContent, weight: getComputedStyle(screen.getByTestId(`${TEST_ID}-label`)).fontWeight, selected: screen.getByTestId(TEST_ID).getAttribute('aria-selected') }).toEqual({ icon: '✓', weight: '600', selected: 'true' });
+    expect({ icon: pathOf(), weight: getComputedStyle(screen.getByTestId(`${TEST_ID}-label`)).fontWeight, selected: screen.getByTestId(TEST_ID).getAttribute('aria-selected') }).toEqual({ icon: TICK, weight: '600', selected: 'true' });
   });
 
   it('with an icon slot, draws the given icon instead of the tone glyph', () => {

@@ -19,40 +19,59 @@ export interface CapsulePaint {
   fontWeight: '400' | '600';
 }
 
-type Scale = Record<string, string | undefined>;
+/** The theme a capsule reads: the shared UI theme plus the optional divider and semantic text inks. */
+export type CapsuleTheme = UiTheme & {
+  colors: UiTheme['colors'] & { divider?: string };
+  semanticText?: Partial<Record<'success' | 'warning' | 'error' | 'info', string>>;
+};
 
-function scaleFor(theme: UiTheme, tone: CapsuleTone): Scale | undefined {
+type Scale = Record<string, string | undefined>;
+type TextKey = 'success' | 'warning' | 'error' | 'info';
+
+const TEXT_KEY: Partial<Record<CapsuleTone, TextKey>> = {
+  [CapsuleTone.Bad]: 'error',
+  [CapsuleTone.Good]: 'success',
+  [CapsuleTone.Warn]: 'warning',
+  [CapsuleTone.Info]: 'info',
+};
+
+function scaleFor(theme: CapsuleTheme, tone: CapsuleTone): Scale | undefined {
   const semantic: Record<string, Scale | undefined> = theme.semantic;
-  if (tone === CapsuleTone.Bad) return theme.semantic.error;
-  if (tone === CapsuleTone.Good) return semantic.success;
-  if (tone === CapsuleTone.Warn) return semantic.warning;
+  const key = TEXT_KEY[tone];
+  if (key === undefined) return undefined;
   if (tone === CapsuleTone.Info) return semantic.info ?? theme.palette.primary;
-  return undefined;
+  return semantic[key];
 }
 
 function firstReadable(inks: (string | undefined)[], fill: string, ratio: number, fallback: string): string {
   return inks.find((ink): ink is string => ink !== undefined && isHexColor(ink) && meetsContrast(ink, fill, ratio)) ?? fallback;
 }
 
-function neutralPaint(theme: UiTheme): CapsulePaint {
-  const { colors } = theme;
-  return { backgroundColor: colors.surfaceElevated, borderColor: colors.border, color: colors.text, iconColor: colors.text, fontWeight: REGULAR };
+function edgeOf(theme: CapsuleTheme): string {
+  return theme.colors.divider ?? theme.colors.border;
 }
 
-/** Tint, edge, ink and icon colour for a capsule; selected paints the info tone with an accent edge and semibold text. */
-export function resolveCapsulePaint(theme: UiTheme, tone: CapsuleTone, selected: boolean): CapsulePaint {
-  const scale = scaleFor(theme, selected ? CapsuleTone.Info : tone);
+function neutralPaint(theme: CapsuleTheme): CapsulePaint {
+  const { colors } = theme;
+  return { backgroundColor: colors.surfaceElevated, borderColor: edgeOf(theme), color: colors.text, iconColor: colors.text, fontWeight: REGULAR };
+}
+
+/** Tint, edge, ink and icon colour for a capsule; selected paints the primary tint with an accent edge, the deeper primary ink and semibold text. */
+export function resolveCapsulePaint(theme: CapsuleTheme, tone: CapsuleTone, selected: boolean): CapsulePaint {
+  const scale: Scale | undefined = selected ? theme.palette.primary : scaleFor(theme, tone);
   const main = scale?.[UI_MAIN_STEP];
   const deep = scale?.[UI_DEEP_STEP];
   if (main === undefined || !isHexColor(main) || !isHexColor(theme.colors.surface)) return neutralPaint(theme);
   const opaqueMain = mixHex(main, main, 1);
   const seenFill = mixHex(main, theme.colors.surface, TINT_SHARE);
-  const color = firstReadable([deep], seenFill, AA_NORMAL_TEXT_RATIO, theme.colors.text);
+  const textKey = selected ? undefined : TEXT_KEY[tone];
+  const color = firstReadable([textKey === undefined ? undefined : theme.semanticText?.[textKey], deep], seenFill, AA_NORMAL_TEXT_RATIO, theme.colors.text);
+  const iconInks = tone === CapsuleTone.Good && !selected ? [deep, main] : [main, deep];
   return {
     backgroundColor: `${opaqueMain}${TINT_ALPHA}`,
-    borderColor: selected ? opaqueMain : theme.colors.border,
+    borderColor: selected ? opaqueMain : edgeOf(theme),
     color,
-    iconColor: firstReadable([main, deep], seenFill, AA_NON_TEXT_RATIO, color),
+    iconColor: firstReadable(iconInks, seenFill, AA_NON_TEXT_RATIO, color),
     fontWeight: selected ? SEMIBOLD : REGULAR,
   };
 }
