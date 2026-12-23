@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.157.0
+
+- `FormDialog`: opt-in `submitDisabled`. The submit button shows the disabled look and is aria-disabled, and neither the button nor Enter calls `onSubmit`. Omitted, nothing changes. Story `FormDialogSubmitDisabled.showcase.tsx`.
+
 ## 1.156.0
 
 - SectionChips dense pill: the label line is 36 px so it fills the 38 px pill.

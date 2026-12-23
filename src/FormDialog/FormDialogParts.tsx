@@ -56,6 +56,7 @@ interface FormDialogActionsProps {
   cancelLabel: string;
   cancelHint: string;
   loading: boolean;
+  submitDisabled: boolean;
   onSubmit: () => void;
   onCancel: () => void;
   testID: string;
@@ -76,6 +77,7 @@ export const FormDialogActions = (props: FormDialogActionsProps): React.ReactEle
     <Button
       accessibilityHint={props.submitHint}
       accessibilityLabel={props.submitLabel}
+      disabled={props.submitDisabled}
       label={props.submitLabel}
       loading={props.loading}
       testID={`${props.testID}-save`}
