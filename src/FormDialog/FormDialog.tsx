@@ -16,6 +16,8 @@ export interface FormDialogProps {
   submitHint: string;
   cancelLabel?: string;
   loading?: boolean;
+  /** Submit looks disabled, is aria-disabled and never calls onSubmit, by button or Enter. */
+  submitDisabled?: boolean;
   onSubmit: () => void;
   onCancel: () => void;
   size?: ModalSize;
@@ -35,6 +37,7 @@ export const FormDialog = ({
   submitHint,
   cancelLabel,
   loading = false,
+  submitDisabled = false,
   onSubmit,
   onCancel,
   size = 'md',
@@ -44,14 +47,15 @@ export const FormDialog = ({
 }: FormDialogProps): React.ReactElement => {
   const { t } = useUi();
   const submit = useCallback(() => {
-    if (!loading) onSubmit();
-  }, [loading, onSubmit]);
+    if (!loading && !submitDisabled) onSubmit();
+  }, [loading, submitDisabled, onSubmit]);
 
   const footer = (
     <FormDialogActions
       cancelHint={t(LAYOUT_I18N.cancelHint)}
       cancelLabel={cancelLabel ?? t(LAYOUT_I18N.cancel)}
       loading={loading}
+      submitDisabled={submitDisabled}
       submitHint={submitHint}
       submitLabel={submitLabel}
       testID={testID}
