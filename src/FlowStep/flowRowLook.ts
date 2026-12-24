@@ -10,6 +10,8 @@ export interface FlowRowLook {
   evenBorder?: boolean;
   /** `md` draws reason and meta at 14 px instead of 12 px. */
   detailSize?: 'sm' | 'md';
+  /** Height of a one-line row in px, used only while the chart is wide and the row has no `onPress`; a taller row still grows. */
+  height?: number;
 }
 
 /** Opt-in look of a flow chart: the gap between steps in px and the look of its check rows. */
@@ -41,14 +43,17 @@ export interface FlowRowStyles {
   statusFirst: boolean;
 }
 
-/** The style overrides the chart around a row asks for. */
-export function useFlowRowStyles(): FlowRowStyles {
+/** The style overrides the chart around a row asks for; a pressable row keeps its own height as a touch target. */
+export function useFlowRowStyles(pressable: boolean): FlowRowStyles {
   const { look, wide } = useContext(FlowRowLookContext);
   const column = wide && look?.titleWidth !== undefined ? look.titleWidth : undefined;
+  const height = wide && !pressable ? look?.height : undefined;
+  const even = look?.evenBorder === true ? { borderLeftWidth: EVEN_EDGE, columnGap: LEAD_GAP, paddingHorizontal: EVEN_PADDING_X } : null;
+  const lead = look?.statusFirst === true ? { flexWrap: 'nowrap', gap: LEAD_GAP } : null;
   return {
-    row: look?.evenBorder === true ? { borderLeftWidth: EVEN_EDGE, columnGap: LEAD_GAP, paddingHorizontal: EVEN_PADDING_X } : null,
+    row: height === undefined ? even : { ...even, alignContent: 'center', minHeight: height, paddingVertical: 0 },
     main: column === undefined ? null : { flexBasis: column, flexGrow: 0, flexShrink: 0 },
-    head: look?.statusFirst === true ? { flexWrap: 'nowrap', gap: LEAD_GAP } : null,
+    head: height === undefined ? lead : { ...lead, minHeight: 0 },
     small: look?.detailSize === 'md' ? { fontSize: DETAIL_FONT } : null,
     statusFirst: look?.statusFirst === true,
   };

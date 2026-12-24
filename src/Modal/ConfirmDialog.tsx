@@ -16,9 +16,8 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@dloizides/ui-buttons';
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
 import { ConfirmDialogFocus } from './ConfirmDialogFocus';
 import type { ConfirmDialogLook } from './ConfirmDialogLook';
 import { Modal } from './Modal';

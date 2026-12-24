@@ -2,11 +2,10 @@ import React from 'react';
 
 import { Image, StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import type { UiTheme } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
 
 const SIZE = 72;
 const RADIUS = 6;

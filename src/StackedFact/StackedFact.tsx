@@ -2,9 +2,8 @@ import React from 'react';
 
 import { StyleSheet, View, type TextStyle } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
 
 const FACT_MIN_WIDTH = 96;
 const LABEL_SPACING = 0.5;

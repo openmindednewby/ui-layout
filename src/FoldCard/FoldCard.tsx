@@ -2,9 +2,8 @@ import React, { useMemo, useState } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
-import { UiProvider, useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, UiProvider, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
 import { Accordion } from '../Accordion/Accordion';
 import { AccordionItem } from '../Accordion/AccordionItem';
 import type { FoldArrowLook } from '../Accordion/AccordionItemLook';

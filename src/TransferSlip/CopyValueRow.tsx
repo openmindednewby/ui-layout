@@ -3,10 +3,9 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, IconButton } from '@dloizides/ui-buttons';
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 import { SvgIcon } from '@dloizides/ui-icons';
 
-import { Text } from '../theme/Text';
 import { CopyControl } from './CopyControl';
 import { CopyRowEmphasis } from './CopyRowEmphasis';
 import { copyActionLabel } from './copyActionLabel';

@@ -2,7 +2,8 @@ import React from 'react';
 
 import { StyleSheet } from 'react-native';
 
-import { Text } from '../theme/Text';
+import { UiText as Text } from '@dloizides/ui-feedback';
+
 
 const NUMBER_SIZE = 13;
 const NUMBER_LINE = 16;

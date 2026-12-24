@@ -2,9 +2,8 @@ import React from 'react';
 
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
 import { MIN_TARGET_PX } from '../constants';
 
 const BAR_ITEM_HEIGHT = 56;

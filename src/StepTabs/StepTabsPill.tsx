@@ -2,7 +2,8 @@ import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 
-import { Text } from '../theme/Text';
+import { UiText as Text } from '@dloizides/ui-feedback';
+
 import { tabSelectedProps } from './tabSelectedProps';
 import type { StepTab } from './StepTabs';
 import { stepIconOf } from './stepCircle';

@@ -19,7 +19,7 @@ import type { FlowChartLook } from '../FlowStep/flowRowLook';
 const GAP = 14;
 const PAD = 14;
 const RESULT_WIDTH = 320;
-const FLOW_LOOK: FlowChartLook = { stepGap: 8, row: { detailSize: 'md', evenBorder: true, statusFirst: true, titleWidth: 180 } };
+const FLOW_LOOK: FlowChartLook = { stepGap: 8, row: { detailSize: 'md', evenBorder: true, height: 38, statusFirst: true, titleWidth: 180 } };
 const ROUND = { card: 20, panel: 16, row: 12, control: 999, badge: 999 };
 const CHECKS = ['check1', 'check2', 'check3'];
 const TIMES = ['09:00', '09:45', '11:15'];
@@ -54,7 +54,7 @@ export const RoundCardsShowcase = ({ wide = true }: { wide?: boolean }): React.R
     <UiProvider t={t} theme={round}>
       <View style={{ gap: GAP }}>
         <SectionCard heading={{ band: { ground: colors.text, ink: colors.surface } }} testID="showcase-round-band" title="showcase.round.band"><Flow wide={wide} /></SectionCard>
-        <SectionCard heading={{ color: palette.primary['500'], icon: icon(palette.primary['500']) }} look={{ titleSize: 'sm' }} testID="showcase-round-next" title="showcase.round.next">
+        <SectionCard heading={{ weight: '600', color: palette.primary['500'], icon: icon(palette.primary['500']) }} look={{ gap: 8, paddingY: 13, titleSize: 'sm' }} testID="showcase-round-next" title="showcase.round.next">
           <View style={{ flexDirection: 'row', gap: PAD }}>
             <StackedFact label="showcase.round.fact1" look="sentence" testID="showcase-round-fact1" value="showcase.round.value1" />
             <StackedFact label="showcase.round.fact2" look="sentence" testID="showcase-round-fact2" value="showcase.round.value2" />

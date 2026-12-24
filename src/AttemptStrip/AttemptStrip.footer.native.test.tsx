@@ -7,7 +7,7 @@ import { AttemptStrip } from './AttemptStrip';
 
 import type { ReactTestInstance } from 'react-test-renderer';
 
-jest.mock('@dloizides/ui-feedback', () => ({ useUi: () => ({ theme: { colors: {} } }) }));
+jest.mock('@dloizides/ui-feedback', () => ({ ...jest.requireActual('@dloizides/ui-feedback'), useUi: () => ({ theme: { colors: {} } }) }));
 jest.mock('./attemptCardPaint', () => ({ attemptCardPaint: () => ({}), attemptCardPressPaint: () => ({}) }));
 
 const FOOTER = <Pressable accessibilityRole="button" testID="foot" onPress={jest.fn()}><Text>Toggle</Text></Pressable>;

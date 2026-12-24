@@ -21,9 +21,8 @@ import React, { useMemo } from 'react';
 
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
 import { LAYOUT_I18N, MIN_TARGET_PX } from '../constants';
 import { TruncatedText } from '../TruncatedText/TruncatedText';
 import { CopyStatus } from './CopyStatus';

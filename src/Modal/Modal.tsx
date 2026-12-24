@@ -35,7 +35,7 @@ import {
 } from 'react-native';
 
 import { IconButton } from '@dloizides/ui-buttons';
-import { MODAL_OVERLAY_COLOR, useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, MODAL_OVERLAY_COLOR, useUi } from '@dloizides/ui-feedback';
 import { SvgIcon } from '@dloizides/ui-icons';
 import { useEnterExit } from '@dloizides/ui-motion';
 
@@ -44,7 +44,6 @@ import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
-import { cornerStyle } from '../theme/themeLook';
 import { isModalFooterStacked } from '../responsive';
 import type { ModalLook } from './ModalLook';
 import type { ModalSize } from './ModalSize';

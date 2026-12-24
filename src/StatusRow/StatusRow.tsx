@@ -2,10 +2,9 @@ import React from 'react';
 
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 import { useInteractionWash } from '@dloizides/ui-motion';
 
-import { Text } from '../theme/Text';
 import { MIN_TARGET_PX } from '../constants';
 import { keepCodesWhole } from '../ListRow/utils/keepCodesWhole';
 import { TITLE_LINE, TITLE_WRAP, TRAILING_END } from '../ListRow/utils/titleWrap';

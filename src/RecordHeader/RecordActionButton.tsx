@@ -2,10 +2,8 @@ import React, { useEffect, useRef } from 'react';
 
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
-import { cornerStyle } from '../theme/themeLook';
 import { MIN_TARGET_PX } from '../constants';
 
 const RADIUS = 8;

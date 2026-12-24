@@ -3,11 +3,10 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useA11y } from '@dloizides/a11y';
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import type { StyleProp, ViewProps, ViewStyle } from 'react-native';
 
-import { Text } from '../theme/Text';
 
 export interface MiniFlowStep {
   key: string;

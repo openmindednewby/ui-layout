@@ -2,11 +2,9 @@ import React from 'react';
 
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 import { CONTROL_GAP_PX, CONTROL_HEIGHT_PX, CONTROL_ROW_PADDING_PX, CONTROL_ROW_PADDING_X_PX } from '@dloizides/design-tokens';
 
-import { Text } from '../theme/Text';
-import { cornerStyle } from '../theme/themeLook';
 import { useFlowRowStyles } from './flowRowLook';
 
 const EDGE_PX = 4;
@@ -66,7 +64,7 @@ const RowBox = ({ rowStyle, testID, onPress, children }: RowBoxProps): React.Rea
 
 export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, actions, waiting = false, inline = false, side = false, onPress, accessibilityHint }: FlowCheckRowProps): React.ReactElement => {
   const { theme } = useUi();
-  const look = useFlowRowStyles();
+  const look = useFlowRowStyles(onPress !== undefined);
   const titleText = <Text style={[styles.title, { color: colors.text }]}>{title}</Text>;
   const head = look.statusFirst ? <>{status}{titleText}</> : <>{titleText}{status}</>;
   const headBox = <View style={[styles.head, onPress === undefined ? null : styles.headHit, look.head]} testID={`${testID}-head`}>{head}</View>;

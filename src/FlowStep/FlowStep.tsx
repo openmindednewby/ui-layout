@@ -2,7 +2,8 @@ import React from 'react';
 
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Text } from '../theme/Text';
+import { UiText as Text } from '@dloizides/ui-feedback';
+
 import { MIN_TARGET_PX } from '../constants';
 
 const EDGE_PX = 4;

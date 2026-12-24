@@ -3,7 +3,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 
 import { AttemptStrip } from './AttemptStrip';
 
-jest.mock('@dloizides/ui-feedback', () => ({ useUi: () => ({ theme: { colors: { surface: 'surface' } } }) }));
+jest.mock('@dloizides/ui-feedback', () => ({ ...jest.requireActual('@dloizides/ui-feedback'), useUi: () => ({ theme: { colors: { surface: 'surface' } } }) }));
 jest.mock('./attemptCardPaint', () => ({ attemptCardPaint: () => ({}), attemptCardPressPaint: () => ({}) }));
 
 const ITEMS = ['first', 'second', 'third'].map((key) => ({ key, title: key, when: 'Today', summary: 'Done' }));

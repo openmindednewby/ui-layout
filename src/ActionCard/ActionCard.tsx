@@ -2,10 +2,8 @@ import React from 'react';
 
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
-import { cornerStyle } from '../theme/themeLook';
 import { TYPE_SCALE_BREAKPOINT } from '../constants';
 
 const styles = StyleSheet.create({

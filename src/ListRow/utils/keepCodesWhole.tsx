@@ -2,7 +2,8 @@ import React from 'react';
 
 import { type TextStyle } from 'react-native';
 
-import { Text } from '../../theme/Text';
+import { UiText as Text } from '@dloizides/ui-feedback';
+
 
 const HYPHENATED = /([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+)/u;
 const DIGIT = /\d/;

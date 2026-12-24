@@ -3,7 +3,8 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 
-import { Text } from '../theme/Text';
+import { UiText as Text } from '@dloizides/ui-feedback';
+
 import { FlowNodeLook } from './FlowNodeLook';
 
 const styles = StyleSheet.create({

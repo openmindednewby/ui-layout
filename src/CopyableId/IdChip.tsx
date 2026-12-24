@@ -2,10 +2,9 @@ import React from 'react';
 
 import { Platform, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { useUi, type UiThemeColors } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi, type UiThemeColors } from '@dloizides/ui-feedback';
 import { SvgIcon } from '@dloizides/ui-icons';
 
-import { Text } from '../theme/Text';
 import { plateBox, plateText, type ChipPlate } from '../chipPlate';
 import { MIN_TARGET_PX } from '../constants';
 import { CopyStatus } from './CopyStatus';

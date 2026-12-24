@@ -2,10 +2,9 @@ import React, { useMemo, useState } from 'react';
 
 import { Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 import { useInteractionWash } from '@dloizides/ui-motion';
 
-import { Text } from '../theme/Text';
 import { MIN_TARGET_PX } from '../constants';
 
 import { CheckMark } from './components/CheckMark';

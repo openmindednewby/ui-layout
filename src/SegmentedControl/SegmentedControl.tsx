@@ -25,9 +25,8 @@ import {
 } from 'react-native';
 
 import { useA11y } from '@dloizides/a11y';
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
 import { MIN_TARGET_PX } from '../constants';
 import { labelShape, liftsSelected, segmentLook, segmentShape, trackShape } from './segmentLook';
 import { SegmentedVariant } from './SegmentedVariant';

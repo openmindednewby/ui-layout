@@ -9,6 +9,8 @@
 - `FlowResultCard`: `label` is optional; opt-in `look` (`size: 'lg'`, `actions: 'bottom' | 'stacked'`).
 - `StackedFact`: opt-in `look="sentence"`. `TimeRailRow`: opt-in `look` (`tight`, `entry`) and `divided`.
 - Stories `RoundLook.showcase.tsx`.
+- `SectionCard`: opt-in `look.gap`, `look.paddingY` and `heading.weight`. `FlowChart` `look.row.height`: the height of a one-line check row while the chart is wide; rows with `onPress` keep theirs.
+- Peer `@dloizides/ui-feedback` is now `>=1.41.0`, which holds the shared text part and corner helper.
 
 ## 1.157.0
 

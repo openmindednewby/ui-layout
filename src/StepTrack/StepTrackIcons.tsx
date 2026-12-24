@@ -2,9 +2,8 @@ import React from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
 import { STEP_MARK } from './stepMark';
 import { StepTrackState } from './StepTrackState';
 import type { StepTrackStep } from './StepTrack';
@@ -19,7 +18,7 @@ const styles = StyleSheet.create({
   chip: { alignItems: 'center', bottom: -5, height: CHIP, justifyContent: 'center', position: 'absolute', right: -7, width: CHIP },
   chipText: { fontSize: 11, fontWeight: '700', lineHeight: 14 },
   detail: { fontSize: 13, lineHeight: 18 },
-  item: { alignItems: 'center', columnGap: 14, flexBasis: 150, flexDirection: 'row', flexGrow: 1, minWidth: 0 },
+  item: { alignItems: 'center', columnGap: 12, flexBasis: 150, flexDirection: 'row', flexGrow: 1, minWidth: 0 },
   label: { fontSize: 14, fontWeight: '700', lineHeight: 20 },
   ring: { alignItems: 'center', height: RING, justifyContent: 'center', width: RING },
   row: { columnGap: 16, flexDirection: 'row', flexWrap: 'wrap', rowGap: 14 },
@@ -59,7 +58,7 @@ const StepRing = ({ step, look, testID }: { step: StepTrackStep; look: StepTrack
   const onFill = theme.colors.surface;
   const tile = look.shape === 'tile';
   const fill = look.filled === true ? { backgroundColor: tone.ring } : { borderColor: tone.ring, borderWidth: step.state === StepTrackState.Failed ? 2.5 : 1.5 };
-  const chipEdge = look.filled === true ? { borderColor: onFill, borderWidth: CHIP_EDGE, height: CHIP + CHIP_EDGE * 2, width: CHIP + CHIP_EDGE * 2 } : null;
+  const chipEdge = look.filled === true ? { borderColor: onFill, borderWidth: CHIP_EDGE, bottom: -7, height: CHIP + CHIP_EDGE * 2, right: -9, width: CHIP + CHIP_EDGE * 2 } : null;
   const chipSize = CHIP + (chipEdge === null ? 0 : CHIP_EDGE * 2);
   return (
     <View aria-hidden style={[styles.ring, fill, { borderRadius: tile ? TILE_RADIUS : RING / 2 }]} testID={`${testID}-ring`}>

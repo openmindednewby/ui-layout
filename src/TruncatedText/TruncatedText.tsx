@@ -26,9 +26,10 @@ import React, { useCallback, useMemo, useRef } from "react";
 
 import { Platform, StyleSheet, View, type Text as NativeText, type TextStyle } from "react-native";
 
+import { UiText as Text } from '@dloizides/ui-feedback';
+
 import { Tooltip } from "@dloizides/ui-primitives";
 
-import { Text } from "../theme/Text";
 import { useFitBudget } from "./fitBudget";
 import { pressTargetStyle } from "./pressTarget";
 import { EllipsisAt } from "./EllipsisAt";

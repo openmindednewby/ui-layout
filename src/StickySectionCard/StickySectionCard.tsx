@@ -3,11 +3,10 @@ import React from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { CONTROL_ROW_PADDING_PX } from '@dloizides/design-tokens';
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import type { TextStyle, ViewStyle } from 'react-native';
 
-import { Text } from '../theme/Text';
 
 const PAD = 12;
 const RADIUS = 8;

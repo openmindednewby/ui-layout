@@ -16,6 +16,10 @@ export interface CardLook {
   radius?: CardRadius;
   padding?: CardPadding;
   titleSize?: CardTitleSize;
+  /** Space between the title and the content, and between the rows, in px; omitted, the part keeps its own. */
+  gap?: number;
+  /** Padding above and below in px; it wins over `padding`. */
+  paddingY?: number;
 }
 
 const RADIUS_PX: Record<CardRadius, number> = { md: 8, lg: 12 };
@@ -32,10 +36,12 @@ export const useCardLook = (look: CardLook | undefined): CardLook | undefined =>
 };
 
 /** Box overrides for a look; empty when the look keeps the defaults. */
-export const cardBoxStyle = (look: CardLook | undefined): { borderRadius?: number; padding?: number; gap?: number; overflow?: 'hidden' } => ({
+export const cardBoxStyle = (look: CardLook | undefined): { borderRadius?: number; padding?: number; paddingVertical?: number; gap?: number; overflow?: 'hidden' } => ({
   ...(look?.radius === undefined ? {} : { borderRadius: RADIUS_PX[look.radius] }),
   ...(look?.padding === undefined ? {} : { padding: PADDING_PX[look.padding] }),
   ...(look?.padding === 'none' ? { gap: 0, overflow: 'hidden' as const } : {}),
+  ...(look?.gap === undefined ? {} : { gap: look.gap }),
+  ...(look?.paddingY === undefined ? {} : { paddingVertical: look.paddingY }),
 });
 
 /** Title override for a look; empty when the look keeps the default size. */

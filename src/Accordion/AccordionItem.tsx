@@ -13,11 +13,10 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Animated, Easing, Platform, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { useReducedMotion } from '@dloizides/rn-web-hooks';
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 import { SvgIcon } from '@dloizides/ui-icons';
 import { Collapse } from '@dloizides/ui-motion';
 
-import { Text } from '../theme/Text';
 import { AccordionArrow } from './AccordionArrow';
 import { useAccordionContext } from './AccordionContext';
 import type { AccordionBodyInset, AccordionItemLook } from './AccordionItemLook';

@@ -2,10 +2,8 @@ import React from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
-import { cornerStyle } from '../theme/themeLook';
 
 const BORDER = 2;
 const RADIUS = 10;
@@ -63,19 +61,17 @@ const actionsStyle = (look: FlowResultCardLook | undefined): object | null => {
   return look?.actions === 'stacked' ? styles.stacked : null;
 };
 
+const large = (look: FlowResultCardLook | undefined, style: object): object | null => (look?.size === 'lg' ? style : null);
+
 /** The result card a flow chart leads to: label, title and status, badges, reason, actions, links and a slot. */
-export const FlowResultCard = ({ label, title, colors, testID, status, badges, reason, actions, links, look, children }: FlowResultCardProps): React.ReactElement => {
-  const { theme } = useUi();
-  const large = look?.size === 'lg';
-  return (
-    <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }, cornerStyle(theme, 'panel'), large ? styles.large : null]} testID={testID}>
-      {label === undefined ? null : <Text style={[styles.label, { color: colors.muted }]}>{label}</Text>}
-      <View style={styles.line} testID={`${testID}-head`}><Text style={[styles.title, large ? styles.largeTitle : null, { color: colors.text }]}>{title}</Text>{status}</View>
-      {badges === undefined ? null : <View style={[styles.line, styles.badges]}>{badges}</View>}
-      {reason === undefined ? null : <Text style={[styles.label, large ? styles.largeReason : null, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}
-      {actions === undefined ? null : <View style={[styles.line, actionsStyle(look)]} testID={`${testID}-actions`}>{actions}</View>}
-      {links === undefined ? null : <View style={styles.links} testID={`${testID}-links`}>{links}</View>}
-      {children}
-    </View>
-  );
-};
+export const FlowResultCard = ({ label, title, colors, testID, status, badges, reason, actions, links, look, children }: FlowResultCardProps): React.ReactElement => (
+  <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }, cornerStyle(useUi().theme, 'panel'), large(look, styles.large)]} testID={testID}>
+    {label === undefined ? null : <Text style={[styles.label, { color: colors.muted }]}>{label}</Text>}
+    <View style={styles.line} testID={`${testID}-head`}><Text style={[styles.title, large(look, styles.largeTitle), { color: colors.text }]}>{title}</Text>{status}</View>
+    {badges === undefined ? null : <View style={[styles.line, styles.badges]}>{badges}</View>}
+    {reason === undefined ? null : <Text style={[styles.label, large(look, styles.largeReason), { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}
+    {actions === undefined ? null : <View style={[styles.line, actionsStyle(look)]} testID={`${testID}-actions`}>{actions}</View>}
+    {links === undefined ? null : <View style={styles.links} testID={`${testID}-links`}>{links}</View>}
+    {children}
+  </View>
+);
