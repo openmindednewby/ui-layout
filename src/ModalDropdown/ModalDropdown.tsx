@@ -11,12 +11,13 @@
  */
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 
-import { Animated, FlatList, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, FlatList, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 
 import { useA11y, MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
 import { useUi, MODAL_OVERLAY_COLOR } from '@dloizides/ui-feedback';
 import { useEnterExit } from '@dloizides/ui-motion';
 
+import { Text } from '../theme/Text';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { DropdownVariant } from './DropdownVariant';
 import type { DropdownOption } from './dropdownTypes';

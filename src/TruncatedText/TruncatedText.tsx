@@ -24,10 +24,11 @@
  */
 import React, { useCallback, useMemo, useRef } from "react";
 
-import { Platform, StyleSheet, Text, View, type TextStyle } from "react-native";
+import { Platform, StyleSheet, View, type Text as NativeText, type TextStyle } from "react-native";
 
 import { Tooltip } from "@dloizides/ui-primitives";
 
+import { Text } from "../theme/Text";
 import { useFitBudget } from "./fitBudget";
 import { pressTargetStyle } from "./pressTarget";
 import { EllipsisAt } from "./EllipsisAt";
@@ -87,9 +88,9 @@ export const TruncatedText = ({
   accessibilityHint,
 }: TruncatedTextProps): React.ReactElement => {
   const { width, measureRef, onLayout } = useAvailableWidth();
-  const hostRef = useRef<Text | null>(null);
+  const hostRef = useRef<NativeText | null>(null);
 
-  const attachRef = useCallback((node: Text | null) => {
+  const attachRef = useCallback((node: NativeText | null) => {
     hostRef.current = node;
   }, []);
 

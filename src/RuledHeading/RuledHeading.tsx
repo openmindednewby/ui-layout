@@ -1,8 +1,10 @@
 import React from 'react';
 
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
+
+import { Text } from '../theme/Text';
 
 export interface RuledHeadingProps {
   text: string;

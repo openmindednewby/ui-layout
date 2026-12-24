@@ -1,8 +1,10 @@
 import React from 'react';
 
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
+
+import { Text } from '../theme/Text';
 
 const HEADING_FONT_SIZE = 12;
 const HEADING_FONT_WEIGHT = '600' as const;

@@ -6,6 +6,7 @@ import { useUi } from '@dloizides/ui-feedback';
 
 import { AppText } from '../AppText/AppText';
 import { TextKind } from '../AppText/TextKind';
+import { cornerStyle } from '../theme/themeLook';
 
 const GAP = 8;
 const RADIUS = 12;
@@ -27,7 +28,7 @@ export const FactCard = ({ title, testID, children }: FactCardProps): React.Reac
   return (
     <View style={styles.block} testID={testID}>
       <AppText kind={TextKind.Strong}>{title}</AppText>
-      <View style={[styles.card, { borderColor: theme.colors.border, backgroundColor: theme.colors.surface }]}>{children}</View>
+      <View style={[styles.card, { borderColor: theme.colors.border, backgroundColor: theme.colors.surface }, cornerStyle(theme, 'card')]}>{children}</View>
     </View>
   );
 };

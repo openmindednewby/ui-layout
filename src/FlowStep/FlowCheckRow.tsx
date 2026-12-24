@@ -1,8 +1,13 @@
 import React from 'react';
 
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { useUi } from '@dloizides/ui-feedback';
 import { CONTROL_GAP_PX, CONTROL_HEIGHT_PX, CONTROL_ROW_PADDING_PX, CONTROL_ROW_PADDING_X_PX } from '@dloizides/design-tokens';
+
+import { Text } from '../theme/Text';
+import { cornerStyle } from '../theme/themeLook';
+import { useFlowRowStyles } from './flowRowLook';
 
 const EDGE_PX = 4;
 const RADIUS = 8;
@@ -60,18 +65,22 @@ const RowBox = ({ rowStyle, testID, onPress, children }: RowBoxProps): React.Rea
   : <Pressable accessible={false} focusable={false} style={rowStyle} testID={testID} onPress={onPress}>{children}</Pressable>);
 
 export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, actions, waiting = false, inline = false, side = false, onPress, accessibilityHint }: FlowCheckRowProps): React.ReactElement => {
-  const head = <><Text style={[styles.title, { color: colors.text }]}>{title}</Text>{status}</>;
-  const headBox = <View style={onPress === undefined ? styles.head : [styles.head, styles.headHit]} testID={`${testID}-head`}>{head}</View>;
-  const metaText = meta === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-meta`}>{meta}</Text>;
-  const mainParts = <>{headBox}{reason === undefined ? null : <Text style={[styles.small, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}{side ? metaText : null}</>;
+  const { theme } = useUi();
+  const look = useFlowRowStyles();
+  const titleText = <Text style={[styles.title, { color: colors.text }]}>{title}</Text>;
+  const head = look.statusFirst ? <>{status}{titleText}</> : <>{titleText}{status}</>;
+  const headBox = <View style={[styles.head, onPress === undefined ? null : styles.headHit, look.head]} testID={`${testID}-head`}>{head}</View>;
+  const metaText = meta === undefined ? null : <Text style={[styles.small, look.small, { color: colors.muted }]} testID={`${testID}-meta`}>{meta}</Text>;
+  const mainParts = <>{headBox}{reason === undefined ? null : <Text style={[styles.small, look.small, { color: colors.muted }]} testID={`${testID}-reason`}>{reason}</Text>}{side ? metaText : null}</>;
   const actionStyle = side ? styles.sideActions : inline ? styles.inlineActions : null;
   const fill = waiting && colors.tint !== undefined ? colors.tint : colors.surface;
-  const rowStyle = [styles.row, side ? styles.sideRow : null, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border, borderLeftColor: colors.edge }];
+  const rowStyle = [styles.row, side ? styles.sideRow : null, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border, borderLeftColor: colors.edge }, cornerStyle(theme, 'row'), look.row];
+  const mainStyle = [styles.main, look.main];
   return (
     <RowBox rowStyle={rowStyle} testID={testID} onPress={onPress}>
       {onPress === undefined
-        ? <View style={styles.main} testID={`${testID}-main`}>{mainParts}</View>
-        : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={styles.main} testID={`${testID}-main`} onPress={onPress}>{mainParts}</Pressable>}
+        ? <View style={mainStyle} testID={`${testID}-main`}>{mainParts}</View>
+        : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={mainStyle} testID={`${testID}-main`} onPress={onPress}>{mainParts}</Pressable>}
       {side ? null : metaText}
       {actions === undefined ? null : <View style={[styles.actions, actionStyle]} testID={`${testID}-actions`}>{actions}</View>}
     </RowBox>

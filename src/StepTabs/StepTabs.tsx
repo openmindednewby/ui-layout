@@ -1,8 +1,9 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import { useReducedMotion } from '@dloizides/rn-web-hooks';
 
+import { Text } from '../theme/Text';
 import { tabSelectedProps } from './tabSelectedProps';
 import { StepTabsSurround, isPillChip } from './StepTabsLook';
 import { stepCirclePaintOf, stepIconOf } from './stepCircle';

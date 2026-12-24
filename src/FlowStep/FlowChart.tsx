@@ -1,8 +1,11 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+
+import { FlowRowLookContext } from './flowRowLook';
+import type { FlowChartLook } from './flowRowLook';
 
 const LINK_W = 40;
 const LINE = 1.5;
@@ -47,7 +50,10 @@ export interface FlowChartProps {
   pathFirst?: boolean;
   rail?: boolean;
   equalRows?: boolean;
+  look?: FlowChartLook;
 }
+
+type ChartParts<K extends keyof FlowChartProps> = Omit<Required<Omit<FlowChartProps, 'look'>>, K> & { gap: object | null };
 
 const edge = (color: string, width: number, vertical: boolean): object => (vertical ? { borderLeftColor: color, borderLeftWidth: width } : { borderTopColor: color, borderTopWidth: width });
 
@@ -118,12 +124,12 @@ function stepStyle(equalRows: boolean, tallest: number): object[] {
   return tallest > 0 ? [styles.step, styles.equal, { minHeight: tallest }] : [styles.step, styles.natural];
 }
 
-const WideChart = ({ steps, result, colors, testID, resultWidth, pathFirst, equalRows }: Omit<Required<FlowChartProps>, 'wide' | 'rail'>): React.ReactElement => {
+const WideChart = ({ steps, result, colors, testID, resultWidth, pathFirst, equalRows, gap }: ChartParts<'wide' | 'rail'>): React.ReactElement => {
   const { boxes, total, measure, measureTotal } = useStepBoxes();
   const rowStyle = stepStyle(equalRows, tallestOf(boxes, steps.length));
   return (
     <View style={styles.wide} testID={testID}>
-      <View style={styles.steps} onLayout={measureTotal}>{steps.map((step, i) => <View key={step.key} style={rowStyle} testID={`${testID}-step`} onLayout={measure(i)}>{step}</View>)}</View>
+      <View style={[styles.steps, gap]} onLayout={measureTotal}>{steps.map((step, i) => <View key={step.key} style={rowStyle} testID={`${testID}-step`} onLayout={measure(i)}>{step}</View>)}</View>
       <WideLinks colors={colors} pathFirst={pathFirst} ys={linkYsOf(boxes.slice(0, steps.length), steps.length, total)} />
       <View style={{ width: resultWidth }} testID={`${testID}-result`}>{result}</View>
     </View>
@@ -137,28 +143,31 @@ export function fitsWide(width: number, resultWidth: number): boolean {
   return width === 0 || width - LINK_W - resultWidth >= MIN_STEPS_W;
 }
 
-const RailChart = ({ steps, result, colors, testID, pathFirst }: Omit<Required<FlowChartProps>, 'wide' | 'resultWidth' | 'rail' | 'equalRows'>): React.ReactElement => (
-  <View style={styles.rail} testID={testID}>
+const RailChart = ({ steps, result, colors, testID, pathFirst, gap }: ChartParts<'wide' | 'resultWidth' | 'rail' | 'equalRows'>): React.ReactElement => (
+  <View style={[styles.rail, gap]} testID={testID}>
     <View style={[styles.railLine, edge(colors.line, LINE, true)]} testID={`${testID}-rail`} />
     {steps.map((step, i) => <View key={step.key} style={styles.railItem}><Tick colors={colors} red={pathFirst && i === 0} />{step}</View>)}
       <View style={styles.railItem} testID={`${testID}-result`}><Tick colors={colors} red={pathFirst} />{result}</View>
   </View>
 );
 
-const StackChart = ({ steps, result, testID }: Pick<FlowChartProps, 'steps' | 'result' | 'testID'>): React.ReactElement => (
-  <View style={styles.stack} testID={testID}>
+const StackChart = ({ steps, result, testID, gap }: Pick<FlowChartProps, 'steps' | 'result' | 'testID'> & { gap: object | null }): React.ReactElement => (
+  <View style={[styles.stack, gap]} testID={testID}>
     {steps}
     <View testID={`${testID}-result`}>{result}</View>
   </View>
 );
 
 /** A flow chart: steps joined by lines to one result; side by side with a full-height result when wide and the measured width fits (a step never shrinks below its content), else a rail into the result below, or a plain stack with a full-width result when `rail` is false; `equalRows` gives wide steps the tallest step's height. */
-export const FlowChart = ({ steps, result, wide, colors, testID, resultWidth = DEFAULT_RESULT_W, pathFirst = false, rail = true, equalRows = false }: FlowChartProps): React.ReactElement => {
+export const FlowChart = ({ steps, result, wide, colors, testID, resultWidth = DEFAULT_RESULT_W, pathFirst = false, rail = true, equalRows = false, look }: FlowChartProps): React.ReactElement => {
   const [width, setWidth] = useState(0);
   const measureWidth = useCallback((event: LayoutChangeEvent) => setWidth(event.nativeEvent.layout.width), []);
-  const stacked = rail ? <RailChart colors={colors} pathFirst={pathFirst} result={result} steps={steps} testID={testID} /> : <StackChart result={result} steps={steps} testID={testID} />;
-  const chart = wide && fitsWide(width, resultWidth)
-    ? <WideChart colors={colors} equalRows={equalRows} pathFirst={pathFirst} result={result} resultWidth={resultWidth} steps={steps} testID={testID} />
+  const gap = look?.stepGap === undefined ? null : { gap: look.stepGap };
+  const side = wide && fitsWide(width, resultWidth);
+  const rowLook = useMemo(() => ({ look: look?.row, wide: side }), [look?.row, side]);
+  const stacked = rail ? <RailChart gap={gap} colors={colors} pathFirst={pathFirst} result={result} steps={steps} testID={testID} /> : <StackChart gap={gap} result={result} steps={steps} testID={testID} />;
+  const chart = side
+    ? <WideChart gap={gap} colors={colors} equalRows={equalRows} pathFirst={pathFirst} result={result} resultWidth={resultWidth} steps={steps} testID={testID} />
     : stacked;
-  return <View testID={`${testID}-box`} onLayout={measureWidth}>{chart}</View>;
+  return <View testID={`${testID}-box`} onLayout={measureWidth}><FlowRowLookContext.Provider value={rowLook}>{chart}</FlowRowLookContext.Provider></View>;
 };

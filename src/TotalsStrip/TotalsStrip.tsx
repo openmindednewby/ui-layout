@@ -1,9 +1,10 @@
 import React from 'react';
 
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { Text } from '../theme/Text';
 import { TotalsTone } from './TotalsTone';
 import { LAYOUT_COLLAPSE_BREAKPOINT } from '../constants';
 import { FigureStrip, figureCell } from '../FigureStrip/FigureStrip';

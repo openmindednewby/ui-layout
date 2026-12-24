@@ -44,6 +44,7 @@ import { useEscapeKey } from '../hooks/useEscapeKey';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
+import { cornerStyle } from '../theme/themeLook';
 import { isModalFooterStacked } from '../responsive';
 import type { ModalLook } from './ModalLook';
 import type { ModalSize } from './ModalSize';
@@ -198,9 +199,10 @@ export const Modal = ({
     () => [
       styles.dialog,
       { backgroundColor: theme.colors.surface, maxWidth: look?.maxWidth ?? SIZE_MAX_WIDTH[size] },
+      cornerStyle(theme, 'card'),
       look?.borderWidth === undefined ? undefined : { borderWidth: look.borderWidth, borderColor: theme.colors.border },
     ],
-    [theme.colors.surface, theme.colors.border, size, look?.maxWidth, look?.borderWidth],
+    [theme, size, look?.maxWidth, look?.borderWidth],
   );
   const overlayStyle = look?.top === undefined ? styles.overlay : [styles.overlay, { justifyContent: 'flex-start' as const, paddingTop: look.top }];
 

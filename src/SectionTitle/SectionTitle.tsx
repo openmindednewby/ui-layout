@@ -1,9 +1,10 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { Text } from '../theme/Text';
 import { MIN_TARGET_PX } from '../constants';
 
 const TITLE_FONT = 15;

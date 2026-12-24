@@ -1,9 +1,10 @@
 import React from 'react';
 
-import { Animated, Pressable, StyleSheet, Text, View, type PressableProps } from 'react-native';
+import { Animated, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { Text } from '../theme/Text';
 import { MIN_TARGET_PX } from '../constants';
 
 import { activeBoxOf, activeInkOf } from './SectionActiveBox';

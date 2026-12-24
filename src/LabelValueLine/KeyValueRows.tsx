@@ -1,8 +1,10 @@
 import React from 'react';
 
-import { StyleSheet, Text, View, type TextStyle } from 'react-native';
+import { StyleSheet, View, type TextStyle } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
+
+import { Text } from '../theme/Text';
 
 const DEFAULT_LABEL_WIDTH = 140;
 const VALUE_WRAP = { overflowWrap: 'anywhere' } as unknown as TextStyle;

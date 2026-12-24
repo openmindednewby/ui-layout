@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { Text } from '../theme/Text';
 import { BadgeTone } from '../StatusBadge/BadgeTone';
 import { attemptCardPaint, attemptCardPressPaint } from './attemptCardPaint';
 import { StripEdgeFade } from './StripEdgeFade';

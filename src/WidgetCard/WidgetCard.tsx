@@ -1,8 +1,11 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
+
+import { Text } from '../theme/Text';
+import { cornerStyle } from '../theme/themeLook';
 
 const RADIUS = 12;
 const PAD = 14;
@@ -29,7 +32,7 @@ export interface WidgetCardProps {
 export const WidgetCard = ({ title, children, icon, headerRight, footer, testID }: WidgetCardProps): React.ReactElement => {
   const { theme } = useUi();
   return (
-    <View style={[styles.card, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]} testID={testID}>
+    <View style={[styles.card, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }, cornerStyle(theme, 'card')]} testID={testID}>
       <View style={styles.head}>
         {icon === undefined ? null : <View aria-hidden>{icon}</View>}
         <Text accessibilityRole="header" style={[styles.title, { color: theme.colors.text }]}>{title}</Text>

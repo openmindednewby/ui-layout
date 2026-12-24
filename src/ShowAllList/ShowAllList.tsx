@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { Text } from '../theme/Text';
 import { visibleRows } from './visibleRows';
 
 const MIN_HIT = 44;

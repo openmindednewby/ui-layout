@@ -19,10 +19,11 @@
  */
 import React from 'react';
 
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { Text } from '../theme/Text';
 import { LAYOUT_TEST_IDS } from '../constants';
 
 const styles = StyleSheet.create({

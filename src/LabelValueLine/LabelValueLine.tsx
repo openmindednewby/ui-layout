@@ -1,8 +1,10 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
+
+import { Text } from '../theme/Text';
 
 const DEFAULT_LABEL_WIDTH = 120;
 const VALUE_BASIS = 160;

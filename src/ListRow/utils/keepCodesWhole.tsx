@@ -1,6 +1,8 @@
 import React from 'react';
 
-import { Text, type TextStyle } from 'react-native';
+import { type TextStyle } from 'react-native';
+
+import { Text } from '../../theme/Text';
 
 const HYPHENATED = /([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+)/u;
 const DIGIT = /\d/;

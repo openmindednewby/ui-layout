@@ -1,9 +1,10 @@
 import React from 'react';
 
-import { Text, type StyleProp, type TextStyle } from 'react-native';
+import { type StyleProp, type TextStyle } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { Text } from '../theme/Text';
 import { TextKind } from './TextKind';
 
 export interface AppTextProps {

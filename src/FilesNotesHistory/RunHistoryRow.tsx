@@ -1,9 +1,11 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { Text } from '../theme/Text';
+import { cornerStyle } from '../theme/themeLook';
 import { cardBoxStyle, cardInsetRowStyle, cardTitleStyle, useCardLook } from '../SectionCard/CardLook';
 import type { CardLook } from '../SectionCard/CardLook';
 
@@ -28,7 +30,7 @@ export interface RunHistoryRowProps {
 export const RunHistoryRow = ({ title, meta, action, look, inset = false, testID }: RunHistoryRowProps): React.ReactElement => {
   const { theme } = useUi();
   const resolved = useCardLook(look);
-  const boxStyle = [styles.box, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }, cardBoxStyle(resolved)];
+  const boxStyle = [styles.box, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }, cornerStyle(theme, 'card'), cardBoxStyle(resolved)];
   const content = (
     <>
       <Text accessibilityRole="header" style={[styles.title, { color: theme.colors.text }, cardTitleStyle(resolved)]} testID={`${testID}-title`}>{title}</Text>

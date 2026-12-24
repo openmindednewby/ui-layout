@@ -27,7 +27,7 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
+  
   View,
   type PressableProps,
   type StyleProp,
@@ -36,6 +36,7 @@ import {
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { Text } from '../theme/Text';
 import { MIN_TARGET_PX } from '../constants';
 import { EdgeFadeStrip } from './EdgeFadeStrip';
 import { EDGE_FADE_SCROLL_THROTTLE_MS, useEdgeFade } from './edgeFade';
