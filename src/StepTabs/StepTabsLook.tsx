@@ -87,3 +87,8 @@ export const StepTabsSurround = ({ look, stuck, motion, testID, children }: Surr
 export function isPillChip(look: StepTabsLook | undefined): boolean {
   return look?.chip === StepTabsChip.Pill;
 }
+
+/** Whether compact steps draw as 44x32 rounded-rectangle icon tiles. */
+export function isTileChip(look: StepTabsLook | undefined): boolean {
+  return look?.chip === StepTabsChip.Tile;
+}
