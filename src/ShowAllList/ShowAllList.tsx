@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { visibleRows } from './visibleRows';
 

@@ -13,10 +13,10 @@
  */
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@dloizides/ui-buttons';
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { ConfirmDialogFocus } from './ConfirmDialogFocus';
 import type { ConfirmDialogLook } from './ConfirmDialogLook';

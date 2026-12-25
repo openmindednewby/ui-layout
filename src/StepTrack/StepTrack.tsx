@@ -1,18 +1,14 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
+import { STEP_MARK } from './stepMark';
+import { StepTrackIconItem, stepTrackIconRow } from './StepTrackIcons';
+import type { StepTrackIconLook } from './StepTrackIcons';
 import { StepTrackState } from './StepTrackState';
 
-const MARK: Readonly<Record<StepTrackState, string>> = {
-  [StepTrackState.Done]: '\u2713',
-  [StepTrackState.Current]: '\u25cf',
-  [StepTrackState.Todo]: '\u25cb',
-  [StepTrackState.Failed]: '\u2715',
-  [StepTrackState.Cancelled]: '\u2013',
-};
 const PLAIN: readonly StepTrackState[] = [StepTrackState.Done, StepTrackState.Todo];
 
 const styles = StyleSheet.create({
@@ -30,6 +26,10 @@ export interface StepTrackStep {
   label: string;
   stateText: string;
   state: StepTrackState;
+  /** Icon look only: the step's icon, the line under its name and its status mark; each icon gets the colour to draw in. */
+  icon?: (color: string) => React.ReactNode;
+  detail?: string;
+  markIcon?: (color: string) => React.ReactNode;
 }
 
 export interface StepTrackProps {
@@ -37,24 +37,26 @@ export interface StepTrackProps {
   label: string;
   testID: string;
   bar?: React.ReactNode;
+  look?: StepTrackIconLook;
 }
 
 const currentProps = (state: StepTrackState): object => (state === StepTrackState.Current ? { 'aria-current': 'step' } : {});
 
-/** Named steps in one wrapping line, each with a mark for its state, and a slot under them for a progress bar. */
-export const StepTrack = ({ steps, label, testID, bar }: StepTrackProps): React.ReactElement => {
+/** Named steps in one wrapping line, each with a mark for its state, and a slot under them for a progress bar; `look` draws each step as an icon with a status mark. */
+export const StepTrack = ({ steps, label, testID, bar, look }: StepTrackProps): React.ReactElement => {
   const { colors } = useUi().theme;
   return (
     <View style={styles.stack} testID={testID}>
-      <View aria-label={label} role="list" style={styles.row}>
+      <View aria-label={label} role="list" style={look === undefined ? styles.row : stepTrackIconRow}>
         {steps.map((step, index) => {
+          if (look !== undefined) return <StepTrackIconItem key={step.key} current={currentProps(step.state)} look={look} step={step} testID={`${testID}-step-${step.key}`} />;
           const ink = { color: step.state === StepTrackState.Todo ? colors.textSecondary : colors.text };
-          const look = [styles.text, PLAIN.includes(step.state) ? null : styles.bold, ink];
+          const words = [styles.text, PLAIN.includes(step.state) ? null : styles.bold, ink];
           return (
             <View key={step.key} role="listitem" style={styles.item} testID={`${testID}-step-${step.key}`} {...currentProps(step.state)}>
               {index === 0 ? null : <View aria-hidden style={[styles.joint, { backgroundColor: colors.border }]} />}
-              <Text aria-hidden style={look}>{MARK[step.state]}</Text>
-              <Text style={look}>{step.label}</Text>
+              <Text aria-hidden style={words}>{STEP_MARK[step.state]}</Text>
+              <Text style={words}>{step.label}</Text>
               <Text style={styles.spoken}>{`, ${step.stateText}`}</Text>
             </View>
           );

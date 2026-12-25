@@ -1,9 +1,9 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { CONTROL_ROW_PADDING_PX } from '@dloizides/design-tokens';
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { resolveBannerColors } from './bannerColors';
 import { BannerIcon } from './BannerIcon';

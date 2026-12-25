@@ -1,6 +1,9 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
+import { UiText as Text } from '@dloizides/ui-feedback';
+
 
 const SIZE = 22;
 const BORDER = 2;

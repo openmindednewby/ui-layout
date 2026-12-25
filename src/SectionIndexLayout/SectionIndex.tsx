@@ -1,8 +1,8 @@
 import React from 'react';
 
-import { Animated, Pressable, StyleSheet, Text, View, type PressableProps } from 'react-native';
+import { Animated, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { MIN_TARGET_PX } from '../constants';
 

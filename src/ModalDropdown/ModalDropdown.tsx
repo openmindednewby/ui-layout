@@ -11,10 +11,10 @@
  */
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 
-import { Animated, FlatList, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, FlatList, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 
 import { useA11y, MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
-import { useUi, MODAL_OVERLAY_COLOR } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi, MODAL_OVERLAY_COLOR } from '@dloizides/ui-feedback';
 import { useEnterExit } from '@dloizides/ui-motion';
 
 import { useFocusTrap } from '../hooks/useFocusTrap';

@@ -1,8 +1,8 @@
 import React from 'react';
 
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { TYPE_SCALE_BREAKPOINT } from '../constants';
 
@@ -53,7 +53,7 @@ export const ActionCard = ({ head, meta, metaAside, media, facts, actions, trail
   const hasMeta = isSet(meta) || isSet(metaAside);
   const hasRow = isSet(actions) || isSet(trailingActions);
   return (
-    <View style={[styles.root, { backgroundColor: look.surface, borderColor: look.border }]} testID={testID}>
+    <View style={[styles.root, { backgroundColor: look.surface, borderColor: look.border }, cornerStyle(theme, 'card')]} testID={testID}>
       <View style={styles.head}>{head}</View>
       {hasMeta ? <View style={styles.metaRow} testID={`${testID}-metarow`}>{isSet(meta) ? <Text style={[styles.meta, { color: look.muted }]} testID={`${testID}-meta`}>{meta}</Text> : <View />}{metaAside}</View> : null}
       {isSet(media) || isSet(facts) ? (

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { MIN_TARGET_PX } from '../constants';
 
@@ -55,7 +55,7 @@ export const RecordActionButton = ({ label, hint, testID, icon, onPress, iconOnl
       accessibilityRole="button"
       accessibilityState={{ disabled }}
       disabled={disabled}
-      style={[styles.base, { backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }, disabled && styles.disabled]}
+      style={[styles.base, { backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }, cornerStyle(theme, 'control'), disabled && styles.disabled]}
       testID={testID}
       onPress={onPress}
     >

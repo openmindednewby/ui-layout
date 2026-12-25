@@ -4,9 +4,9 @@
  */
 import React, { useMemo } from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
 
@@ -140,7 +140,7 @@ export const StatusBadge = ({
     <View
       accessibilityHint={accessibilityHint ?? t(LAYOUT_I18N.statusBadgeHint)}
       accessibilityLabel={accessibilityLabel ?? label}
-      style={[styles.badge, SIZE_BOX[size], wrap && styles.badgeWrap, hasIcon && styles.badgeWithIcon, dynamicBadge, dashed && styles.badgeDashed, dashed && dashedColor]}
+      style={[styles.badge, SIZE_BOX[size], cornerStyle(theme, 'badge'), wrap && styles.badgeWrap, hasIcon && styles.badgeWithIcon, dynamicBadge, dashed && styles.badgeDashed, dashed && dashedColor]}
       testID={testID}
     >
       {hasIcon ? <View aria-hidden>{shown}</View> : null}

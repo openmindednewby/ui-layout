@@ -5,7 +5,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 
 import { AttemptStrip } from './AttemptStrip';
 
-jest.mock('@dloizides/ui-feedback', () => ({ useUi: () => ({ theme: { colors: {} } }) }));
+jest.mock('@dloizides/ui-feedback', () => ({ ...jest.requireActual('@dloizides/ui-feedback'), useUi: () => ({ theme: { colors: {} } }) }));
 const mockPressPaint = jest.fn((_theme: unknown, _press: unknown) => ({}));
 jest.mock('./attemptCardPaint', () => ({ attemptCardPaint: () => ({}), attemptCardPressPaint: (theme: unknown, press: unknown) => mockPressPaint(theme, press) }));
 

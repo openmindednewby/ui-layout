@@ -35,7 +35,7 @@ import {
 } from 'react-native';
 
 import { IconButton } from '@dloizides/ui-buttons';
-import { MODAL_OVERLAY_COLOR, useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, MODAL_OVERLAY_COLOR, useUi } from '@dloizides/ui-feedback';
 import { SvgIcon } from '@dloizides/ui-icons';
 import { useEnterExit } from '@dloizides/ui-motion';
 
@@ -198,9 +198,10 @@ export const Modal = ({
     () => [
       styles.dialog,
       { backgroundColor: theme.colors.surface, maxWidth: look?.maxWidth ?? SIZE_MAX_WIDTH[size] },
+      cornerStyle(theme, 'card'),
       look?.borderWidth === undefined ? undefined : { borderWidth: look.borderWidth, borderColor: theme.colors.border },
     ],
-    [theme.colors.surface, theme.colors.border, size, look?.maxWidth, look?.borderWidth],
+    [theme, size, look?.maxWidth, look?.borderWidth],
   );
   const overlayStyle = look?.top === undefined ? styles.overlay : [styles.overlay, { justifyContent: 'flex-start' as const, paddingTop: look.top }];
 

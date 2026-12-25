@@ -24,7 +24,9 @@
  */
 import React, { useCallback, useMemo, useRef } from "react";
 
-import { Platform, StyleSheet, Text, View, type TextStyle } from "react-native";
+import { Platform, StyleSheet, View, type Text as NativeText, type TextStyle } from "react-native";
+
+import { UiText as Text } from '@dloizides/ui-feedback';
 
 import { Tooltip } from "@dloizides/ui-primitives";
 
@@ -87,9 +89,9 @@ export const TruncatedText = ({
   accessibilityHint,
 }: TruncatedTextProps): React.ReactElement => {
   const { width, measureRef, onLayout } = useAvailableWidth();
-  const hostRef = useRef<Text | null>(null);
+  const hostRef = useRef<NativeText | null>(null);
 
-  const attachRef = useCallback((node: Text | null) => {
+  const attachRef = useCallback((node: NativeText | null) => {
     hostRef.current = node;
   }, []);
 

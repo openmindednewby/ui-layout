@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { UiProvider, useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, UiProvider, useUi } from '@dloizides/ui-feedback';
 
 import { Accordion } from '../Accordion/Accordion';
 import { AccordionItem } from '../Accordion/AccordionItem';

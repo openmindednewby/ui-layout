@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.159.0
+
+- Theme settings, both opt-in: `theme.radii` rounds the parts by kind of box and `theme.typography.textFont` is the font of all text a part draws. A theme with neither gives the same output as before. Corners apply to `SectionCard`, `RunHistoryRow`, `WidgetCard`, `ActionCard`, `StatTile`, `FactCard`, `Modal` (`card`), `FlowResultCard` (`panel`), `FlowCheckRow` (`row`), `RecordActionButton` (`control`) and `StatusBadge` (`badge`); a part's own look wins.
+- `StepTrack`: opt-in `look` (`shape` ring or tile, `filled`, `tones` per state). Each step then shows its `icon` with a small status mark (`markIcon`) and a `detail` line.
+- `SectionCard`: `title` is optional; opt-in `heading` (`icon`, `color`, `band`) and `look.padding: 'none'` for rows that run to the edge.
+- `FlowChart`: opt-in `look`: `stepGap`, and `row` for its check rows (`statusFirst`, `titleWidth` while wide, `evenBorder`, `detailSize`).
+- `FlowResultCard`: `label` is optional; opt-in `look` (`size: 'lg'`, `actions: 'bottom' | 'stacked'`).
+- `StackedFact`: opt-in `look="sentence"`. `TimeRailRow`: opt-in `look` (`tight`, `entry`) and `divided`.
+- Stories `RoundLook.showcase.tsx`.
+- `SectionCard`: opt-in `look.gap`, `look.paddingY` and `heading.weight`. `FlowChart` `look.row.height`: the height of a one-line check row while the chart is wide; rows with `onPress` keep theirs.
+- Peer `@dloizides/ui-feedback` is now `>=1.41.0`, which holds the shared text part and corner helper.
+
+## 1.158.0
+
+- `CardLook`: opt-in `surface` fill (`surface`, `elevated`, `background`). Omitted, the card keeps the theme surface.
+
 ## 1.157.0
 
 - `FormDialog`: opt-in `submitDisabled`. The submit button shows the disabled look and is aria-disabled, and neither the button nor Enter calls `onSubmit`. Omitted, nothing changes. Story `FormDialogSubmitDisabled.showcase.tsx`.

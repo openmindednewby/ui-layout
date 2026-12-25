@@ -1,8 +1,8 @@
 import { forwardRef, useState } from 'react';
 
-import { Platform, Pressable, StyleSheet, Text, type LayoutChangeEvent, type PressableProps, type View, type ViewStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet, type LayoutChangeEvent, type PressableProps, type View, type ViewStyle } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { MIN_TARGET_PX } from '../constants';
 import { isFocusVisible } from './focusVisible';

@@ -1,8 +1,8 @@
 import React from 'react';
 
-import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { useUi, type UiThemeColors } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi, type UiThemeColors } from '@dloizides/ui-feedback';
 import { SvgIcon } from '@dloizides/ui-icons';
 
 import { plateBox, plateText, type ChipPlate } from '../chipPlate';

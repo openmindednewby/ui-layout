@@ -1,8 +1,8 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { BadgeTone } from '../StatusBadge/BadgeTone';
 import { StatusBadge } from '../StatusBadge/StatusBadge';

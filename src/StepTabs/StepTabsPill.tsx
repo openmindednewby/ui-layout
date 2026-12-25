@@ -1,6 +1,8 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
+
+import { UiText as Text } from '@dloizides/ui-feedback';
 
 import { tabSelectedProps } from './tabSelectedProps';
 import type { StepTab } from './StepTabs';

@@ -1,9 +1,9 @@
 import React from 'react';
 
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { AA_NORMAL_TEXT_RATIO, UI_DEEP_STEP, UI_MAIN_STEP, isHexColor, meetsContrast } from '@dloizides/design-tokens';
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 import type { UiTheme } from '@dloizides/ui-feedback';
 
 import { MIN_TARGET_PX } from '../constants';

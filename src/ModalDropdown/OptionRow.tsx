@@ -4,9 +4,9 @@
  */
 import React, { useCallback } from 'react';
 
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { LAYOUT_I18N, MIN_TARGET_PX } from '../constants';
 

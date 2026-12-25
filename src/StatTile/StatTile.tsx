@@ -2,7 +2,7 @@ import React from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { cornerStyle, useUi } from '@dloizides/ui-feedback';
 
 import { AppText } from '../AppText/AppText';
 import { TextKind } from '../AppText/TextKind';
@@ -30,7 +30,7 @@ export interface StatTileProps {
 export const StatTile = ({ label, value, note, testID }: StatTileProps): React.ReactElement => {
   const { theme } = useUi();
   return (
-    <View style={[styles.tile, { borderColor: theme.colors.border, backgroundColor: theme.colors.surface }]} testID={testID}>
+    <View style={[styles.tile, { borderColor: theme.colors.border, backgroundColor: theme.colors.surface }, cornerStyle(theme, 'card')]} testID={testID}>
       <AppText kind={TextKind.Muted}>{label}</AppText>
       <AppText style={styles.figure} testID={testID === undefined ? undefined : `${testID}-value`}>{value}</AppText>
       {note === undefined ? null : <AppText kind={TextKind.Muted}>{note}</AppText>}

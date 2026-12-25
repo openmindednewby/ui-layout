@@ -1,7 +1,9 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
+
+import { UiText as Text } from '@dloizides/ui-feedback';
 
 import { FlowNodeLook } from './FlowNodeLook';
 
