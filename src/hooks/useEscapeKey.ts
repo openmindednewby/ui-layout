@@ -5,7 +5,7 @@
  * RN `Modal`'s `onRequestClose`. The `document` listener is attached ONLY while `enabled`,
  * so a closed dialog never intercepts an Escape meant for something else on the page.
  */
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 import { Platform } from 'react-native';
 
@@ -17,23 +17,16 @@ function isInsideOpenMenu(target: EventTarget | null): boolean {
 }
 
 export function useEscapeKey(enabled: boolean, onClose: () => void): void {
-  const isEscapeForMenu = useRef(false);
-
   useEffect(() => {
     if (Platform.OS !== 'web' || !enabled) return;
 
     const onKeyDownCapture = (event: KeyboardEvent): void => {
-      if (event.key === ESCAPE_KEY) isEscapeForMenu.current = isInsideOpenMenu(event.target);
-    };
-    const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === ESCAPE_KEY && !isEscapeForMenu.current) onClose();
+      if (event.key === ESCAPE_KEY && !isInsideOpenMenu(event.target)) onClose();
     };
     document.addEventListener('keydown', onKeyDownCapture, true);
-    document.addEventListener('keydown', onKeyDown);
 
     return () => {
       document.removeEventListener('keydown', onKeyDownCapture, true);
-      document.removeEventListener('keydown', onKeyDown);
     };
   }, [enabled, onClose]);
 }
