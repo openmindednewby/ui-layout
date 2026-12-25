@@ -17,3 +17,10 @@ export const CardLookShowcase = (): React.ReactElement => (
     testID="showcase-card-look"
   />
 );
+
+const SURFACE_LOOK = { surface: 'elevated' } as const;
+
+/** Showcase story: a card filled with the theme elevated surface colour instead of the default surface. */
+export const CardLookSurfaceShowcase = (): React.ReactElement => (
+  <SectionCard look={SURFACE_LOOK} testID="showcase-card-look-surface" title="showcase.cardLook.surface"><Text>showcase.cardLook.surfaceBody</Text></SectionCard>
+);

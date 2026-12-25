@@ -258,7 +258,7 @@ export type { KeyValueAlign, KeyValueRow, KeyValueRowsProps } from './LabelValue
 export { SectionCard } from './SectionCard/SectionCard';
 export type { SectionCardProps } from './SectionCard/SectionCard';
 export { CardLookContext } from './SectionCard/CardLook';
-export type { CardLook, CardPadding, CardRadius, CardTitleSize } from './SectionCard/CardLook';
+export type { CardLook, CardPadding, CardRadius, CardSurface, CardTitleSize } from './SectionCard/CardLook';
 export { SectionLabel } from './SectionCard/SectionLabel';
 export type { SectionLabelProps } from './SectionCard/SectionLabel';
 export { ShowAllList } from './ShowAllList/ShowAllList';

@@ -6,7 +6,7 @@ import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { bandStyle, CardBody, headedCardStyle, headingText } from './CardHeading';
 import type { CardHeading } from './CardHeading';
-import { cardBoxStyle, cardTitleStyle, useCardLook } from './CardLook';
+import { cardBoxStyle, cardSurfaceColor, cardTitleStyle, useCardLook } from './CardLook';
 import type { CardLook } from './CardLook';
 
 const PILL_RADIUS = 999;
@@ -37,7 +37,7 @@ export const SectionCard = ({ title, testID, count, aside, look, heading, childr
   const resolved = useCardLook(look);
   const box = cardBoxStyle(resolved);
   return (
-    <View style={[styles.card, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }, cornerStyle(theme, 'card'), headedCardStyle(heading, box)]} testID={testID}>
+    <View style={[styles.card, { backgroundColor: cardSurfaceColor(resolved, theme.colors), borderColor: theme.colors.border }, cornerStyle(theme, 'card'), headedCardStyle(heading, box)]} testID={testID}>
       {title === undefined ? null : <View style={[styles.head, bandStyle(heading)]}>
         {heading?.icon === undefined ? null : <View aria-hidden testID={`${testID}-icon`}>{heading.icon}</View>}
         <Text accessibilityRole="header" style={[styles.title, { color: theme.colors.text }, cardTitleStyle(resolved), headingText(heading)]} testID={`${testID}-title`}>{title}</Text>

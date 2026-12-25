@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { cardBoxStyle, cardInsetRowStyle, cardTitleStyle, useCardLook } from '../SectionCard/CardLook';
+import { cardBoxStyle, cardInsetRowStyle, cardSurfaceColor, cardTitleStyle, useCardLook } from '../SectionCard/CardLook';
 import type { CardLook } from '../SectionCard/CardLook';
 
 const styles = StyleSheet.create({
@@ -28,7 +28,7 @@ export interface RunHistoryRowProps {
 export const RunHistoryRow = ({ title, meta, action, look, inset = false, testID }: RunHistoryRowProps): React.ReactElement => {
   const { theme } = useUi();
   const resolved = useCardLook(look);
-  const boxStyle = [styles.box, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }, cornerStyle(theme, 'card'), cardBoxStyle(resolved)];
+  const boxStyle = [styles.box, { backgroundColor: cardSurfaceColor(resolved, theme.colors), borderColor: theme.colors.border }, cornerStyle(theme, 'card'), cardBoxStyle(resolved)];
   const content = (
     <>
       <Text accessibilityRole="header" style={[styles.title, { color: theme.colors.text }, cardTitleStyle(resolved)]} testID={`${testID}-title`}>{title}</Text>
