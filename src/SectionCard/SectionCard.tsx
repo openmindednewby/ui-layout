@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
-import { cardBoxStyle, cardTitleStyle, useCardLook } from './CardLook';
+import { cardBoxStyle, cardSurfaceColor, cardTitleStyle, useCardLook } from './CardLook';
 import type { CardLook } from './CardLook';
 
 const PILL_RADIUS = 999;
@@ -32,7 +32,7 @@ export const SectionCard = ({ title, testID, count, aside, look, children }: Sec
   const muted = { color: theme.colors.textSecondary };
   const resolved = useCardLook(look);
   return (
-    <View style={[styles.card, { backgroundColor: theme.colors.surface, borderColor: theme.colors.border }, cardBoxStyle(resolved)]} testID={testID}>
+    <View style={[styles.card, { backgroundColor: cardSurfaceColor(resolved, theme.colors), borderColor: theme.colors.border }, cardBoxStyle(resolved)]} testID={testID}>
       <View style={styles.head}>
         <Text accessibilityRole="header" style={[styles.title, { color: theme.colors.text }, cardTitleStyle(resolved)]} testID={`${testID}-title`}>{title}</Text>
         {count === undefined ? null : <Text style={[styles.count, muted, { backgroundColor: theme.colors.background }]} testID={`${testID}-count`}>{count}</Text>}
