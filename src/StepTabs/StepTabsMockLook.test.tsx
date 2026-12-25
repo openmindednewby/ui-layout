@@ -55,6 +55,6 @@ describe('StepTabsPill', () => {
     const fill = boxOf('step-one-fill');
     const hit = boxOf('step-one');
 
-    expect({ fill: fill.height, radius: fill.borderTopLeftRadius, hit: hit.minHeight, hitPaint: hit.backgroundColor }).toEqual({ fill: '32px', radius: '10px', hit: '44px', hitPaint: '' });
+    expect({ fill: fill.height, radius: fill.borderTopLeftRadius, hit: hit.minHeight, hitPaint: hit.backgroundColor }).toEqual({ fill: '32px', radius: '10px', hit: '44px', hitPaint: 'rgba(0, 0, 0, 0)' });
   });
 });
