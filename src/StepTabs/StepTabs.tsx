@@ -1,12 +1,12 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import type { LayoutChangeEvent } from 'react-native';
+import type { LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native';
 
 import { UiText as Text } from '@dloizides/ui-feedback';
 import { useReducedMotion } from '@dloizides/rn-web-hooks';
 
 import { tabSelectedProps } from './tabSelectedProps';
-import { StepTabsSurround, isPillChip } from './StepTabsLook';
+import { StepTabsSurround, isPillChip, isTileChip } from './StepTabsLook';
 import { stepCirclePaintOf, stepIconOf } from './stepCircle';
 import type { StepCirclePaint } from './stepCircle';
 import { StepTabsPill } from './StepTabsPill';
@@ -22,6 +22,9 @@ const BAR = 2;
 const CAPTION_SIZE = 10;
 const CAPTION_OPACITY = 0.7;
 const CAPTION_GAP = 6;
+const TILE_HEIGHT = 32;
+const TILE_RADIUS = 10;
+const TILE_GAP = 2;
 
 const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexGrow: 1, justifyContent: 'space-between' },
@@ -33,6 +36,9 @@ const styles = StyleSheet.create({
   caption: { fontSize: CAPTION_SIZE, opacity: CAPTION_OPACITY, textAlign: 'center' },
   active: { fontWeight: '700' },
   bar: { alignSelf: 'stretch', height: BAR },
+  tile: { alignItems: 'center', borderRadius: TILE_RADIUS, borderWidth: 2, height: TILE_HEIGHT, justifyContent: 'center', width: CIRCLE },
+  tileStep: { justifyContent: 'center' },
+  tileChips: { gap: TILE_GAP },
 });
 
 const labelWeightOf = (text: StepTabsLookText | undefined): { fontWeight: StepTabsLookText['labelWeight'] } | null => (text?.labelWeight === undefined ? null : { fontWeight: text.labelWeight });
@@ -76,6 +82,7 @@ interface StepProps {
   tab: StepTab;
   active: boolean;
   compact: boolean;
+  tile: boolean;
   paint: StepCirclePaint;
   activeRingColor: string;
   labelColor: string;
@@ -83,26 +90,32 @@ interface StepProps {
   onLayout?: (event: LayoutChangeEvent) => void;
 }
 
-const Step = ({ tab, active, compact, paint, activeRingColor, labelColor, text, onChange, onLayout }: StepProps): React.ReactElement => (
-  <Pressable accessibilityHint={tab.accessibilityHint} accessibilityLabel={tab.accessibilityLabel} accessibilityRole="tab" {...tabSelectedProps(active)} style={compact ? styles.step : [styles.step, styles.spaced]} testID={tab.testID} onLayout={onLayout} onPress={() => onChange(tab.key)}>
-    <View style={[styles.circle, paint]} testID={`${tab.testID}-circle`}>
+const stepStyleOf = (compact: boolean, tile: boolean): StyleProp<ViewStyle> => {
+  if (tile) return [styles.step, styles.tileStep];
+  return compact ? styles.step : [styles.step, styles.spaced];
+};
+
+const Step = ({ tab, active, compact, tile, paint, activeRingColor, labelColor, text, onChange, onLayout }: StepProps): React.ReactElement => (
+  <Pressable accessibilityHint={tab.accessibilityHint} accessibilityLabel={tab.accessibilityLabel} accessibilityRole="tab" {...tabSelectedProps(active)} style={stepStyleOf(compact, tile)} testID={tab.testID} onLayout={onLayout} onPress={() => onChange(tab.key)}>
+    <View style={[tile ? styles.tile : styles.circle, paint]} testID={`${tab.testID}-circle`}>
       {stepIconOf(tab, labelColor)}
       {tab.badge === undefined ? null : <View style={[styles.badge, { backgroundColor: tab.colors.badgeFill, borderColor: tab.colors.badgeRing }]} testID={`${tab.testID}-badge`}>{tab.badge}</View>}
     </View>
     {compact ? null : <Text style={[styles.label, active ? styles.active : null, labelWeightOf(text), { color: labelColor }]} testID={`${tab.testID}-label`}>{tab.label}</Text>}
     {compact || tab.caption === undefined ? null : <Text numberOfLines={1} style={[styles.caption, captionTextOf(text, labelColor)]} testID={`${tab.testID}-caption`}>{tab.caption}</Text>}
-    {compact && active ? <View style={[styles.bar, { backgroundColor: activeRingColor }]} testID={`${tab.testID}-bar`} /> : null}
+    {compact && active && !tile ? <View style={[styles.bar, { backgroundColor: activeRingColor }]} testID={`${tab.testID}-bar`} /> : null}
   </Pressable>
 );
 
-/** Round icon steps as a tab list; compact drops the labels to 44 px chips (or inline labelled pills) in a sideways-scrolling row that keeps the selected step in view. */
+/** Round icon steps as a tab list; compact drops the labels to 44 px chips, 44x32 tiles or inline labelled pills in a sideways-scrolling row that keeps the selected step in view. */
 export const StepTabs = ({ tabs, activeKey, activeRingColor, labelColor, compact, onChange, accessibilityLabel, accessibilityHint, testID, look }: StepTabsProps): React.ReactElement => {
   const pill = compact && isPillChip(look);
+  const tile = compact && isTileChip(look);
   const scroll = useActiveStepScroll(compact, activeKey);
   const motion = stuckTransitionOf(compact, useReducedMotion());
   const steps = tabs.map((tab) => pill
     ? <StepTabsPill key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} labelColor={labelColor} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />
-    : <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} paint={stepCirclePaintOf({ tab, active: tab.key === activeKey, activeRingColor, look })} text={look?.text} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />);
-  const row = <ScrollView ref={scroll.ref} horizontal accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" contentContainerStyle={styles.chips} showsHorizontalScrollIndicator={false} testID={testID}>{steps}</ScrollView>;
+    : <Step key={tab.key} active={tab.key === activeKey} activeRingColor={activeRingColor} compact={compact} labelColor={labelColor} tile={tile} paint={stepCirclePaintOf({ tab, active: tab.key === activeKey, activeRingColor, look })} text={look?.text} tab={tab} onChange={onChange} onLayout={scroll.onStepLayout(tab.key)} />);
+  const row = <ScrollView ref={scroll.ref} horizontal accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole="tablist" contentContainerStyle={tile ? [styles.chips, styles.tileChips] : styles.chips} showsHorizontalScrollIndicator={false} testID={testID}>{steps}</ScrollView>;
   return <StepTabsSurround look={look} motion={motion} stuck={compact} testID={testID}>{row}</StepTabsSurround>;
 };

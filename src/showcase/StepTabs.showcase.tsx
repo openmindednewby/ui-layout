@@ -17,6 +17,8 @@ const SURFACE = { background: '#ffffff', border: '#dde1e8', shadow: '#0f172a' };
 const LOOKS = [StepTabsSurface.Card, StepTabsSurface.Band, StepTabsSurface.CardHeader].map((surface) => ({ surface, marker: StepTabsMarker.Fill, colors: SURFACE, header: null }));
 const RING_LOOK = { surface: StepTabsSurface.Card, marker: StepTabsMarker.Ring, colors: SURFACE };
 const PILL_LOOK = { surface: StepTabsSurface.Card, marker: StepTabsMarker.Fill, colors: SURFACE, chip: StepTabsChip.Pill };
+const TILE_LOOK = { surface: StepTabsSurface.Card, marker: StepTabsMarker.Fill, colors: SURFACE, chip: StepTabsChip.Tile, inset: { top: 2, horizontal: 6, bottom: 2 } };
+const INSET_LOOK = { surface: StepTabsSurface.Card, marker: StepTabsMarker.Fill, colors: SURFACE, inset: { top: 10, horizontal: 8, bottom: 0 } };
 const hasBadge = (index: number): boolean => index > 0 && index < KEYS.length - 1;
 const TABS: StepTab[] = KEYS.map((key, index) => ({ key, label: key, icon: null, badge: hasBadge(index) ? <View /> : undefined, caption: index === KEYS.length - 1 ? 'showcase.stepTabs.caption' : undefined, colors: COLORS, accessibilityLabel: key, accessibilityHint: key, testID: `showcase-step-${index}` }));
 
@@ -32,6 +34,8 @@ export const StepTabsShowcase = (): React.ReactElement => {
       {LOOKS.map((look) => <StepTabs key={look.surface} accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} compact={false} labelColor={LABEL_INK} look={look} tabs={TABS} testID={`step-tabs-${look.surface}`} onChange={setActive} />)}
       <StepTabs compact accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} labelColor={LABEL_INK} look={RING_LOOK} tabs={TABS} testID="step-tabs-ring" onChange={setActive} />
       <StepTabs compact accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} labelColor={LABEL_INK} look={PILL_LOOK} tabs={TABS} testID="step-tabs-pill" onChange={setActive} />
+      <StepTabs compact accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} labelColor={LABEL_INK} look={TILE_LOOK} tabs={TABS} testID="step-tabs-tile" onChange={setActive} />
+      <StepTabs accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} compact={false} labelColor={LABEL_INK} look={INSET_LOOK} tabs={TABS} testID="step-tabs-inset" onChange={setActive} />
       <StepTabs accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} compact={false} labelColor={LABEL_INK} look={SLOT_LOOK} tabs={TABS} testID="step-tabs-footer" onChange={setActive} />
       <StepTabs compact accessibilityHint="showcase.stepTabs.hint" accessibilityLabel="showcase.stepTabs.label" activeKey={active} activeRingColor={ACTIVE_RING} labelColor={LABEL_INK} look={SLOT_LOOK} tabs={TABS} testID="step-tabs-footer-stuck" onChange={setActive} />
     </View>

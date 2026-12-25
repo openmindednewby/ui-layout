@@ -7,7 +7,7 @@ export type { StuckTransition } from './stuckTransition';
 export { StepTabsSurface } from './StepTabsSurface';
 export { StepTabsMarker } from './StepTabsMarker';
 export { StepTabsChip } from './StepTabsChip';
-export type { StepTabsLook, StepTabsLookColors, StepTabsLookText } from './StepTabsLook';
+export type { StepTabsLook, StepTabsLookColors, StepTabsLookInset, StepTabsLookText } from './StepTabsLook';
 export { cubicBezierEase, CSS_EASE } from '../ScrollSpy/scrollSpy';
 export { easedScrollTo, NAV_SCROLL_MS } from '../ScrollSpy/easedScroll';
 export type { ScrollTarget } from '../ScrollSpy/easedScroll';
