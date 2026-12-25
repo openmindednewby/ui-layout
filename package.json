@@ -98,7 +98,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.7",
     "@dloizides/ui-buttons": "^1.36.0",
-    "@dloizides/ui-feedback": "^1.2.0",
+    "@dloizides/ui-feedback": "^1.41.0",
     "@dloizides/ui-icons": "^1.4.0",
     "@dloizides/ui-primitives": "^1.10.0",
     "@react-native/babel-preset": "^0.81.6",
