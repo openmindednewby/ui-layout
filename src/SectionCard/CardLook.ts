@@ -11,11 +11,22 @@ export type CardPadding = 'md' | 'snug';
 /** Title size of a card: `md` (default) keeps the part's own size, `sm` is 14 px. */
 export type CardTitleSize = 'md' | 'sm';
 
+/** Fill of a card, a theme colour slot: `surface` (default), `elevated` or `background`. */
+export type CardSurface = 'surface' | 'elevated' | 'background';
+
 /** Opt-in look of a bordered card; an omitted field keeps the default. */
 export interface CardLook {
   radius?: CardRadius;
   padding?: CardPadding;
   titleSize?: CardTitleSize;
+  surface?: CardSurface;
+}
+
+/** The theme colours a card fill is chosen from. */
+export interface CardSurfaceColors {
+  surface: string;
+  surfaceElevated: string;
+  background: string;
 }
 
 const RADIUS_PX: Record<CardRadius, number> = { md: 8, lg: 12 };
@@ -36,6 +47,13 @@ export const cardBoxStyle = (look: CardLook | undefined): { borderRadius?: numbe
   ...(look?.radius === undefined ? {} : { borderRadius: RADIUS_PX[look.radius] }),
   ...(look?.padding === undefined ? {} : { padding: PADDING_PX[look.padding] }),
 });
+
+/** Fill colour for a look; the theme surface when the look keeps the default. */
+export const cardSurfaceColor = (look: CardLook | undefined, colors: CardSurfaceColors): string => {
+  if (look?.surface === 'elevated') return colors.surfaceElevated;
+  if (look?.surface === 'background') return colors.background;
+  return colors.surface;
+};
 
 /** Title override for a look; empty when the look keeps the default size. */
 export const cardTitleStyle = (look: CardLook | undefined): { fontSize?: number } =>

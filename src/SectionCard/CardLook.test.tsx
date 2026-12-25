@@ -40,6 +40,50 @@ describe('SectionCard look', () => {
   });
 });
 
+const fillOf = (testID: string): string => getComputedStyle(screen.getByTestId(testID)).backgroundColor;
+
+describe('SectionCard surface', () => {
+  it('with no surface, fills with the theme surface colour', () => {
+    render(<SectionCard testID="card" title="Files"><Text>x</Text></SectionCard>);
+
+    const fill = fillOf('card');
+
+    expect(fill).toBe('rgb(247, 247, 247)');
+  });
+
+  it('with surface elevated, fills with the theme elevated surface colour', () => {
+    render(<SectionCard look={{ surface: 'elevated' }} testID="card" title="Files"><Text>x</Text></SectionCard>);
+
+    const fill = fillOf('card');
+
+    expect(fill).toBe('rgb(255, 255, 255)');
+  });
+
+  it('with surface elevated inside a block look, the cards inside take it', () => {
+    render(<FilesNotesHistory files={<SectionCard testID="files" title="Files"><Text>f</Text></SectionCard>} look={{ surface: 'elevated' }} notes={<Text>n</Text>} testID="fnh" />);
+
+    const fill = fillOf('files');
+
+    expect(fill).toBe('rgb(255, 255, 255)');
+  });
+
+  it('with surface background, fills with the theme background colour', () => {
+    render(<RunHistoryRow look={{ surface: 'background' }} testID="runs" title="History: 1 run" />);
+
+    const fill = fillOf('runs');
+
+    expect(fill).toBe('rgb(255, 255, 255)');
+  });
+
+  it('with only a surface, keeps the default radius and padding', () => {
+    render(<SectionCard look={{ surface: 'elevated' }} testID="card" title="Files"><Text>x</Text></SectionCard>);
+
+    const box = boxOf('card');
+
+    expect(box).toEqual({ radius: '8px', padding: '16px' });
+  });
+});
+
 describe('RunHistoryRow look', () => {
   it('with no look, keeps the 8 px radius and 16 px padding', () => {
     render(<RunHistoryRow testID="runs" title="History: 1 run" />);
