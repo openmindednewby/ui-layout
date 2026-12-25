@@ -34,6 +34,12 @@ export interface StepTabsLookText {
   captionColor?: string;
 }
 
+export interface StepTabsLookInset {
+  top: number;
+  horizontal: number;
+  bottom: number;
+}
+
 export interface StepTabsLook {
   surface: StepTabsSurface;
   marker: StepTabsMarker;
@@ -43,6 +49,7 @@ export interface StepTabsLook {
   footer?: React.ReactNode;
   trailing?: React.ReactNode;
   text?: StepTabsLookText;
+  inset?: StepTabsLookInset;
 }
 
 interface SurroundProps {
@@ -52,6 +59,8 @@ interface SurroundProps {
   testID: string;
   children: React.ReactNode;
 }
+
+const insetOf = (inset: StepTabsLookInset | undefined): { paddingTop: number; paddingHorizontal: number; paddingBottom: number } | null => (inset === undefined ? null : { paddingTop: inset.top, paddingHorizontal: inset.horizontal, paddingBottom: inset.bottom });
 
 const SURFACE_STYLE = { [StepTabsSurface.Plain]: styles.plain, [StepTabsSurface.Card]: styles.card, [StepTabsSurface.Band]: styles.band, [StepTabsSurface.CardHeader]: styles.card } as const;
 
@@ -67,7 +76,7 @@ export const StepTabsSurround = ({ look, stuck, motion, testID, children }: Surr
     ? <View style={styles.stuckRow}><View style={styles.stuckStrip}>{children}</View><View testID={`${testID}-trailing`}>{look.trailing}</View></View>
     : <>{children}{stuck ? null : footer}</>;
   return (
-    <View style={[SURFACE_STYLE[look.surface], tint, lift, motion]} testID={`${testID}-surround`}>
+    <View style={[SURFACE_STYLE[look.surface], insetOf(look.inset), tint, lift, motion]} testID={`${testID}-surround`}>
       {stuck ? null : header}
       {body}
     </View>
