@@ -54,6 +54,8 @@ export interface BottomSheetProps {
   testID?: string;
   accessibilityLabel?: string;
   initialFocusTestID?: string;
+  /** nativeID focused on close (web) when a redraw detached the opener. */
+  returnFocusID?: string;
 }
 
 /** A content-height panel docked to the screen bottom, with a dimmed backdrop and an optional pinned footer. */
@@ -67,6 +69,7 @@ export const BottomSheet = ({
   testID = LAYOUT_TEST_IDS.bottomSheet,
   accessibilityLabel,
   initialFocusTestID,
+  returnFocusID,
 }: BottomSheetProps): React.ReactElement => {
   const { theme, t } = useUi();
   const isWide = useIsWideViewport();
@@ -78,14 +81,16 @@ export const BottomSheet = ({
   const panelName = accessibilityLabel ?? title;
   const namedPanelRef = useWebDialogName(panelRef, panelName);
 
-  useFocusTrap(panelRef, visible && panel.mounted, initialFocusTestID);
+  const mounted = panel.mounted || backdrop.mounted;
+
+  useFocusTrap(panelRef, mounted, initialFocusTestID, returnFocusID);
   useEscapeKey(visible, onClose);
   useScrollLock(visible);
 
   const hardwareBackClose = Platform.OS === 'web' ? undefined : onClose;
 
   return (
-    <RNModal transparent visible={panel.mounted || backdrop.mounted} onRequestClose={hardwareBackClose}>
+    <RNModal transparent visible={mounted} onRequestClose={hardwareBackClose}>
       <View style={styles.root}>
         <Animated.View style={[StyleSheet.absoluteFill, styles.backdrop, { opacity: backdrop.style.opacity }]} />
         <Pressable
