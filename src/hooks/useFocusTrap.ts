@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 
 import { Platform } from 'react-native';
@@ -25,6 +25,7 @@ function savePreviousFocus(): HTMLElement | null {
 }
 
 const MAX_ATTACH_FRAMES = 10;
+const MAX_SETTLE_FRAMES = 10;
 
 function findNamed(domNode: HTMLElement, initialFocusTestID: string | undefined): HTMLElement | null {
   if (initialFocusTestID === undefined) return null;
@@ -40,6 +41,26 @@ function focusInitial(domNode: HTMLElement, initialFocusTestID: string | undefin
   }
   if (domNode.contains(document.activeElement)) return;
   getFocusableElements(domNode)[0]?.focus();
+}
+
+function settleNamedFocus(domNode: HTMLElement, initialFocusTestID: string | undefined, schedule: (next: () => void) => void): void {
+  let frames = 0;
+  const settle = (): void => {
+    const named = findNamed(domNode, initialFocusTestID);
+    if (named === null || named.contains(document.activeElement) || frames >= MAX_SETTLE_FRAMES) return;
+    frames += 1;
+    focusInitial(domNode, initialFocusTestID);
+    schedule(settle);
+  };
+  schedule(settle);
+}
+
+function useOpenerFocus(enabled: boolean): RefObject<HTMLElement | null> {
+  const opener = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (Platform.OS === 'web' && enabled) opener.current = savePreviousFocus();
+  }, [enabled]);
+  return opener;
 }
 
 function handleKeyDown(domNode: HTMLElement, event: KeyboardEvent): void {
@@ -125,6 +146,7 @@ export function useFocusTrap(
   returnFocusID?: string,
 ): void {
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const openerRef = useOpenerFocus(enabled);
   const life = useTrapLife(returnFocusID);
 
   useEffect(() => {
@@ -149,11 +171,14 @@ export function useFocusTrap(
         return;
       }
       domNode = node;
-      const previous = savePreviousFocus();
+      const previous = openerRef.current ?? savePreviousFocus();
       previousFocusRef.current = previous !== null && node.contains(previous) ? null : previous;
       entry = { node, focusInitial: () => focusInitial(node, initialFocusTestID) };
       pushOpenTrap(entry);
       queueMicrotask(() => focusInitial(node, initialFocusTestID));
+      settleNamedFocus(node, initialFocusTestID, (next) => {
+        frame = requestAnimationFrame(next);
+      });
       node.addEventListener('keydown', listener);
     };
     attach();
@@ -166,5 +191,5 @@ export function useFocusTrap(
       if (entry !== undefined && popOpenTrap(entry)) return;
       box.timer = restoreFocus({ trapNode: domNode, saved, returnFocusID: box.returnFocusID, unmounted: box.unmounted });
     };
-  }, [containerRef, enabled, initialFocusTestID, life]);
+  }, [containerRef, enabled, initialFocusTestID, life, openerRef]);
 }
