@@ -1,14 +1,3 @@
-/**
- * ModalDropdown — generic dropdown selector (any value type via generics).
- *
- * Renders as either an inline anchored menu (web-native `<select>` feel) or a
- * modal / bottom-sheet, selectable per screen via the `variant` prop. When
- * `variant` is omitted the choice is **responsive**: inline menu on wide/desktop
- * web, modal on narrow/mobile (and always modal on native). Existing callers that
- * never passed `variant` therefore get the inline-on-desktop behaviour for free.
- *
- * Both variants share {@link OptionRow} for option rendering + selection.
- */
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 
 import { Animated, FlatList, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
@@ -94,6 +83,8 @@ export interface ModalDropdownProps<T> {
   menuHeading?: string;
   /** How the selected option is marked; `AccentCheck` = accent left bar + check. */
   selectedMarker?: SelectedMarker;
+  /** nativeID on the focusable trigger, so a dialog's returnFocusID can target it. */
+  triggerNativeID?: string;
 }
 
 const BORDER_RADIUS = 8;
@@ -189,6 +180,7 @@ export const ModalDropdown = <T extends string | number>({
   showHamburger = false,
   menuHeading,
   selectedMarker,
+  triggerNativeID,
 }: ModalDropdownProps<T>): React.ReactElement => {
   const { theme, t } = useUi();
   const { colors } = theme;
@@ -304,7 +296,7 @@ export const ModalDropdown = <T extends string | number>({
 
   return (
     <View ref={anchorRef} style={anchorStyle}>
-      <TouchableOpacity {...a11yProps} {...popupProps} ref={triggerRef} style={containerStyle} onPress={handleToggle}>
+      <TouchableOpacity {...a11yProps} {...popupProps} ref={triggerRef} id={triggerNativeID} style={containerStyle} onPress={handleToggle}>
         {renderTrigger !== undefined ? (
           renderTrigger({ label: selectedLabel, isOpen })
         ) : isHamburger ? (
