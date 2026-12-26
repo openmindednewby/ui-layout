@@ -56,6 +56,8 @@ export interface BottomSheetProps {
   initialFocusTestID?: string;
   /** nativeID focused on close (web) when a redraw detached the opener. */
   returnFocusID?: string;
+  /** Title font size in px; omit for the default 24 px. */
+  titleSize?: number;
 }
 
 /** A content-height panel docked to the screen bottom, with a dimmed backdrop and an optional pinned footer. */
@@ -70,6 +72,7 @@ export const BottomSheet = ({
   accessibilityLabel,
   initialFocusTestID,
   returnFocusID,
+  titleSize,
 }: BottomSheetProps): React.ReactElement => {
   const { theme, t } = useUi();
   const isWide = useIsWideViewport();
@@ -118,7 +121,9 @@ export const BottomSheet = ({
         >
           <View style={styles.header}>
             <View style={styles.title}>
-              <AppText kind={TextKind.Title}>{title}</AppText>
+              <AppText kind={TextKind.Title} style={titleSize === undefined ? undefined : { fontSize: titleSize }}>
+                {title}
+              </AppText>
             </View>
             <TouchableOpacity
               accessibilityHint={t(LAYOUT_I18N.closeDialogHint)}
