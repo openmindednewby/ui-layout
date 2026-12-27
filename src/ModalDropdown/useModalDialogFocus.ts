@@ -19,9 +19,14 @@ function asElement(ref: RefObject<View | null>): HTMLElement | null {
   return node instanceof HTMLElement ? node : null;
 }
 
+function modalRoot(dialogRef: RefObject<View | null>): HTMLElement | null {
+  const dialog = asElement(dialogRef);
+  return dialog?.closest<HTMLElement>('[aria-modal="true"]') ?? dialog;
+}
+
 function isOutside(target: EventTarget | null, parts: MovedFocusParts): target is HTMLElement {
   if (!(target instanceof HTMLElement) || target === document.body) return false;
-  return !parts.trigger.contains(target) && asElement(parts.dialogRef)?.contains(target) !== true;
+  return !parts.trigger.contains(target) && modalRoot(parts.dialogRef)?.contains(target) !== true;
 }
 
 /** Sends the web Modal's late trigger refocus to where the consumer moved focus; returns the close-or-stop function. */
@@ -66,8 +71,9 @@ export function useModalDialogFocus(
     stopRef.current();
   }, []);
   useLayoutEffect(() => {
+    if (Platform.OS !== 'web' || !isDialogOpen) return undefined;
     const trigger = asElement(triggerRef);
-    if (Platform.OS !== 'web' || !isDialogOpen || trigger === null) return undefined;
+    if (trigger === null) return undefined;
     stopRef.current();
     const closeOrStop = keepMovedFocus({ trigger, dialogRef }, () => !unmountedRef.current);
     stopRef.current = closeOrStop;
