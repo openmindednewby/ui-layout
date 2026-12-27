@@ -6,7 +6,7 @@ import { useA11y, MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
 import { UiText as Text, useUi, MODAL_OVERLAY_COLOR } from '@dloizides/ui-feedback';
 import { useEnterExit } from '@dloizides/ui-motion';
 
-import { useFocusTrap } from '../hooks/useFocusTrap';
+import { useModalDialogFocus } from './useModalDialogFocus';
 import { DropdownVariant } from './DropdownVariant';
 import type { DropdownOption } from './dropdownTypes';
 import { InlineMenu } from './InlineMenu';
@@ -199,7 +199,7 @@ export const ModalDropdown = <T extends string | number>({
   const triggerRef = useRef<View>(null);
   const popupProps = { 'aria-haspopup': isMenu ? 'menu' : 'dialog' } as object;
   const dialogRef = useRef<View>(null);
-  useFocusTrap(dialogRef, isOpen && !isMenu);
+  useModalDialogFocus(dialogRef, triggerRef, isOpen && !isMenu);
 
   // The popover (inline menu on web-desktop, centered modal on mobile/native) fades + scales in
   // on open and reverses on close. `mounted` keeps the node in the tree through the exit fade —
