@@ -4,7 +4,7 @@ import { EllipsisAt } from './EllipsisAt';
  * Pure truncation helpers for `TruncatedText`.
  *
  * WHY MIDDLE AND NOT TAIL: the component exists because full URLs (adverse-media article
- * links in the AML console) blew out their row. The obvious fix — RN's `numberOfLines={1}`,
+ * links in an admin console) blew out their row. The obvious fix — RN's `numberOfLines={1}`,
  * which RN-web compiles to `text-overflow: ellipsis` — truncates at the TAIL, and a
  * tail-truncated URL is useless: every URL from one publisher collapses to the same
  * `https://timesofindia.indiatimes.com/city/de…` prefix, so the reader learns nothing about

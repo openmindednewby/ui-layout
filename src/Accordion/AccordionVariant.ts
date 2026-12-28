@@ -8,7 +8,7 @@
  *  - `plain` (default) — borderless rows separated by a hairline divider, with a
  *    right-hand chevron that flips 180° on open. Drops cleanly inside a Section / Card.
  *  - `boxed` — each item is its own bordered, rounded box with a LEADING ▸ marker that
- *    rotates 90° on open and a muted, 600-weight summary. Matches the AML v1 console's
- *    `<details>` panels.
+ *    rotates 90° on open and a muted, 600-weight summary. Matches a classic
+ *    `<details>` panel.
  */
 export type AccordionVariant = 'plain' | 'boxed';

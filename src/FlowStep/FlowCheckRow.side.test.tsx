@@ -5,7 +5,7 @@ import { FlowCheckRow } from './FlowCheckRow';
 const COLORS = { surface: 'rgb(1, 1, 1)', border: 'rgb(2, 2, 2)', edge: 'rgb(200, 0, 0)', text: 'rgb(3, 3, 3)', muted: 'rgb(4, 4, 4)' };
 
 const renderSide = (side: boolean): void => {
-  render(<FlowCheckRow actions={<button type="button">Decide</button>} colors={COLORS} meta="2 hits" reason="Waits for you" side={side} status={<span />} testID="row" title="AML" />);
+  render(<FlowCheckRow actions={<button type="button">Decide</button>} colors={COLORS} meta="2 hits" reason="Waits for you" side={side} status={<span />} testID="row" title="Watchlist" />);
 };
 
 describe('FlowCheckRow side layout', () => {

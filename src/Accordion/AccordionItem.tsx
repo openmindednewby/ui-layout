@@ -6,7 +6,7 @@
  *  - `plain` (default): a borderless row with the title left and a right-hand chevron that
  *    flips 180° on open, separated from the previous item by a hairline divider.
  *  - `boxed`: the item is its own bordered, rounded box with a LEADING ▸ marker that rotates
- *    90° on open and a muted, 600-weight summary (the AML v1 console `<details>` look).
+ *    90° on open and a muted, 600-weight summary (a classic `<details>` panel look).
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
@@ -41,7 +41,6 @@ const DISABLED_OPACITY = 0.5;
 const FULL_OPACITY = 1;
 const ROLE_REGION = 'region';
 
-// Boxed variant (AML v1 `.sc-more` / `.adv-match` <details>).
 const BOX_BORDER_RADIUS = 10;
 const BOX_PADDING_H = 14;
 const BOX_HEADER_PADDING_V = 8;

@@ -8,7 +8,7 @@
  *
  * `variant` picks the look: `plain` (default) renders borderless so it drops cleanly inside a
  * `Section` / `Card`; `boxed` renders each item as its own bordered, rounded box with a leading
- * ▸ marker (the AML v1 console `<details>` look).
+ * ▸ marker (a classic `<details>` panel look).
  */
 import React, { useCallback, useMemo, useState } from 'react';
 
