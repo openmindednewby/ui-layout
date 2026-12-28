@@ -1,8 +1,8 @@
 /**
  * SegmentedControl — a single rounded pill *track* holding N mutually-exclusive segments
  * (the iOS-style segmented / tab toggle). The selected segment lifts onto a raised surface
- * with a subtle shadow; the rest stay transparent. Promoted from the v1 AML console's
- * `.lf-mode` mode switch so erevna/katalogos/kefi can share ONE toggle instead of
+ * with a subtle shadow; the rest stay transparent. Promoted from an admin console's
+ * mode switch so erevna/katalogos/kefi can share ONE toggle instead of
  * hand-rolling two primary/ghost buttons.
  *
  * Contract discipline (same as the rest of `@dloizides/ui-layout`): NO FM/router/store/icon

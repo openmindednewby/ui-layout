@@ -5,7 +5,7 @@ import { FlowCheckRow } from './FlowCheckRow';
 const COLORS = { surface: 'rgb(1, 1, 1)', border: 'rgb(2, 2, 2)', edge: 'rgb(200, 0, 0)', text: 'rgb(3, 3, 3)', muted: 'rgb(4, 4, 4)' };
 
 const renderRow = (onPress: () => void): void => {
-  render(<FlowCheckRow side actions={<span>Locked</span>} colors={COLORS} meta="2 hits" status={<span />} testID="row" title="AML" onPress={onPress} />);
+  render(<FlowCheckRow side actions={<span>Locked</span>} colors={COLORS} meta="2 hits" status={<span />} testID="row" title="Watchlist" onPress={onPress} />);
 };
 
 describe('FlowCheckRow hit area', () => {

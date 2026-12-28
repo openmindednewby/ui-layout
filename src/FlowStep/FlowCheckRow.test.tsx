@@ -24,7 +24,7 @@ describe('FlowCheckRow', () => {
 
   it('with an onPress and side, pressing the reason or the meta below the head calls it each time', () => {
     const onPress = jest.fn();
-    render(<FlowCheckRow side colors={COLORS} meta="2 hits" reason="Waits for you" status={<span />} testID="row" title="AML" onPress={onPress} />);
+    render(<FlowCheckRow side colors={COLORS} meta="2 hits" reason="Waits for you" status={<span />} testID="row" title="Watchlist" onPress={onPress} />);
 
     [screen.getByTestId('row-reason'), screen.getByTestId('row-meta')].forEach((part) => fireEvent.click(part));
 
