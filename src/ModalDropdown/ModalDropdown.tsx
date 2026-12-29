@@ -2,7 +2,7 @@ import React, { useCallback, useMemo, useRef, useState } from 'react';
 
 import { Animated, FlatList, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 
-import { useA11y, MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
+import { useA11y } from '@dloizides/a11y';
 import { UiText as Text, useUi, MODAL_OVERLAY_COLOR } from '@dloizides/ui-feedback';
 import { useEnterExit } from '@dloizides/ui-motion';
 
@@ -15,6 +15,7 @@ import { buildAnchorStackStyle, resolveMenuMinWidth } from './menuStacking';
 import { OptionRow } from './OptionRow';
 import type { SelectedMarker } from './SelectedMarker';
 import { useResolvedDropdownVariant } from './resolveDropdownVariant';
+import { useTriggerBox } from './triggerBox';
 
 import { LAYOUT_I18N } from '../constants';
 
@@ -62,7 +63,7 @@ export interface ModalDropdownProps<T> {
   menuMinWidth?: number;
   /**
    * Show a MENU affordance on the DEFAULT trigger: a caret (▾) pinned to the trailing edge that
-   * rotates to point up while the menu is open, and a ≥44dp hit target. Opt-in and OFF by default,
+   * rotates to point up while the menu is open, and a ≥44dp hit target on a phone. Opt-in and OFF by default,
    * so every existing field-style dropdown in the kit renders unchanged; a control that must read
    * as a tappable menu rather than a static chip (the collapsed {@link import('../Tabs/Tabs').Tabs}
    * section switcher) sets it. Ignored when a custom `renderTrigger` is supplied — that caller owns
@@ -71,7 +72,7 @@ export interface ModalDropdownProps<T> {
   showCaret?: boolean;
   /**
    * Present the DEFAULT trigger as a HAMBURGER (☰) menu: the universal mobile-nav glyph LEADING the
-   * active option's label, with the same bordered field box and ≥44dp hit target. Opt-in and OFF by
+   * active option's label, with the same bordered field box and ≥44dp phone hit target. Opt-in and OFF by
    * default. When set it takes precedence over `showCaret` (a hamburger already IS the "this is a
    * menu" cue, so the trailing caret is redundant), and — like `showCaret` — it is ignored when a
    * custom `renderTrigger` is supplied. The glyph is a font character (U+2630), so no icon package
@@ -94,9 +95,6 @@ const MODAL_PADDING = 8;
 const MODAL_MIN_WIDTH = 200;
 const MODAL_MAX_HEIGHT = 300;
 const CONTAINER_PADDING_H = 12;
-const CONTAINER_PADDING_V = 10;
-/** WCAG 2.5.5 minimum target size — the caret trigger must be comfortably tappable on a phone. */
-const MIN_TOUCH_TARGET = 44;
 const CARET_FONT_SIZE = 12;
 /** Gap between the label and the trailing caret (also the gap after the leading hamburger). */
 const CARET_GAP = 8;
@@ -120,18 +118,12 @@ const styles = StyleSheet.create({
     borderWidth: BORDER_WIDTH,
     borderRadius: BORDER_RADIUS,
     paddingHorizontal: CONTAINER_PADDING_H,
-    paddingVertical: CONTAINER_PADDING_V,
-    // Match the shared control height used by @dloizides/ui-forms inputs (same MIN_TOUCH_TARGET_PX
-    // floor from @dloizides/a11y), so a select trigger and a text/typeahead field sitting side by
-    // side in a filter bar are exactly the same height. Centre the label within that floor.
-    minHeight: MIN_TOUCH_TARGET_PX,
     justifyContent: 'center',
   },
-  // Caret variant: a row with the label leading and the caret pinned to the trailing edge, at a
-  // phone-friendly minimum height. Only applied when `showCaret` is set, so field dropdowns are
+  // Caret variant: a row with the label leading and the caret pinned to the trailing edge,
+  // sized by useTriggerBox. Only applied when `showCaret` is set, so field dropdowns are
   // untouched.
   containerMenu: {
-    minHeight: MIN_TOUCH_TARGET,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -140,7 +132,6 @@ const styles = StyleSheet.create({
   // Hamburger variant: the ☰ glyph LEADS the label (icon-first, like a phone nav button), so the
   // row packs to the start rather than pushing a trailing caret to the far edge. Same tap target.
   containerHamburger: {
-    minHeight: MIN_TOUCH_TARGET,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-start',
@@ -186,6 +177,7 @@ export const ModalDropdown = <T extends string | number>({
   const { colors } = theme;
   const resolvedVariant = useResolvedDropdownVariant(variant);
   const isMenu = resolvedVariant === DropdownVariant.Menu;
+  const triggerBox = useTriggerBox();
 
   const [isOpen, setIsOpen] = useState(false);
   const { a11yProps, hintNode } = useA11y({
@@ -239,7 +231,7 @@ export const ModalDropdown = <T extends string | number>({
   const isCaret = showCaret && !isHamburger;
 
   // A custom trigger owns its own visuals, so the default bordered field box stands down. Otherwise
-  // the bordered field box renders, gaining the menu row layout + ≥44dp tap target when either the
+  // the bordered field box renders, sized by useTriggerBox, gaining the menu row layout when either the
   // caret or the hamburger affordance is on.
   const containerStyle = useMemo(
     () =>
@@ -248,9 +240,9 @@ export const ModalDropdown = <T extends string | number>({
         : [
             styles.container,
             isHamburger ? styles.containerHamburger : isCaret ? styles.containerMenu : null,
-            { borderColor: colors.border, backgroundColor: colors.surface },
+            { borderColor: colors.border, backgroundColor: colors.surface, ...triggerBox },
           ],
-    [colors.border, colors.surface, renderTrigger, isHamburger, isCaret],
+    [colors.border, colors.surface, renderTrigger, isHamburger, isCaret, triggerBox],
   );
   const hamburgerStyle = useMemo(
     () => [styles.hamburger, { color: colors.textSecondary }],
