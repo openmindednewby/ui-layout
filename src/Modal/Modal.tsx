@@ -46,7 +46,7 @@ import { useScrollLock } from '../hooks/useScrollLock';
 import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
 import { isModalFooterStacked } from '../responsive';
 import type { ModalLook } from './ModalLook';
-import type { ModalSize } from './ModalSize';
+import { MODAL_SIZE_MAX_WIDTH, type ModalSize } from './ModalSize';
 import { PANEL_ROLE, useWebDialogName } from './useWebDialogName';
 
 const OVERLAY_PADDING = 16;
@@ -61,8 +61,6 @@ const DIALOG_MAX_HEIGHT = '90%';
 /** The panel enters scaled slightly down (and fades in), settling to its natural size. */
 const PANEL_ENTER_SCALE = 0.96;
 
-/** Max width per size preset. A floor-less card otherwise stretches to the full viewport on web. */
-const SIZE_MAX_WIDTH: Record<ModalSize, number> = { sm: 360, md: 480, lg: 640, xl: 880 };
 const TITLE_LG_FONT_SIZE = 18;
 
 const styles = StyleSheet.create({
@@ -197,7 +195,7 @@ export const Modal = ({
   const dialogStyle = useMemo(
     () => [
       styles.dialog,
-      { backgroundColor: theme.colors.surface, maxWidth: look?.maxWidth ?? SIZE_MAX_WIDTH[size] },
+      { backgroundColor: theme.colors.surface, maxWidth: look?.maxWidth ?? MODAL_SIZE_MAX_WIDTH[size] },
       cornerStyle(theme, 'card'),
       look?.borderWidth === undefined ? undefined : { borderWidth: look.borderWidth, borderColor: theme.colors.border },
     ],

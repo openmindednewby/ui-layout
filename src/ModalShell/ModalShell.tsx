@@ -13,6 +13,8 @@ import { useEnterExit } from '@dloizides/ui-motion';
 
 import { Heading } from '../Heading/Heading';
 import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
+import type { ModalSize } from '../Modal/ModalSize';
+import { useModalShellCard } from './useModalShellCard';
 
 const CLOSE_ICON_SIZE = 18;
 /** The sheet enters scaled slightly down (and fades in), settling to its natural size. */
@@ -45,6 +47,7 @@ export interface ModalShellProps {
   children?: React.ReactNode;
   contentStyle?: StyleProp<ViewStyle>;
   showClose?: boolean;
+  size?: ModalSize;
 }
 
 export const ModalShell = ({
@@ -54,6 +57,7 @@ export const ModalShell = ({
   children,
   contentStyle,
   showClose = true,
+  size,
 }: ModalShellProps): React.ReactElement => {
   const { theme, t } = useUi();
 
@@ -61,11 +65,10 @@ export const ModalShell = ({
   // host in the tree through the exit fade, replacing the native-only `animationType="slide"`
   // (a no-op on react-native-web, where the sheet used to snap).
   const { style: sheetStyle, mounted } = useEnterExit({ visible, fromScale: PANEL_ENTER_SCALE });
+  const scrim = useEnterExit({ visible });
+  const card = useModalShellCard(size);
 
-  const containerStyle = React.useMemo(
-    () => [styles.container, { backgroundColor: theme.colors.background }, contentStyle],
-    [theme.colors.background, contentStyle],
-  );
+  const containerStyle = [styles.container, { backgroundColor: theme.colors.background }, card?.card, contentStyle];
   const closeA11yLabel = t(LAYOUT_I18N.close);
   const accessibleTitle = typeof title === 'string' ? title : t(LAYOUT_I18N.dialog);
 
@@ -76,7 +79,13 @@ export const ModalShell = ({
       visible={mounted}
       onRequestClose={onCancel}
     >
-      <Animated.View style={[styles.animatedFill, sheetStyle]}>
+      {card === undefined ? null : (
+        <Animated.View
+          style={[card.scrim, { opacity: scrim.style.opacity }]}
+          testID={`${LAYOUT_TEST_IDS.modalShell}-scrim`}
+        />
+      )}
+      <Animated.View style={[styles.animatedFill, card?.frame, sheetStyle]}>
         <ScrollView
           accessibilityViewIsModal
           aria-label={accessibleTitle}
