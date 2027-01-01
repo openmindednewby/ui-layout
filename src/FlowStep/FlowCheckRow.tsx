@@ -6,6 +6,7 @@ import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 import { CONTROL_GAP_PX, CONTROL_HEIGHT_PX, CONTROL_ROW_PADDING_PX, CONTROL_ROW_PADDING_X_PX } from '@dloizides/design-tokens';
 
 import { useFlowRowStyles } from './flowRowLook';
+import { useSideAlign } from './sideAlign';
 
 const EDGE_PX = 4;
 const RADIUS = 8;
@@ -49,7 +50,7 @@ export interface FlowCheckRowProps {
   actions?: React.ReactNode;
   waiting?: boolean;
   inline?: boolean;
-  /** Side: title, pills, reason and meta stack left; the actions sit right, centred, on every width. */
+  /** Side: title, pills, reason and meta stack left; the actions sit right, centred, and once they wrap the text lines up with their first line. */
   side?: boolean;
   onPress?: () => void;
   accessibilityHint?: string;
@@ -65,6 +66,9 @@ const RowBox = ({ rowStyle, testID, onPress, children }: RowBoxProps): React.Rea
 export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, actions, waiting = false, inline = false, side = false, onPress, accessibilityHint }: FlowCheckRowProps): React.ReactElement => {
   const { theme } = useUi();
   const look = useFlowRowStyles(onPress !== undefined);
+  const align = useSideAlign();
+  const sideAlign = side ? align.style : null;
+  const onMainLayout = side ? align.onMainLayout : undefined;
   const titleText = <Text style={[styles.title, { color: colors.text }]}>{title}</Text>;
   const head = look.statusFirst ? <>{status}{titleText}</> : <>{titleText}{status}</>;
   const headBox = <View style={[styles.head, onPress === undefined ? null : styles.headHit, look.head]} testID={`${testID}-head`}>{head}</View>;
@@ -73,14 +77,14 @@ export const FlowCheckRow = ({ title, status, colors, testID, reason, meta, acti
   const actionStyle = side ? styles.sideActions : inline ? styles.inlineActions : null;
   const fill = waiting && colors.tint !== undefined ? colors.tint : colors.surface;
   const rowStyle = [styles.row, side ? styles.sideRow : null, { backgroundColor: fill, borderColor: waiting ? colors.edge : colors.border, borderLeftColor: colors.edge }, cornerStyle(theme, 'row'), look.row];
-  const mainStyle = [styles.main, look.main];
+  const mainStyle = [styles.main, look.main, sideAlign];
   return (
     <RowBox rowStyle={rowStyle} testID={testID} onPress={onPress}>
       {onPress === undefined
-        ? <View style={mainStyle} testID={`${testID}-main`}>{mainParts}</View>
-        : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={mainStyle} testID={`${testID}-main`} onPress={onPress}>{mainParts}</Pressable>}
+        ? <View style={mainStyle} testID={`${testID}-main`} onLayout={onMainLayout}>{mainParts}</View>
+        : <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={title} accessibilityRole="button" style={mainStyle} testID={`${testID}-main`} onLayout={onMainLayout} onPress={onPress}>{mainParts}</Pressable>}
       {side ? null : metaText}
-      {actions === undefined ? null : <View style={[styles.actions, actionStyle]} testID={`${testID}-actions`}>{actions}</View>}
+      {actions === undefined ? null : <View style={[styles.actions, actionStyle, sideAlign]} testID={`${testID}-actions`} onLayout={side ? align.onActionsLayout : undefined}>{actions}</View>}
     </RowBox>
   );
 };

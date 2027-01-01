@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.165.0
+
+- `FlowCheckRow` `side`: once the actions wrap taller than the text column, the title and status pill line up with the first line of actions instead of the middle of the block. Rows whose actions fit on one line do not move. Story `FlowSideWrap.showcase.tsx`.
+
 ## 1.159.0
 
 - Theme settings, both opt-in: `theme.radii` rounds the parts by kind of box and `theme.typography.textFont` is the font of all text a part draws. A theme with neither gives the same output as before. Corners apply to `SectionCard`, `RunHistoryRow`, `WidgetCard`, `ActionCard`, `StatTile`, `FactCard`, `Modal` (`card`), `FlowResultCard` (`panel`), `FlowCheckRow` (`row`), `RecordActionButton` (`control`) and `StatusBadge` (`badge`); a part's own look wins.
