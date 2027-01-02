@@ -1,7 +1,6 @@
 /**
- * StatusBadge box: `Regular` is the default 10x4 px pill with a 12 px radius; `Compact` is the
- * table-cell chip (8x1 px padding, fully round, 17 px line), sized to sit inside a 34 px compact row;
- * `Tag` (8x3 px) and `TagSlim` (8x2 px) are the squarer count and state tags: 6 px radius, 17 px line.
+ * StatusBadge size. Every size draws the one chip box from `CHIP_SIZE` (23 px high, 12 px text on a 17 px line,
+ * 10 px side padding). `Regular` and `Compact` are fully round; `Tag` and `TagSlim` keep a 6 px corner.
  */
 export const enum BadgeSize {
   Regular = 'regular',

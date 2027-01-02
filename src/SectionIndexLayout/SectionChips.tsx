@@ -2,6 +2,7 @@ import React from 'react';
 
 import { Pressable, ScrollView, StyleSheet, View, type PressableProps } from 'react-native';
 
+import { CHIP_SIZE, chipPaddingVertical } from '@dloizides/design-tokens';
 import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { MIN_TARGET_PX } from '../constants';
@@ -11,29 +12,18 @@ import { ChipOverflow } from './ChipOverflow';
 import type { SectionChipsLook } from './SectionChipsLook';
 import type { SectionIndexEntry } from './types';
 
-const DENSE_PILL_PX = 38;
-const PILL_BORDER = 1;
-const PILL_LINE = DENSE_PILL_PX - 2 * PILL_BORDER;
-const DENSE_INSET = (MIN_TARGET_PX - DENSE_PILL_PX) / 2;
+const PILL_ROW_INSET = 3;
 const DENSE_ROW_GAP = 1;
-const SMALL_PILL_PX = 32;
-const FILLED_PADDING = 9;
 
 const styles = StyleSheet.create({
   root: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   scrollRow: { flexDirection: 'row', flexWrap: 'nowrap', gap: 8 },
-  chip: { minHeight: MIN_TARGET_PX, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 999, borderWidth: 1 },
-  label: { fontSize: 14, fontWeight: '600' },
+  label: { fontSize: CHIP_SIZE.fontSize, fontWeight: '600', lineHeight: CHIP_SIZE.lineHeight },
   denseRow: { gap: 6 },
-  denseChip: { paddingHorizontal: 12 },
-  pillRow: { columnGap: 6, rowGap: DENSE_ROW_GAP, marginVertical: -DENSE_INSET },
-  denseHit: { minHeight: MIN_TARGET_PX, justifyContent: 'center' },
-  densePill: { minHeight: DENSE_PILL_PX, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 999, borderWidth: 1 },
-  denseLabel: { fontSize: 13 },
-  pillLabel: { lineHeight: PILL_LINE },
-  smallPill: { minHeight: SMALL_PILL_PX },
-  filled: { paddingHorizontal: FILLED_PADDING },
-  smallLabel: { fontSize: 12 },
+  pillRow: { columnGap: 6, rowGap: DENSE_ROW_GAP, marginVertical: -PILL_ROW_INSET },
+  hit: { minHeight: MIN_TARGET_PX, justifyContent: 'center' },
+  pill: { minHeight: CHIP_SIZE.height, justifyContent: 'center', paddingHorizontal: CHIP_SIZE.paddingHorizontal, paddingVertical: chipPaddingVertical(true), borderRadius: CHIP_SIZE.radius, borderWidth: CHIP_SIZE.borderWidth },
+  filled: { paddingHorizontal: CHIP_SIZE.paddingHorizontal - CHIP_SIZE.borderWidth },
 });
 
 function ariaSelected(selected: boolean): PressableProps & { 'aria-selected': boolean } {
@@ -54,10 +44,11 @@ export interface SectionChipsProps {
   itemHint: string;
   overflow?: ChipOverflow;
   activeColor?: string;
-  /** Dense: 13 px labels, 12 px chip padding, 6 px gutter, active label on the surface colour. */
+  /** Every chip is the 23 px `CHIP_SIZE` pill inside a 44 px hit box. Dense: 6 px gutter, active label on the surface colour. */
   dense?: boolean;
-  /** With dense: a 38 px pill inside a 44 px hit box, rows 45 px apart. */
+  /** With dense: wrapped rows sit closer (1 px between hit boxes). */
   pill?: boolean;
+  /** Kept for callers; every chip already draws the one 23 px size. */
   small?: boolean;
   activeTextColor?: string;
   look?: SectionChipsLook;
@@ -65,7 +56,7 @@ export interface SectionChipsProps {
   testID: string;
 }
 
-export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overflow = ChipOverflow.Wrap, activeColor, dense = false, pill = false, small = false, activeTextColor, look, onSelect, testID }: SectionChipsProps): React.ReactElement => {
+export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overflow = ChipOverflow.Wrap, activeColor, dense = false, pill = false, activeTextColor, look, onSelect, testID }: SectionChipsProps): React.ReactElement => {
   const { theme } = useUi();
   const { colors } = theme;
   const fill = activeColor ?? colors.text;
@@ -77,7 +68,7 @@ export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overfl
         const ground = active ? fill : (look?.restFill ?? colors.background);
         const edge = look === undefined ? colors.border : ((active ? look.activeRing : undefined) ?? ground);
         const paint = [{ borderColor: edge, backgroundColor: ground }, look === undefined ? null : styles.filled];
-        const label = <Text style={[styles.label, dense && styles.denseLabel, dense && pill && !small && styles.pillLabel, small && styles.smallLabel, { color: activeInk(active, dense, colors, activeTextColor) }]}>{entry.title}</Text>;
+        const label = <Text style={[styles.label, { color: activeInk(active, dense, colors, activeTextColor) }]}>{entry.title}</Text>;
         return (
           <Pressable
             key={entry.key}
@@ -85,11 +76,11 @@ export const SectionChips = ({ sections, activeKey, groupLabel, itemHint, overfl
             accessibilityRole="tab"
             accessibilityLabel={entry.title}
             accessibilityHint={itemHint}
-            style={dense && pill ? styles.denseHit : [styles.chip, dense && styles.denseChip, ...paint]}
+            style={styles.hit}
             testID={`${testID}-chip-${entry.key}`}
             onPress={() => onSelect(entry.key)}
           >
-            {dense && pill ? <View style={[styles.densePill, small && styles.smallPill, ...paint]} testID={`${testID}-pill-${entry.key}`}>{label}</View> : label}
+            <View style={[styles.pill, ...paint]} testID={`${testID}-pill-${entry.key}`}>{label}</View>
           </Pressable>
         );
       })}

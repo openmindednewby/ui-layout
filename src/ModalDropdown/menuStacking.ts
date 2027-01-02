@@ -32,7 +32,7 @@ export const ANCHOR_OPEN_Z_INDEX = Z_INDEX.dropdown;
 export const MENU_ELEVATION = 8;
 /** Gap between the trigger's bottom edge and the popover's top edge. */
 export const MENU_TOP_GAP = 4;
-/** The popover scrolls past this height rather than growing unbounded. */
+/** The popover height cap while the viewport height is unknown (native, or before measuring). */
 export const MENU_MAX_HEIGHT = 300;
 
 const BORDER_RADIUS = 8;
@@ -82,17 +82,16 @@ export interface MenuPlacement {
   maxHeight: number;
 }
 
-/** Opens below unless the menu does not fit there and more room exists above; capped to the room on its side. */
+/** Opens below unless the menu does not fit there and more room exists above; as tall as the room on its side allows. */
 export function resolveMenuPlacement(rect: AnchorRect, viewportHeight: number, menuHeight: number): MenuPlacement {
   if (viewportHeight <= 0) return { top: rect.bottom + MENU_TOP_GAP, maxHeight: MENU_MAX_HEIGHT };
   const top = Math.max(MENU_VIEWPORT_MARGIN, rect.bottom + MENU_TOP_GAP);
   const bottom = Math.max(MENU_VIEWPORT_MARGIN, viewportHeight - rect.top + MENU_TOP_GAP);
   const roomBelow = viewportHeight - top - MENU_VIEWPORT_MARGIN;
   const roomAbove = viewportHeight - bottom - MENU_VIEWPORT_MARGIN;
-  const fitsBelow = roomBelow >= Math.min(menuHeight, MENU_MAX_HEIGHT);
-  const cap = (room: number): number => Math.max(0, Math.min(MENU_MAX_HEIGHT, room));
-  if (!fitsBelow && roomAbove > roomBelow) return { bottom, maxHeight: cap(roomAbove) };
-  return { top, maxHeight: cap(roomBelow) };
+  const fitsBelow = roomBelow >= menuHeight;
+  if (!fitsBelow && roomAbove > roomBelow) return { bottom, maxHeight: Math.max(0, roomAbove) };
+  return { top, maxHeight: Math.max(0, roomBelow) };
 }
 
 /**

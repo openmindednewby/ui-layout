@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useState } from 'react';
 import type { RefObject } from 'react';
 
 import { Platform } from 'react-native';
-import type { View as RNView } from 'react-native';
+import type { ScrollView, View as RNView } from 'react-native';
 
 import { MENU_MAX_HEIGHT, resolveMenuPlacement, type AnchorRect, type MenuPlacement } from './menuStacking';
 import { toDomNode } from './useAnchorTracking';
@@ -14,19 +14,27 @@ function readViewportHeight(): number {
   return IS_WEB && typeof window !== 'undefined' ? window.innerHeight : 0;
 }
 
+/** The menu's full height: its box plus the rows its list still hides. */
+function readMenuHeight(menuRef: RefObject<RNView | null>, listRef: RefObject<ScrollView | null>): number {
+  const list = toDomNode(listRef);
+  const hiddenRows = list === null ? 0 : Math.max(0, list.scrollHeight - list.clientHeight);
+  return (toDomNode(menuRef)?.offsetHeight ?? 0) + hiddenRows;
+}
+
 /** The open menu's vertical placement on web, from its measured height and the current viewport height. */
 export function useMenuPlacement(
   rect: AnchorRect | null,
   menuRef: RefObject<RNView | null>,
+  listRef: RefObject<ScrollView | null>,
   itemCount: number,
 ): MenuPlacement {
   const [menuHeight, setMenuHeight] = useState(MENU_MAX_HEIGHT);
   const [viewportHeight, setViewportHeight] = useState(readViewportHeight);
 
   useLayoutEffect(() => {
-    const measured = toDomNode(menuRef)?.offsetHeight ?? 0;
+    const measured = readMenuHeight(menuRef, listRef);
     if (measured > 0) setMenuHeight(measured);
-  }, [menuRef, itemCount]);
+  }, [menuRef, listRef, itemCount]);
 
   useLayoutEffect(() => {
     if (!IS_WEB) return undefined;

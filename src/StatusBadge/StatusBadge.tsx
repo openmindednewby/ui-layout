@@ -6,6 +6,7 @@ import React, { useMemo } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
+import { CHIP_SIZE, chipPaddingVertical } from '@dloizides/design-tokens';
 import { cornerStyle, UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
@@ -16,19 +17,15 @@ import { readableRawInk } from './rawInk';
 import { resolveToneColors } from './toneColors';
 import { TONE_GLYPH } from './toneGlyph';
 
-const DEFAULT_PADDING_H = 10;
-const DEFAULT_PADDING_V = 4;
-const DEFAULT_BORDER_RADIUS = 12;
-const DEFAULT_FONT_SIZE = 12;
+const DEFAULT_PADDING_H = CHIP_SIZE.paddingHorizontal;
+const DEFAULT_PADDING_V = chipPaddingVertical(false);
+const DASHED_PADDING_H = CHIP_SIZE.paddingHorizontal - CHIP_SIZE.borderWidth;
+const DASHED_PADDING_V = chipPaddingVertical(true);
+const DEFAULT_BORDER_RADIUS = CHIP_SIZE.radius;
+const DEFAULT_FONT_SIZE = CHIP_SIZE.fontSize;
 const ICON_GAP = 4;
-const COMPACT_PADDING_H = 8;
-const COMPACT_PADDING_V = 1;
-const COMPACT_RADIUS = 999;
-const TAG_PADDING_H = 8;
-const TAG_PADDING_V = 3;
-const TAG_SLIM_PADDING_V = 2;
 const TAG_RADIUS = 6;
-const SIZED_LINE_HEIGHT = 17;
+const SIZED_LINE_HEIGHT = CHIP_SIZE.lineHeight;
 
 const styles = StyleSheet.create({
   badge: {
@@ -46,22 +43,12 @@ const styles = StyleSheet.create({
     gap: ICON_GAP,
   },
   badgeDashed: {
-    borderWidth: 1,
+    borderWidth: CHIP_SIZE.borderWidth,
     borderStyle: 'dashed',
-  },
-  badgeCompact: {
-    paddingHorizontal: COMPACT_PADDING_H,
-    paddingVertical: COMPACT_PADDING_V,
-    borderRadius: COMPACT_RADIUS,
+    paddingHorizontal: DASHED_PADDING_H,
+    paddingVertical: DASHED_PADDING_V,
   },
   badgeTag: {
-    paddingHorizontal: TAG_PADDING_H,
-    paddingVertical: TAG_PADDING_V,
-    borderRadius: TAG_RADIUS,
-  },
-  badgeTagSlim: {
-    paddingHorizontal: TAG_PADDING_H,
-    paddingVertical: TAG_SLIM_PADDING_V,
     borderRadius: TAG_RADIUS,
   },
   badgeWrap: {
@@ -76,6 +63,7 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: DEFAULT_FONT_SIZE,
+    lineHeight: SIZED_LINE_HEIGHT,
     fontWeight: '600',
     flexShrink: 1,
   },
@@ -83,9 +71,9 @@ const styles = StyleSheet.create({
 
 const SIZE_BOX = {
   [BadgeSize.Regular]: null,
-  [BadgeSize.Compact]: styles.badgeCompact,
+  [BadgeSize.Compact]: null,
   [BadgeSize.Tag]: styles.badgeTag,
-  [BadgeSize.TagSlim]: styles.badgeTagSlim,
+  [BadgeSize.TagSlim]: styles.badgeTag,
 };
 
 export interface StatusBadgeProps {
@@ -97,7 +85,7 @@ export interface StatusBadgeProps {
   dashed?: boolean;
   /** Shows the tone's glyph before the label when no `icon` is given. */
   toneGlyph?: boolean;
-  /** `Compact` is the chip for a compact table cell, `Tag` / `TagSlim` the 6 px radius tag. Default regular. */
+  /** Every size draws the one 23 px chip (`CHIP_SIZE`); `Tag` / `TagSlim` keep a 6 px corner. `Compact` equals `Regular`. Default regular. */
   size?: BadgeSize;
   /** Lets the pill shrink to its cell so a long label wraps onto more lines. */
   wrap?: boolean;
