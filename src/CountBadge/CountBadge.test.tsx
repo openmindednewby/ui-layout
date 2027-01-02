@@ -37,6 +37,14 @@ describe('CountBadge', () => {
     expect(badge.getAttribute('aria-label')).toBe('3 open');
   });
 
+  it('with a given accessibility hint, exposes it on the root', () => {
+    render(<CountBadge accessibilityHint="Filters applied" count={3} testID={TEST_ID} />);
+
+    const describedBy = screen.getByTestId(TEST_ID).getAttribute('aria-describedby') ?? '';
+
+    expect(document.getElementById(describedBy)?.textContent).toBe('Filters applied');
+  });
+
   it('is plain text, not a live region', () => {
     render(<CountBadge count={3} testID={TEST_ID} />);
 
