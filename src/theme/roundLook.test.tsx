@@ -52,7 +52,7 @@ describe('theme corners', () => {
 
     const corners = cornersOf();
 
-    expect(corners).toEqual(['8px', '12px', '12px', '8px', '10px']);
+    expect(corners).toEqual(['8px', '12px', '999px', '8px', '10px']);
   });
 
   it('with corners in the theme, each part takes the corner of its role', () => {

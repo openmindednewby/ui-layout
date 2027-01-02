@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.166.0
+
+- `StatusBadge`: every size draws the `CHIP_SIZE` chip, 23 px high, 12 px text on a 17 px line, 10x3 px padding; a dashed badge gives the 1 px border back. `Regular` and `Compact` are now the same fully round chip (Regular was a 12 px corner, Compact 19 px high); `Tag` and `TagSlim` keep their 6 px corner at 23 px.
+- Chip height changes to 23 px / 12 px text (CHIP-TOKEN-1): sight each app after its bump.
+- Needs `@dloizides/design-tokens` ^1.40.0 (`CHIP_SIZE`).
+
 ## 1.165.0
 
 - `FlowCheckRow` `side`: once the actions wrap taller than the text column, the title and status pill line up with the first line of actions instead of the middle of the block. Rows whose actions fit on one line do not move. Story `FlowSideWrap.showcase.tsx`.
