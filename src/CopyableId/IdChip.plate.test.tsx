@@ -23,12 +23,12 @@ const textOf = (element: HTMLElement): string[] => {
 };
 
 describe('IdChip plate', () => {
-  it.each([[true, 'chip-box'], [false, 'chip']])('with a plate ground and compact %s, draws the plate box with no edge', (compact, boxID) => {
+  it.each([[true, 'chip-box'], [false, 'chip-box']])('with a plate ground and compact %s, draws the plate box with no edge', (compact, boxID) => {
     renderChip({ compact, filled: { ground: GROUND } });
 
     const box = boxOf(boxID);
 
-    expect(box).toEqual([GROUND, '6px', '0px', '8px', '3px']);
+    expect(box).toEqual([GROUND, '6px', '0px', '10px', '3px']);
   });
 
   it('with a plate, draws the label like the value: same colour, body font, 12 px on a 17 px line', () => {
@@ -58,11 +58,11 @@ describe('IdChip plate', () => {
     expect([before, writer.mock.calls, screen.queryByTestId('chip-glyph') === null]).toEqual([null, [[VALUE]], false]);
   });
 
-  it('with filled true, keeps the 4 px corner and the monospace value', () => {
+  it('with filled true, keeps the 6 px corner and the monospace value', () => {
     renderChip({ compact: true, filled: true });
 
     const seen = [boxOf('chip-box')[1], textOf(screen.getByTestId('value'))[1]];
 
-    expect(seen).toEqual(['4px', 'true']);
+    expect(seen).toEqual(['6px', 'true']);
   });
 });

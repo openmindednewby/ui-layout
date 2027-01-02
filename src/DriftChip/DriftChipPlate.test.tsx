@@ -16,12 +16,12 @@ describe('DriftChip plate', () => {
   it.each(['md', 'sm'] as const)('with a plate ground at size %s, draws a square-cornered plate in that colour with no edge', (size) => {
     const look = lookOf({ plate: { ground: 'rgb(1, 2, 3)' }, size });
 
-    expect(look).toEqual({ backgroundColor: 'rgb(1, 2, 3)', borderTopLeftRadius: '6px', borderTopWidth: '0px', minHeight: '0px', paddingLeft: '8px', paddingTop: '3px', fontSize: '12px', lineHeight: '17px' });
+    expect(look).toEqual({ backgroundColor: 'rgb(1, 2, 3)', borderTopLeftRadius: '6px', borderTopWidth: '0px', minHeight: '0px', paddingLeft: '10px', paddingTop: '3px', fontSize: '12px', lineHeight: '17px' });
   });
 
   it('without a plate, keeps the round chip with a 1 px edge', () => {
     const look = lookOf({});
 
-    expect([look.borderTopLeftRadius, look.borderTopWidth, look.paddingLeft, look.fontSize]).toEqual(['999px', '1px', '10px', '13px']);
+    expect([look.borderTopLeftRadius, look.borderTopWidth, look.paddingLeft, look.fontSize]).toEqual(['999px', '1px', '10px', '12px']);
   });
 });

@@ -3,27 +3,17 @@ import { render, screen } from '@testing-library/react';
 import { DriftChip } from './DriftChip';
 import type { DriftChipSize } from './DriftChip';
 
-const sizeOf = (size?: DriftChipSize): { label: string; badge: string; padding: string; minHeight: string } => {
+const sizeOf = (size?: DriftChipSize): string[] => {
   render(<DriftChip accessibilityHint="hint" accessibilityLabel="a11y" badge="v3" label="Standard KYC" size={size} testID="chip" />);
   const chip = getComputedStyle(screen.getByTestId('chip'));
-  return {
-    label: getComputedStyle(screen.getByTestId('chip-label')).fontSize,
-    badge: getComputedStyle(screen.getByTestId('chip-badge')).fontSize,
-    padding: chip.paddingLeft,
-    minHeight: chip.minHeight,
-  };
+  const label = getComputedStyle(screen.getByTestId('chip-label'));
+  return [label.fontSize, label.lineHeight, chip.paddingLeft, chip.paddingTop, chip.minHeight, getComputedStyle(screen.getByTestId('chip-badge')).fontSize];
 };
 
-describe('DriftChip size', () => {
-  it('with no size, keeps 13 px text, an 11 px badge, 10 px padding and a 28 px minimum height', () => {
-    const look = sizeOf();
+describe('DriftChip size (CHIP_SIZE, 23 px / 12 px)', () => {
+  it.each([[undefined], ['md' as const], ['sm' as const]])('with size %s, draws the one 23 px chip: 12 px text on a 17 px line, 10 px sides, an 11 px badge', (size) => {
+    const look = sizeOf(size);
 
-    expect(look).toEqual({ label: '13px', badge: '11px', padding: '10px', minHeight: '28px' });
-  });
-
-  it('with size sm, draws 11 px text, a 10 px badge, 8 px padding and a 22 px minimum height', () => {
-    const look = sizeOf('sm');
-
-    expect(look).toEqual({ label: '11px', badge: '10px', padding: '8px', minHeight: '22px' });
+    expect(look).toEqual(['12px', '17px', '10px', '2px', '23px', '11px']);
   });
 });

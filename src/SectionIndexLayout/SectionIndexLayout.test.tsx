@@ -146,7 +146,7 @@ describe('SectionIndexLayout activeColor', () => {
   it('on a narrow viewport with activeColor, fills the active chip with it', () => {
     render(<SectionIndexLayout activeColor="rgb(1, 2, 3)" breakpoint={NARROW} indexHeading="On this page" itemHint="Shows the section" sections={SECTIONS} />);
 
-    const chip = window.getComputedStyle(screen.getByTestId('section-index-chip-health'));
+    const chip = window.getComputedStyle(screen.getByTestId('section-index-pill-health'));
 
     expect(chip.backgroundColor).toBe('rgb(1, 2, 3)');
   });
@@ -188,21 +188,21 @@ describe('SectionIndexLayout stackFrom', () => {
     expect(hidden).toBeNull();
   });
 
-  it('with dense pill chips, keeps a 44 px hit box around a 38 px pill', () => {
+  it('with dense pill chips, keeps a 44 px hit box around the 23 px pill', () => {
     render(<SectionIndexLayout breakpoint={NARROW} density={SectionDensity.DensePill} indexHeading="On this page" itemHint="Shows the section" sections={SECTIONS} />);
 
     const hit = getComputedStyle(screen.getByTestId('section-index-chip-audit'));
 
     expect(hit.minHeight).toBe('44px');
-    expect(getComputedStyle(screen.getByTestId('section-index-pill-audit')).minHeight).toBe('38px');
+    expect(getComputedStyle(screen.getByTestId('section-index-pill-audit')).minHeight).toBe('23px');
   });
 
-  it('with dense pill chips, sets the label line to 36 px so it fills the 38 px pill', () => {
+  it('with dense pill chips, sets the label on the 17 px chip line', () => {
     render(<SectionIndexLayout breakpoint={NARROW} density={SectionDensity.DensePill} indexHeading="On this page" itemHint="Shows the section" sections={SECTIONS} />);
 
     const label = screen.getByTestId('section-index-pill-audit').firstElementChild;
 
-    expect(label === null ? '' : getComputedStyle(label).lineHeight).toBe('36px');
+    expect(label === null ? '' : getComputedStyle(label).lineHeight).toBe('17px');
   });
 
   it('on a wide viewport with dense density, gives every index row a 44 px hit box', () => {

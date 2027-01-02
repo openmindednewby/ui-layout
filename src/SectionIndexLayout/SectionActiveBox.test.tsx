@@ -36,7 +36,7 @@ describe('SectionIndexLayout with an active box', () => {
   it('on a narrow viewport, fills the current chip with the chip colour', () => {
     show(BOX, NARROW);
 
-    const chip = window.getComputedStyle(screen.getByTestId('section-index-chip-one'));
+    const chip = window.getComputedStyle(screen.getByTestId('section-index-pill-one'));
 
     expect(chip.backgroundColor).toBe(BOX.chip);
   });

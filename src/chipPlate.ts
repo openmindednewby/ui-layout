@@ -1,17 +1,15 @@
 import { StyleSheet, type TextStyle, type ViewStyle } from 'react-native';
 
+import { CHIP_SIZE, chipPaddingVertical } from '@dloizides/design-tokens';
+
 const RADIUS = 6;
-const PADDING_X = 8;
-const PADDING_Y = 3;
-const FONT_SIZE = 12;
-const LINE_HEIGHT = 17;
 
 const styles = StyleSheet.create({
-  box: { borderRadius: RADIUS, borderWidth: 0, paddingHorizontal: PADDING_X, paddingVertical: PADDING_Y },
-  text: { fontSize: FONT_SIZE, lineHeight: LINE_HEIGHT },
+  box: { borderRadius: RADIUS, borderWidth: 0, paddingHorizontal: CHIP_SIZE.paddingHorizontal, paddingVertical: chipPaddingVertical(false) },
+  text: { fontSize: CHIP_SIZE.fontSize, lineHeight: CHIP_SIZE.lineHeight },
 });
 
-/** The filled plate look of a chip: a 6 px corner, no edge, 12 px text, on the caller's `ground` colour. */
+/** The filled plate look of a chip: the 23 px `CHIP_SIZE` box with a 6 px corner, no edge, 12 px text, on the caller's `ground` colour. */
 export interface ChipPlate {
   ground: string;
 }

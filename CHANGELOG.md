@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.167.0
+
+- `CountBadge`, `DriftChip`, `IdChip`, `SectionChips` and the chip plate draw the `CHIP_SIZE` chip: 23 px high, 12 px text on a 17 px line, 10 px sides. `CountBadge` was 20 px; `DriftChip` `md` was 28 px / 13 px and `sm` 22 px / 11 px (both sizes now draw the one chip); `IdChip` was a 44 px box (compact 22 px, 4 px corner) and is now a 23 px box with a 6 px corner inside its 44 px hit box; `SectionChips` was a 44 px chip (dense pill 38 px, small 32 px, 13-14 px labels) and is now a 23 px pill (`-pill-<key>`, which now carries the fill) inside a 44 px hit box (`-chip-<key>`).
+- Chip height changes to 23 px / 12 px text (CHIP-TOKEN-1): sight each app after its bump.
+
 ## 1.166.0
 
 - `StatusBadge`: every size draws the `CHIP_SIZE` chip, 23 px high, 12 px text on a 17 px line, 10x3 px padding; a dashed badge gives the 1 px border back. `Regular` and `Compact` are now the same fully round chip (Regular was a 12 px corner, Compact 19 px high); `Tag` and `TagSlim` keep their 6 px corner at 23 px.

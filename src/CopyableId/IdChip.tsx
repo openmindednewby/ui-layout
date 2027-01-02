@@ -2,6 +2,7 @@ import React from 'react';
 
 import { Platform, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { CHIP_SIZE, chipPaddingVertical } from '@dloizides/design-tokens';
 import { UiText as Text, useUi, type UiThemeColors } from '@dloizides/ui-feedback';
 import { SvgIcon } from '@dloizides/ui-icons';
 
@@ -12,27 +13,22 @@ import { IdEllipsis } from './IdEllipsis';
 import { useCopyToClipboard } from './useCopyToClipboard';
 
 const RADIUS = 6;
-const PAD_H = 10;
 const GAP = 6;
-const FONT_SIZE = 12;
 const COPY_ICON = 'copy';
 const COPIED_ICON = 'check';
 const ICON_SIZE = 14;
-const COMPACT_BOX_PX = 22;
-const COMPACT_INSET = (MIN_TARGET_PX - COMPACT_BOX_PX) / 2;
-const COMPACT_RADIUS = 4;
-const COMPACT_PAD_H = 8;
+const COMPACT_INSET = (MIN_TARGET_PX - CHIP_SIZE.height) / 2;
 const MONO = Platform.select({ web: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', default: 'monospace' });
 
 const styles = StyleSheet.create({
-  chip: { alignItems: 'center', alignSelf: 'flex-start', borderRadius: RADIUS, borderWidth: 1, flexDirection: 'row', gap: GAP, maxWidth: '100%', minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX, paddingHorizontal: PAD_H },
+  hit: { alignSelf: 'flex-start', justifyContent: 'center', maxWidth: '100%', minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX },
   text: { flexShrink: 1 },
   fixed: { flexShrink: 0 },
-  mono: { fontFamily: MONO, fontSize: FONT_SIZE },
+  mono: { fontFamily: MONO, fontSize: CHIP_SIZE.fontSize, lineHeight: CHIP_SIZE.lineHeight },
   wrap: { minWidth: 0, wordBreak: 'break-all' } as object,
   icon: { flexShrink: 0 },
-  compactHit: { alignSelf: 'flex-start', justifyContent: 'center', marginVertical: -COMPACT_INSET, maxWidth: '100%', minHeight: MIN_TARGET_PX, minWidth: MIN_TARGET_PX },
-  compactBox: { alignItems: 'center', borderRadius: COMPACT_RADIUS, borderWidth: 1, flexDirection: 'row', gap: GAP, minHeight: COMPACT_BOX_PX, paddingHorizontal: COMPACT_PAD_H },
+  compactHit: { marginVertical: -COMPACT_INSET },
+  box: { alignItems: 'center', borderRadius: RADIUS, borderWidth: CHIP_SIZE.borderWidth, flexDirection: 'row', gap: GAP, minHeight: CHIP_SIZE.height, paddingHorizontal: CHIP_SIZE.paddingHorizontal, paddingVertical: chipPaddingVertical(true) },
 });
 
 const groundPaint = (filled: boolean | ChipPlate, colors: UiThemeColors): StyleProp<ViewStyle> => {
@@ -52,7 +48,7 @@ export interface IdChipProps {
   writer?: (text: string) => void | Promise<void>;
   width?: number;
   ellipsis?: IdEllipsis;
-  /** Compact: a 22 px box inside a 44 px hit box that takes only 22 px of layout. */
+  /** Every chip draws the 23 px `CHIP_SIZE` box inside a 44 px hit box; compact lets that hit box take only 23 px of layout. */
   compact?: boolean;
   /** Filled: a grey ground with no outline; the glyph shows only once copied. A `{ ground }` draws the chip plate on that colour, with the label and value in the body font and the text colour. */
   filled?: boolean | ChipPlate;
@@ -85,11 +81,11 @@ export const IdChip = ({ label, value, testID, accessibilityLabel, accessibility
       accessibilityRole="button"
       accessibilityState={{ disabled: !copyable }}
       disabled={!copyable}
-      style={compact ? [styles.compactHit, sized] : [styles.chip, sized, paint]}
+      style={[styles.hit, compact ? styles.compactHit : null, sized]}
       testID={testID}
       onPress={copyable ? copy : undefined}
     >
-      {compact ? <View style={[styles.compactBox, paint]} testID={`${testID}-box`}>{body}</View> : body}
+      <View style={[styles.box, paint]} testID={`${testID}-box`}>{body}</View>
     </Pressable>
   );
 };

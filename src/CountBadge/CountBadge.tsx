@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
+import { CHIP_SIZE } from '@dloizides/design-tokens';
 import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
 import { LAYOUT_I18N, LAYOUT_TEST_IDS } from '../constants';
@@ -11,21 +12,19 @@ import { resolveToneColors } from '../StatusBadge/toneColors';
 import { formatCount } from './formatCount';
 
 const DEFAULT_MAX = 99;
-const BADGE_SIZE = 20;
 const BADGE_PADDING_H = 6;
-const BADGE_FONT_SIZE = 12;
 
 const styles = StyleSheet.create({
   badge: {
-    minWidth: BADGE_SIZE,
-    height: BADGE_SIZE,
-    borderRadius: BADGE_SIZE / 2,
+    minWidth: CHIP_SIZE.height,
+    height: CHIP_SIZE.height,
+    borderRadius: CHIP_SIZE.radius,
     paddingHorizontal: BADGE_PADDING_H,
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'flex-start',
   },
-  text: { fontSize: BADGE_FONT_SIZE, fontWeight: '700' },
+  text: { fontSize: CHIP_SIZE.fontSize, lineHeight: CHIP_SIZE.lineHeight, fontWeight: '700' },
 });
 
 export interface CountBadgeProps {
@@ -37,7 +36,7 @@ export interface CountBadgeProps {
   accessibilityLabel?: string;
 }
 
-/** A small count pill (unread, open items); hidden at zero unless `showZero`. */
+/** A count pill (unread, open items) at the one chip height (`CHIP_SIZE`, 23 px, 12 px text); hidden at zero unless `showZero`. */
 export const CountBadge = ({
   count,
   max = DEFAULT_MAX,
