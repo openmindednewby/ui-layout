@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
+import { useA11y } from '@dloizides/a11y';
 import { CHIP_SIZE } from '@dloizides/design-tokens';
 import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
@@ -34,6 +35,7 @@ export interface CountBadgeProps {
   showZero?: boolean;
   testID?: string;
   accessibilityLabel?: string;
+  accessibilityHint?: string;
 }
 
 /** A count pill (unread, open items) at the one chip height (`CHIP_SIZE`, 23 px, 12 px text); hidden at zero unless `showZero`. */
@@ -44,22 +46,21 @@ export const CountBadge = ({
   showZero = false,
   testID = LAYOUT_TEST_IDS.countBadge,
   accessibilityLabel,
+  accessibilityHint,
 }: CountBadgeProps): React.ReactElement | null => {
   const { theme, t } = useUi();
   const toned = useMemo(() => resolveToneColors(theme, tone), [theme, tone]);
   const badgeStyle = useMemo(() => [styles.badge, { backgroundColor: toned.backgroundColor }], [toned.backgroundColor]);
   const textStyle = useMemo(() => [styles.text, { color: toned.color }], [toned.color]);
   const text = formatCount(count, max);
+  const { a11yProps, hintNode } = useA11y({ label: accessibilityLabel ?? t(LAYOUT_I18N.countBadgeLabel, text), hint: accessibilityHint, testID });
   const isHidden = text === '0' && !showZero;
   if (isHidden) return null;
 
   return (
-    <View
-      accessibilityLabel={accessibilityLabel ?? t(LAYOUT_I18N.countBadgeLabel, text)}
-      style={badgeStyle}
-      testID={testID}
-    >
+    <View {...a11yProps} style={badgeStyle} testID={testID}>
       <Text style={textStyle}>{text}</Text>
+      {hintNode}
     </View>
   );
 };
