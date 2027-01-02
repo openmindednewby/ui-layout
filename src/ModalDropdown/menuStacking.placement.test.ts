@@ -17,12 +17,12 @@ describe('resolveMenuPlacement', () => {
     bottom: top + 40,
   });
 
-  it('with room below, opens below the trigger at the full height', () => {
+  it('with room below, opens below the trigger with all the room left in the window', () => {
     const rect = anchor(100);
 
     const placement = resolveMenuPlacement(rect, VIEWPORT_HEIGHT, MENU_MAX_HEIGHT);
 
-    expect(placement).toEqual({ top: rect.bottom + MENU_TOP_GAP, maxHeight: MENU_MAX_HEIGHT });
+    expect(placement).toEqual({ top: rect.bottom + MENU_TOP_GAP, maxHeight: 648 });
   });
 
   it('with no room below and more above, anchors the menu bottom just above the trigger', () => {
@@ -30,7 +30,7 @@ describe('resolveMenuPlacement', () => {
 
     const placement = resolveMenuPlacement(rect, VIEWPORT_HEIGHT, MENU_MAX_HEIGHT);
 
-    expect(placement).toEqual({ bottom: VIEWPORT_HEIGHT - rect.top + MENU_TOP_GAP, maxHeight: MENU_MAX_HEIGHT });
+    expect(placement).toEqual({ bottom: VIEWPORT_HEIGHT - rect.top + MENU_TOP_GAP, maxHeight: 708 });
   });
 
   it('with a short menu that fits in the small room below, stays below', () => {
@@ -85,12 +85,12 @@ describe('resolveMenuPlacement', () => {
     expect(placement).toEqual({ top: rect.bottom + MENU_TOP_GAP, maxHeight: MENU_MAX_HEIGHT });
   });
 
-  it('with a menu taller than the maximum, plans for the maximum height', () => {
+  it('with a long menu that does not fit below and more room above, opens above with all the room there', () => {
     const rect = anchor(400);
 
     const placement = resolveMenuPlacement(rect, VIEWPORT_HEIGHT, MENU_MAX_HEIGHT * 2);
 
-    expect(placement.top).toBe(rect.bottom + MENU_TOP_GAP);
+    expect(placement).toEqual({ bottom: 404, maxHeight: 388 });
   });
 });
 

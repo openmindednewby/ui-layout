@@ -43,8 +43,8 @@ import React, { useCallback, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 
 import { createPortal } from 'react-dom';
-import { Animated, Platform, ScrollView, StyleSheet, View } from 'react-native';
-import type { View as RNView } from 'react-native';
+import { Animated, Platform, StyleSheet, View } from 'react-native';
+import type { ScrollView, View as RNView } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 import type { UseEnterExitResult } from '@dloizides/ui-motion';
@@ -54,13 +54,13 @@ import {
   MENU_BOX_SHADOW,
   MENU_ELEVATION,
   MENU_MAX_HEIGHT,
-  MENU_SCROLL_MAX_HEIGHT,
   MENU_TOP_GAP,
   MENU_Z_INDEX,
   buildPortalPopoverStyle,
   menuScrollMaxHeight,
 } from './menuStacking';
 import { MenuHeading } from './MenuHeading';
+import { MenuScrollArea } from './MenuScrollArea';
 import { OptionRow } from './OptionRow';
 import type { SelectedMarker } from './SelectedMarker';
 import { useAnchorTracking } from './useAnchorTracking';
@@ -98,9 +98,6 @@ const styles = StyleSheet.create({
   animatedAbove: { transformOrigin: 'bottom' },
   // Exit fade only: the dying popover must not receive the next click. See the file header.
   inert: { pointerEvents: 'none' },
-  // Bound the scroll viewport so a list longer than the popover scrolls (with a scrollbar) instead of
-  // overflowing the frame — the popover's own maxHeight cannot do this (see MENU_SCROLL_MAX_HEIGHT).
-  scroll: { maxHeight: MENU_SCROLL_MAX_HEIGHT },
 });
 
 export interface InlineMenuProps<T> {
@@ -147,10 +144,11 @@ export const InlineMenu = <T extends string | number>({
   const { colors } = theme;
 
   const menuRef = useRef<RNView>(null);
+  const listRef = useRef<ScrollView>(null);
   // Tracks the trigger while open, and closes rather than orphaning the menu once the trigger
   // has scrolled out of the viewport entirely.
   const rect = useAnchorTracking(containerRef, onClose);
-  const placement = useMenuPlacement(rect, menuRef, options.length);
+  const placement = useMenuPlacement(rect, menuRef, listRef, options.length);
   const opensAbove = placement.bottom !== undefined;
 
   const selectedIndex = useMemo(
@@ -207,8 +205,6 @@ export const InlineMenu = <T extends string | number>({
     return [styles.popover, { minWidth: menuMinWidth }, themed];
   }, [colors.border, colors.surface, isOpen, menuMinWidth, placement, rect]);
 
-  const scrollStyle = IS_WEB ? { maxHeight: menuScrollMaxHeight(placement.maxHeight) } : styles.scroll;
-
   const menu = (
     <View
       ref={menuRef}
@@ -223,7 +219,7 @@ export const InlineMenu = <T extends string | number>({
         style={[styles.animated, opensAbove ? styles.animatedAbove : null, animatedStyle, isOpen ? null : styles.inert]}
       >
         {menuHeading !== undefined ? <MenuHeading testID={testID} text={menuHeading} /> : null}
-        <ScrollView style={scrollStyle} keyboardShouldPersistTaps="handled">
+        <MenuScrollArea listRef={listRef} maxHeight={menuScrollMaxHeight(placement.maxHeight)} testID={testID}>
           {options.map((option, index) => (
             <OptionRow
               key={String(option.value)}
@@ -238,7 +234,7 @@ export const InlineMenu = <T extends string | number>({
               onSelect={() => handleSelect(option.value)}
             />
           ))}
-        </ScrollView>
+        </MenuScrollArea>
       </Animated.View>
     </View>
   );
